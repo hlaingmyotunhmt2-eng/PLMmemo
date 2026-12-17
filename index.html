@@ -3350,7 +3350,15 @@
       document.getElementById('btn-auth-logout').addEventListener('click', async () => {
         if (!supabaseClient) return;
         await supabaseClient.auth.signOut();
-        showToast('ログアウトしました', 'info');
+        // ログアウト時は画面・ブラウザ内のデータをクリア（クラウド上のデータは安全に保持されます）
+        appState.records = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          console.error('Failed to clear localStorage on logout:', e);
+        }
+        renderAll();
+        showToast('ログアウトしました（この端末の表示データをクリアしました）', 'info');
         closeAuthModal();
       });
 
