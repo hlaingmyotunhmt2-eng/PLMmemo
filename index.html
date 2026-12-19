@@ -12,16 +12,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Google Identity Services & API -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <!-- Google Fonts: Inter & Noto Sans JP & Noto Sans Myanmar -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans JP"', '"Noto Sans Myanmar"', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           },
           colors: {
@@ -42,7 +42,7 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Inter', 'Noto Sans JP', 'Noto Sans Myanmar', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
@@ -97,8 +97,8 @@
           </svg>
         </div>
         <div class="hidden sm:block whitespace-nowrap">
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">PLM分析数メモ</h1>
-          <p class="text-[11px] text-slate-500 hidden md:block">自動打刻時刻枠・検体集計システム</p>
+          <h1 data-i18n="appTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">PLM分析数メモ</h1>
+          <p data-i18n="appSubtitle" class="text-[11px] text-slate-500 hidden md:block">自動打刻時刻枠・検体集計システム</p>
         </div>
       </div>
 
@@ -113,13 +113,20 @@
         <button id="btn-next-day" type="button" title="翌日" class="p-1.5 sm:p-2 rounded-lg hover:bg-white hover:shadow-sm text-slate-600 transition active:scale-95">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-        <button id="btn-today" type="button" class="ml-0.5 sm:ml-1 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold bg-white text-lab-700 rounded-lg shadow-sm border border-slate-200 hover:bg-lab-50 transition active:scale-95 whitespace-nowrap">
+        <button id="btn-today" data-i18n="today" type="button" class="ml-0.5 sm:ml-1 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold bg-white text-lab-700 rounded-lg shadow-sm border border-slate-200 hover:bg-lab-50 transition active:scale-95 whitespace-nowrap">
           今日
         </button>
       </div>
 
-      <!-- データ管理・Excel取込/出力ボタン -->
+      <!-- 言語切替・データ管理・Excel取込/出力ボタン -->
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- 言語切替（日本語 / English / မြန်မာ） -->
+        <select id="lang-select" aria-label="Language" title="Language / 言語 / ဘာသာစကား" class="px-1.5 py-1.5 sm:px-2 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-lab-500/30 cursor-pointer">
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="my">🇲🇲 မြန်မာ</option>
+        </select>
+
         <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -136,16 +143,16 @@
         </button>
         <label title="既存のExcel(.xlsx)ファイルからデータを取り込み" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span class="hidden md:inline">Excel取込</span>
+          <span data-i18n="excelImport" class="hidden md:inline">Excel取込</span>
           <input type="file" id="header-import-xlsx" accept=".xlsx,.xls" class="hidden" />
         </label>
         <button id="btn-quick-excel" type="button" title="Excel(.xlsx)ファイルを直接出力" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-          <span class="hidden md:inline">Excel出力</span>
+          <span data-i18n="excelExport" class="hidden md:inline">Excel出力</span>
         </button>
         <button id="btn-open-data-modal" type="button" title="出力・データ管理" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span class="hidden lg:inline">出力・データ管理</span>
+          <span data-i18n="dataManage" class="hidden lg:inline">出力・データ管理</span>
         </button>
       </div>
     </div>
@@ -154,16 +161,16 @@
   <!-- メインコンテンツ -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-2 sm:py-6 pb-16 md:pb-8 space-y-2.5 sm:space-y-5">
 
-    <!-- スマホ・ミニウィンドウ専用 コンパクト本日サマリーバー（PCは非表示・ミニ窓では縦スペース節約のため非表示） -->
+    <!-- スマホ・ミニウィンドウ専用 コンパクト本日サマリーバー -->
     <div id="mobile-compact-summary" class="hidden items-center justify-between bg-white rounded-xl px-3 py-1.5 border border-slate-200 shadow-2xs text-xs">
       <div class="flex items-center gap-2">
-        <span class="font-bold text-slate-700">本日計: <span id="mobile-bar-day-total" class="text-sm font-extrabold text-lab-700">0</span>件</span>
+        <span class="font-bold text-slate-700"><span data-i18n="todayTotalShort">本日計</span>: <span id="mobile-bar-day-total" class="text-sm font-extrabold text-lab-700">0</span></span>
         <span class="text-slate-300">|</span>
-        <span class="text-sky-700 font-semibold">前:<span id="mobile-bar-am">0</span></span>
-        <span class="text-emerald-700 font-semibold">後:<span id="mobile-bar-pm">0</span></span>
-        <span class="text-amber-700 font-semibold">外:<span id="mobile-bar-ot">0</span></span>
+        <span class="text-sky-700 font-semibold"><span data-i18n="amShort">前</span>:<span id="mobile-bar-am">0</span></span>
+        <span class="text-emerald-700 font-semibold"><span data-i18n="pmShort">後</span>:<span id="mobile-bar-pm">0</span></span>
+        <span class="text-amber-700 font-semibold"><span data-i18n="otShort">外</span>:<span id="mobile-bar-ot">0</span></span>
       </div>
-      <span class="text-[11px] font-bold text-slate-500">月計: <span id="mobile-bar-month-total" class="text-slate-800">0</span></span>
+      <span class="text-[11px] font-bold text-slate-500"><span data-i18n="monthTotalShort">月計</span>: <span id="mobile-bar-month-total" class="text-slate-800">0</span></span>
     </div>
 
     <!-- リアルタイム集計ダッシュボード（PC・タブレット表示） -->
@@ -171,15 +178,15 @@
       <!-- 前半 (09:00〜13:59) -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">前半</span>
+          <span data-i18n="am" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">前半</span>
           <span class="text-[11px] font-mono text-slate-400">~13:59</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-am-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
-          <span class="text-xs font-medium text-slate-500">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-slate-500">検体</span>
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-slate-500">平均時間 (240分÷数)</span>
+          <span data-i18n="avgTime" class="text-slate-500">平均時間 (240分÷数)</span>
           <span id="stat-am-avg" class="font-bold font-mono text-sky-700">-</span>
         </div>
       </div>
@@ -187,15 +194,15 @@
       <!-- 後半 (14:00〜17:59) -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">後半</span>
+          <span data-i18n="pm" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">後半</span>
           <span class="text-[11px] font-mono text-slate-400">14:00~17:59</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-pm-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
-          <span class="text-xs font-medium text-slate-500">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-slate-500">検体</span>
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-slate-500">平均時間 (240分÷数)</span>
+          <span data-i18n="avgTime" class="text-slate-500">平均時間 (240分÷数)</span>
           <span id="stat-pm-avg" class="font-bold font-mono text-emerald-700">-</span>
         </div>
       </div>
@@ -203,15 +210,15 @@
       <!-- 時間外 (18:00〜) -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">時間外</span>
+          <span data-i18n="ot" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">時間外</span>
           <span class="text-[11px] font-mono text-slate-400">18:00~</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-ot-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
-          <span class="text-xs font-medium text-slate-500">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-slate-500">検体</span>
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-slate-500">残業枠カウント</span>
+          <span data-i18n="overtimeSlot" class="text-slate-500">残業枠カウント</span>
           <span id="stat-ot-ratio" class="font-bold font-mono text-amber-700">0%</span>
         </div>
       </div>
@@ -219,15 +226,15 @@
       <!-- 本日の分析合計 -->
       <div class="bg-gradient-to-br from-lab-700 to-lab-800 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white">本日の分析合計</span>
+          <span data-i18n="dayTotal" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white">本日の分析合計</span>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-day-total" class="text-3xl font-extrabold tracking-tight">0</span>
-          <span class="text-xs font-medium text-lab-100">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-lab-100">検体</span>
         </div>
         <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-xs text-lab-100">
-          <span>定時内合計</span>
+          <span data-i18n="regularTotal">定時内合計</span>
           <span id="stat-regular-total" class="font-bold font-mono text-white">0 検体</span>
         </div>
       </div>
@@ -236,11 +243,11 @@
       <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span id="stat-month-label" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">月間累計</span>
-          <span class="text-[11px] text-slate-400">全稼働日</span>
+          <span data-i18n="allWorkDays" class="text-[11px] text-slate-400">全稼働日</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-month-total" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
-          <span class="text-xs font-medium text-slate-500">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-slate-500">検体</span>
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
           <span class="text-slate-500" id="stat-month-days">記録日数: 0日</span>
@@ -255,24 +262,24 @@
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
             <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
-            分析ダッシュボード（年間・月間・週間・日間集計）
+            <span data-i18n="dashTitle">分析ダッシュボード（年間・月間・週間・日間集計）</span>
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します</p>
+          <p data-i18n="dashDesc" class="text-xs text-slate-500 mt-0.5">一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <!-- 一次分析 / DC分析 フィルター -->
           <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-            <button type="button" data-dash-type="all" class="dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer">すべて</button>
-            <button type="button" data-dash-type="primary" class="dash-type-btn px-2.5 py-1 rounded-lg text-sky-700 hover:bg-white transition cursor-pointer">一次分析</button>
-            <button type="button" data-dash-type="dc" class="dash-type-btn px-2.5 py-1 rounded-lg text-purple-700 hover:bg-white transition cursor-pointer">DC分析</button>
+            <button type="button" data-dash-type="all" data-i18n="filterAll" class="dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer">すべて</button>
+            <button type="button" data-dash-type="primary" data-i18n="typePrimary" class="dash-type-btn px-2.5 py-1 rounded-lg text-sky-700 hover:bg-white transition cursor-pointer">一次分析</button>
+            <button type="button" data-dash-type="dc" data-i18n="typeDC" class="dash-type-btn px-2.5 py-1 rounded-lg text-purple-700 hover:bg-white transition cursor-pointer">DC分析</button>
           </div>
           <select id="dash-year-select" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>
           <select id="dash-month-select" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>
-          <button type="button" id="btn-dash-delete-month" class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer whitespace-nowrap">
+          <button type="button" id="btn-dash-delete-month" data-i18n="deleteMonth" class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer whitespace-nowrap">
             この月を削除
           </button>
           <span id="dash-week-label" class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">週間: -</span>
-          <button type="button" id="btn-close-dashboard" class="hidden md:inline-block px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 cursor-pointer">
+          <button type="button" id="btn-close-dashboard" data-i18n="backToRecord" class="hidden md:inline-block px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 cursor-pointer">
             記録画面へ戻る
           </button>
         </div>
@@ -282,19 +289,19 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
         <div class="flex items-center justify-between px-3 py-2 bg-white rounded-lg border border-slate-200">
           <span class="text-xs font-bold text-slate-600" id="dash-split-scope-label">対象期間 合計</span>
-          <span class="text-sm font-extrabold text-slate-900"><span id="dash-split-total">0</span> 検体</span>
+          <span class="text-sm font-extrabold text-slate-900"><span id="dash-split-total">0</span> <span data-i18n="unitSample">検体</span></span>
         </div>
         <div class="flex items-center justify-between px-3 py-2 bg-sky-50/70 rounded-lg border border-sky-200">
           <span class="text-xs font-bold text-sky-800 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-sky-500"></span>1. 一次分析
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span><span data-i18n="typePrimaryNum">1. 一次分析</span>
           </span>
-          <span class="text-sm font-extrabold text-sky-900"><span id="dash-split-primary">0</span> 検体 <span id="dash-split-primary-pct" class="text-xs font-mono text-sky-700">(0%)</span></span>
+          <span class="text-sm font-extrabold text-sky-900"><span id="dash-split-primary">0</span> <span data-i18n="unitSample">検体</span> <span id="dash-split-primary-pct" class="text-xs font-mono text-sky-700">(0%)</span></span>
         </div>
         <div class="flex items-center justify-between px-3 py-2 bg-purple-50/70 rounded-lg border border-purple-200">
           <span class="text-xs font-bold text-purple-800 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-purple-500"></span>2. DC分析
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span><span data-i18n="typeDCNum">2. DC分析</span>
           </span>
-          <span class="text-sm font-extrabold text-purple-900"><span id="dash-split-dc">0</span> 検体 <span id="dash-split-dc-pct" class="text-xs font-mono text-purple-700">(0%)</span></span>
+          <span class="text-sm font-extrabold text-purple-900"><span id="dash-split-dc">0</span> <span data-i18n="unitSample">検体</span> <span id="dash-split-dc-pct" class="text-xs font-mono text-purple-700">(0%)</span></span>
         </div>
       </div>
 
@@ -302,36 +309,36 @@
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <button type="button" data-period="day" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-indigo-400 transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600">日間（選択日）</span>
+            <span data-i18n="periodDayCard" class="text-xs font-bold text-slate-600">日間（選択日）</span>
             <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
           </div>
           <div class="mt-2 flex items-baseline gap-1">
             <span id="dash-day-count" class="text-2xl font-extrabold text-slate-900">0</span>
-            <span class="text-xs text-slate-500">検体</span>
+            <span data-i18n="unitSample" class="text-xs text-slate-500">検体</span>
           </div>
           <div id="dash-day-sub" class="text-[11px] text-slate-400 mt-1">-</div>
         </button>
 
         <button type="button" data-period="week" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-sky-50/50 hover:border-indigo-400 transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-sky-800">週間（月〜日）</span>
+            <span data-i18n="periodWeekCard" class="text-xs font-bold text-sky-800">週間（月〜日）</span>
             <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
           </div>
           <div class="mt-2 flex items-baseline gap-1">
             <span id="dash-week-count" class="text-2xl font-extrabold text-sky-950">0</span>
-            <span class="text-xs text-sky-700">検体</span>
+            <span data-i18n="unitSample" class="text-xs text-sky-700">検体</span>
           </div>
           <div id="dash-week-sub" class="text-[11px] text-sky-600 mt-1">稼働 0日</div>
         </button>
 
         <button type="button" data-period="month" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-emerald-50/50 hover:border-indigo-400 transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-800">月間（選択月）</span>
+            <span data-i18n="periodMonthCard" class="text-xs font-bold text-emerald-800">月間（選択月）</span>
             <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
           </div>
           <div class="mt-2 flex items-baseline gap-1">
             <span id="dash-month-count" class="text-2xl font-extrabold text-emerald-950">0</span>
-            <span class="text-xs text-emerald-700">検体</span>
+            <span data-i18n="unitSample" class="text-xs text-emerald-700">検体</span>
           </div>
           <div id="dash-month-sub" class="text-[11px] text-emerald-600 mt-1">稼働 0日</div>
         </button>
@@ -343,19 +350,19 @@
           </div>
           <div class="mt-2 flex items-baseline gap-1">
             <span id="dash-year-count" class="text-2xl font-extrabold text-indigo-950">0</span>
-            <span class="text-xs text-indigo-700">検体</span>
+            <span data-i18n="unitSample" class="text-xs text-indigo-700">検体</span>
           </div>
           <div id="dash-year-sub" class="text-[11px] text-indigo-600 mt-1">稼働 0日</div>
         </button>
 
         <button type="button" data-period="all" class="col-span-2 lg:col-span-1 period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-amber-50/50 hover:border-indigo-400 transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-800">全期間（年別比較）</span>
+            <span data-i18n="periodAllCard" class="text-xs font-bold text-amber-800">全期間（年別比較）</span>
             <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
           </div>
           <div class="mt-2 flex items-baseline gap-1">
             <span id="dash-all-count" class="text-2xl font-extrabold text-amber-950">0</span>
-            <span class="text-xs text-amber-700">検体</span>
+            <span data-i18n="unitSample" class="text-xs text-amber-700">検体</span>
           </div>
           <div id="dash-all-sub" class="text-[11px] text-amber-600 mt-1">全稼働 0日</div>
         </button>
@@ -375,12 +382,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-indigo-500"></span>
-            建材別・構成比率（上位シェア）
+            <span data-i18n="donutTitle">建材別・構成比率（上位シェア）</span>
           </h3>
           <div class="flex items-center gap-2">
             <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg cursor-pointer select-none">
               <input type="checkbox" id="dash-include-unspecified" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-              <span>未指定も含む</span>
+              <span data-i18n="includeUnspecified">未指定も含む</span>
             </label>
             <span id="chart-donut-period-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">対象期間</span>
           </div>
@@ -389,7 +396,7 @@
           <div class="relative w-36 h-36 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center">
             <div id="chart-material-donut" class="w-full h-full rounded-full transition-all duration-300" style="background: conic-gradient(#e2e8f0 0% 100%);"></div>
             <div class="absolute w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
-              <span class="text-[10px] font-semibold text-slate-400">合計</span>
+              <span data-i18n="total" class="text-[10px] font-semibold text-slate-400">合計</span>
               <span id="donut-total-count" class="text-xl font-extrabold text-slate-900">0件</span>
             </div>
           </div>
@@ -399,11 +406,11 @@
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 flex items-center justify-between">
-            <span class="text-slate-500">1稼働日あたり平均</span>
+            <span data-i18n="avgPerDay" class="text-slate-500">1稼働日あたり平均</span>
             <span id="kpi-avg-per-day" class="text-sm font-extrabold text-slate-800">0.0 検体/日</span>
           </div>
           <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 flex items-center justify-between gap-2">
-            <span class="text-slate-500 shrink-0">最多分析建材（Top1）</span>
+            <span data-i18n="top1Material" class="text-slate-500 shrink-0">最多分析建材（Top1）</span>
             <span id="kpi-top-material" class="text-sm font-extrabold text-indigo-700 truncate">-</span>
           </div>
         </div>
@@ -414,7 +421,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-lab-600"></span>
-            <h3 class="text-sm font-bold text-slate-800">LIMS番号一覧（対象期間）</h3>
+            <h3 data-i18n="limsListTitle" class="text-sm font-bold text-slate-800">LIMS番号一覧（対象期間）</h3>
             <span id="dash-lims-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0件</span>
           </div>
           <div class="relative w-full sm:w-64">
@@ -427,11 +434,11 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-slate-100 text-[11px] font-bold text-slate-600 sticky top-0 z-10 border-b border-slate-200">
                 <tr>
-                  <th class="px-3 py-2 whitespace-nowrap">日付 / 時刻</th>
-                  <th class="px-3 py-2 whitespace-nowrap">区分</th>
-                  <th class="px-3 py-2 whitespace-nowrap">LIMS番号</th>
-                  <th class="px-3 py-2 whitespace-nowrap">建材名</th>
-                  <th class="px-3 py-2 whitespace-nowrap text-right">操作</th>
+                  <th data-i18n="colDateTime" class="px-3 py-2 whitespace-nowrap">日付 / 時刻</th>
+                  <th data-i18n="colType" class="px-3 py-2 whitespace-nowrap">区分</th>
+                  <th data-i18n="colLims" class="px-3 py-2 whitespace-nowrap">LIMS番号</th>
+                  <th data-i18n="colMaterial" class="px-3 py-2 whitespace-nowrap">建材名</th>
+                  <th data-i18n="colAction" class="px-3 py-2 whitespace-nowrap text-right">操作</th>
                 </tr>
               </thead>
               <tbody id="dash-lims-tbody" class="divide-y divide-slate-100 bg-white">
@@ -445,15 +452,15 @@
       </div>
     </section>
 
-    <!-- モバイル・ミニウィンドウ用ビュー切替タブ（下部固定ナビと重複するため非表示にして縦スペースを確保） -->
+    <!-- モバイル・ミニウィンドウ用ビュー切替タブ（下部固定ナビと重複するため非表示） -->
     <div id="mobile-view-tabs" class="hidden bg-slate-200/80 p-1 rounded-xl">
-      <button type="button" data-mobile-tab="input" class="mobile-tab-btn flex-1 py-2 text-xs font-bold rounded-lg bg-white text-lab-700 shadow-sm transition cursor-pointer">
+      <button type="button" data-mobile-tab="input" data-i18n="navInput" class="mobile-tab-btn flex-1 py-2 text-xs font-bold rounded-lg bg-white text-lab-700 shadow-sm transition cursor-pointer">
         記録入力
       </button>
       <button type="button" data-mobile-tab="timeline" class="mobile-tab-btn flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition cursor-pointer">
         打刻枠 (<span id="mobile-tab-count">0</span>)
       </button>
-      <button type="button" data-mobile-tab="dashboard" class="mobile-tab-btn flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition cursor-pointer">
+      <button type="button" data-mobile-tab="dashboard" data-i18n="navDashboard" class="mobile-tab-btn flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition cursor-pointer">
         集計・グラフ
       </button>
     </div>
@@ -462,24 +469,24 @@
     <nav aria-label="スマホモード切り替えナビ" class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-2 py-1.5 grid grid-cols-4 gap-1">
       <button type="button" data-mobile-tab="input" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 rounded-xl text-lab-700 bg-lab-50 font-bold text-[10px] transition cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>記録入力</span>
+        <span data-i18n="navInput">記録入力</span>
       </button>
       <button type="button" data-mobile-tab="timeline" class="mobile-bottom-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span>打刻リスト</span>
+        <span data-i18n="navList">打刻リスト</span>
         <span id="mobile-bottom-badge" class="absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-lab-600 text-white text-[9px] font-mono flex items-center justify-center">0</span>
       </button>
       <button type="button" data-mobile-tab="dashboard" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>ダッシュボード</span>
+        <span data-i18n="navDashboard">ダッシュボード</span>
       </button>
       <button type="button" id="mobile-bottom-data-btn" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>データ・Excel</span>
+        <span data-i18n="navData">データ・Excel</span>
       </button>
     </nav>
 
-    <!-- メインワークスペース：左＝入力パネル＆検体種類分析 / 右＝自動打刻時刻枠（1.一次分析 / 2.DC分析） -->
+    <!-- メインワークスペース：左＝入力パネル＆検体種類分析 / 右＝自動打刻時刻枠 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- 左カラム：分析記録入力フォーム + 建材別集計 -->
@@ -490,11 +497,11 @@
           <div class="flex items-center justify-between mb-2 sm:mb-3.5">
             <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5 sm:gap-2">
               <span class="w-1.5 sm:w-2 h-4 sm:h-5 rounded-full bg-lab-600 inline-block"></span>
-              分析記録の登録
+              <span data-i18n="formTitle">分析記録の登録</span>
             </h2>
             <div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] sm:text-xs font-semibold">
-              <button type="button" id="mode-single-btn" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer">1検体</button>
-              <button type="button" id="mode-batch-btn" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">連続一括</button>
+              <button type="button" id="mode-single-btn" data-i18n="modeSingle" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer">1検体</button>
+              <button type="button" id="mode-batch-btn" data-i18n="modeBatch" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">連続一括</button>
             </div>
           </div>
 
@@ -503,10 +510,10 @@
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="lims-input" class="block text-xs font-bold text-slate-700">
-                  LIMS番号 <span class="text-rose-500">*</span>
-                  <span class="hidden sm:inline text-[11px] font-normal text-slate-400 ml-1">(形式: A000000-A1-000)</span>
+                  <span data-i18n="limsLabel">LIMS番号</span> <span class="text-rose-500">*</span>
+                  <span class="hidden sm:inline text-[11px] font-normal text-slate-400 ml-1">(A000000-A1-000)</span>
                 </label>
-                <button type="button" id="btn-increment-lims" class="text-[11px] font-semibold text-lab-700 hover:text-lab-800 bg-lab-50 hover:bg-lab-100 px-2 py-0.5 rounded-md border border-lab-200 transition cursor-pointer">
+                <button type="button" id="btn-increment-lims" data-i18n="incrementLims" class="text-[11px] font-semibold text-lab-700 hover:text-lab-800 bg-lab-50 hover:bg-lab-100 px-2 py-0.5 rounded-md border border-lab-200 transition cursor-pointer">
                   +1 連番セット
                 </button>
               </div>
@@ -515,11 +522,11 @@
               <div class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
                 <button type="button" id="btn-type-primary" class="py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
                   <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-                  一次分析
+                  <span data-i18n="typePrimary">一次分析</span>
                 </button>
                 <button type="button" id="btn-type-dc" class="py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
                   <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  DC分析
+                  <span data-i18n="typeDC">DC分析</span>
                 </button>
               </div>
 
@@ -543,12 +550,12 @@
             <!-- 連続一括登録オプション -->
             <div id="batch-options" class="hidden bg-lab-50/70 border border-lab-200 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <label for="batch-count-input" class="text-xs font-bold text-lab-900">連続登録する検体数</label>
-                <span class="text-[11px] text-lab-700">末尾番号を自動で+1連番登録</span>
+                <label for="batch-count-input" data-i18n="batchCountLabel" class="text-xs font-bold text-lab-900">連続登録する検体数</label>
+                <span data-i18n="batchHint" class="text-[11px] text-lab-700">末尾番号を自動で+1連番登録</span>
               </div>
               <div class="flex items-center gap-2">
                 <input type="number" id="batch-count-input" min="2" max="20" value="3" class="w-20 px-2.5 py-1.5 rounded-lg border border-lab-300 bg-white text-sm font-bold text-center text-slate-900" />
-                <span class="text-xs text-slate-600">検体分を連続打刻</span>
+                <span data-i18n="batchSuffix" class="text-xs text-slate-600">検体分を連続打刻</span>
               </div>
             </div>
 
@@ -556,9 +563,9 @@
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="material-search-input" class="block text-xs font-bold text-slate-700">
-                  建材名・略号（31種マスタ） <span class="text-rose-500">*</span>
+                  <span data-i18n="materialLabel">建材名・略号（31種マスタ）</span> <span class="text-rose-500">*</span>
                 </label>
-                <span class="hidden sm:inline text-[11px] text-slate-400">略号(K1, GSA等)や名称で検索</span>
+                <span data-i18n="materialHint" class="hidden sm:inline text-[11px] text-slate-400">略号(K1, GSA等)や名称で検索</span>
               </div>
 
               <!-- 検索入力 -->
@@ -579,7 +586,7 @@
               <!-- よく使う建材クイックチップ -->
               <div id="frequent-materials-wrapper" class="hidden md:block mb-2">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] font-semibold text-slate-400">よく使う建材（ワンタップ選択）</span>
+                  <span data-i18n="freqMaterials" class="text-[11px] font-semibold text-slate-400">よく使う建材（ワンタップ選択）</span>
                   <button type="button" id="btn-toggle-freq-mats" class="md:hidden text-[10px] font-bold text-slate-500 hover:text-slate-700 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer">隠す</button>
                 </div>
                 <div id="frequent-materials-chips" class="flex flex-wrap gap-1.5"></div>
@@ -588,7 +595,7 @@
                 ＋ よく使う建材（ワンタップ選択）を表示
               </button>
 
-              <!-- 建材マスタ選択グリッド（ミニ窓・スマホ幅では自動で非表示にして自動打刻ボタンまで1画面に収める） -->
+              <!-- 建材マスタ選択グリッド -->
               <div id="material-options-grid" class="hidden md:grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-1.5 max-h-20 sm:max-h-44 overflow-y-auto p-1 sm:p-1.5 rounded-xl bg-slate-50 border border-slate-200"></div>
               <input type="hidden" id="selected-material-value" required />
             </div>
@@ -611,14 +618,14 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-2 h-5 rounded-full bg-emerald-500 inline-block"></span>
-              検体種類ランキング（建材別）
+              <span data-i18n="rankingTitle">検体種類ランキング（建材別）</span>
             </h2>
             <div class="grid grid-cols-5 bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold">
-              <button type="button" data-period="day" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
-              <button type="button" data-period="week" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
-              <button type="button" data-period="month" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
-              <button type="button" data-period="year" class="period-tab-btn px-2 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer">年間</button>
-              <button type="button" data-period="all" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
+              <button type="button" data-period="day" data-i18n="pDay" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
+              <button type="button" data-period="week" data-i18n="pWeek" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
+              <button type="button" data-period="month" data-i18n="pMonth" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
+              <button type="button" data-period="year" data-i18n="pYear" class="period-tab-btn px-2 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer">年間</button>
+              <button type="button" data-period="all" data-i18n="pAll" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
             </div>
           </div>
           <div class="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-100 mb-3">
@@ -637,22 +644,22 @@
         <!-- 共通コントロールバー（表示区分・並び順） -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-bold text-slate-500 mr-1">表示区分:</span>
-            <button type="button" data-filter="all" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer">すべて</button>
-            <button type="button" data-filter="am" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition cursor-pointer">前半 (~13:59)</button>
-            <button type="button" data-filter="pm" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer">後半 (14:00~17:59)</button>
-            <button type="button" data-filter="ot" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer">時間外 (18:00~)</button>
+            <span data-i18n="displayFilter" class="text-xs font-bold text-slate-500 mr-1">表示区分:</span>
+            <button type="button" data-filter="all" data-i18n="filterAll" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer">すべて</button>
+            <button type="button" data-filter="am" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition cursor-pointer"><span data-i18n="am">前半</span> (~13:59)</button>
+            <button type="button" data-filter="pm" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer"><span data-i18n="pm">後半</span> (14:00~17:59)</button>
+            <button type="button" data-filter="ot" class="filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer"><span data-i18n="ot">時間外</span> (18:00~)</button>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">表示件数:</span>
+            <span data-i18n="pageSizeLabel" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">表示件数:</span>
             <select id="timeline-page-size" class="px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 focus:outline-none">
-              <option value="10" selected>10件 / 頁</option>
-              <option value="20">20件 / 頁</option>
-              <option value="50">50件 / 頁</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
             </select>
             <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-semibold">
-              <button type="button" id="sort-asc-btn" class="px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-2xs transition cursor-pointer">古い順</button>
-              <button type="button" id="sort-desc-btn" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">新しい順</button>
+              <button type="button" id="sort-asc-btn" data-i18n="sortOld" class="px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-2xs transition cursor-pointer">古い順</button>
+              <button type="button" id="sort-desc-btn" data-i18n="sortNew" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">新しい順</button>
             </div>
           </div>
         </div>
@@ -662,17 +669,17 @@
           <div class="p-3.5 sm:px-5 border-b border-slate-200 bg-sky-50/60 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-2 h-5 rounded-full bg-sky-600 inline-block"></span>
-              <h2 class="text-sm sm:text-base font-bold text-slate-900">1. 一次分析（自動打刻時刻枠）</h2>
+              <h2 data-i18n="primarySlotTitle" class="text-sm sm:text-base font-bold text-slate-900">1. 一次分析（自動打刻時刻枠）</h2>
               <span id="primary-badge-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">0件</span>
             </div>
-            <span class="text-[11px] text-slate-500 hidden sm:inline">タップで編集・削除</span>
+            <span data-i18n="tapToEdit" class="text-[11px] text-slate-500 hidden sm:inline">タップで編集・削除</span>
           </div>
 
           <div class="grid grid-cols-12 px-3 sm:px-5 py-2 bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-            <div class="col-span-4 sm:col-span-4">自動打刻時刻・区分</div>
-            <div class="col-span-4 sm:col-span-3">LIMS番号</div>
-            <div class="col-span-4 sm:col-span-4">建材名</div>
-            <div class="hidden sm:block sm:col-span-1 text-right">操作</div>
+            <div data-i18n="colStampTime" class="col-span-4 sm:col-span-4">自動打刻時刻・区分</div>
+            <div data-i18n="colLims" class="col-span-4 sm:col-span-3">LIMS番号</div>
+            <div data-i18n="colMaterial" class="col-span-4 sm:col-span-4">建材名</div>
+            <div data-i18n="colAction" class="hidden sm:block sm:col-span-1 text-right">操作</div>
           </div>
 
           <div id="primary-slots-container" class="divide-y divide-slate-100"></div>
@@ -684,17 +691,17 @@
           <div class="p-3.5 sm:px-5 border-b border-slate-200 bg-purple-50/60 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-2 h-5 rounded-full bg-purple-600 inline-block"></span>
-              <h2 class="text-sm sm:text-base font-bold text-slate-900">2. DC分析（自動打刻時刻枠）</h2>
+              <h2 data-i18n="dcSlotTitle" class="text-sm sm:text-base font-bold text-slate-900">2. DC分析（自動打刻時刻枠）</h2>
               <span id="dc-badge-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">0件</span>
             </div>
-            <span class="text-[11px] text-slate-500 hidden sm:inline">タップで編集・削除</span>
+            <span data-i18n="tapToEdit" class="text-[11px] text-slate-500 hidden sm:inline">タップで編集・削除</span>
           </div>
 
           <div class="grid grid-cols-12 px-3 sm:px-5 py-2 bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-            <div class="col-span-4 sm:col-span-4">自動打刻時刻・区分</div>
-            <div class="col-span-4 sm:col-span-3">LIMS番号</div>
-            <div class="col-span-4 sm:col-span-4">建材名</div>
-            <div class="hidden sm:block sm:col-span-1 text-right">操作</div>
+            <div data-i18n="colStampTime" class="col-span-4 sm:col-span-4">自動打刻時刻・区分</div>
+            <div data-i18n="colLims" class="col-span-4 sm:col-span-3">LIMS番号</div>
+            <div data-i18n="colMaterial" class="col-span-4 sm:col-span-4">建材名</div>
+            <div data-i18n="colAction" class="hidden sm:block sm:col-span-1 text-right">操作</div>
           </div>
 
           <div id="dc-slots-container" class="divide-y divide-slate-100"></div>
@@ -710,7 +717,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden animate-modal">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <div>
-          <h3 class="text-base font-bold text-slate-900">分析記録の編集</h3>
+          <h3 data-i18n="editTitle" class="text-base font-bold text-slate-900">分析記録の編集</h3>
           <p id="edit-modal-subtitle" class="text-xs text-slate-500 mt-0.5">日付 / 自動打刻時刻</p>
         </div>
         <button type="button" id="btn-close-edit-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
@@ -723,15 +730,15 @@
 
         <!-- 分析種別（一次分析 / DC分析） -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">分析区分 <span class="text-rose-500">*</span></label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5"><span data-i18n="analysisTypeLabel">分析区分</span> <span class="text-rose-500">*</span></label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="edit-type-primary" class="py-2 px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
               <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-              1. 一次分析
+              <span data-i18n="typePrimaryNum">1. 一次分析</span>
             </button>
             <button type="button" id="edit-type-dc" class="py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
               <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-              2. DC分析
+              <span data-i18n="typeDCNum">2. DC分析</span>
             </button>
           </div>
           <input type="hidden" id="edit-analysis-type-value" value="primary" />
@@ -739,8 +746,8 @@
 
         <div>
           <label for="edit-lims-input" class="block text-xs font-bold text-slate-700 mb-1">
-            LIMS番号 <span class="text-rose-500">*</span>
-            <span class="text-[11px] font-normal text-slate-400 ml-1">(形式: A000000-A1-000)</span>
+            <span data-i18n="limsLabel">LIMS番号</span> <span class="text-rose-500">*</span>
+            <span class="text-[11px] font-normal text-slate-400 ml-1">(A000000-A1-000)</span>
           </label>
           <input
             type="text"
@@ -753,18 +760,18 @@
         </div>
 
         <div>
-          <label for="edit-material-select" class="block text-xs font-bold text-slate-700 mb-1">建材名 <span class="text-rose-500">*</span></label>
+          <label for="edit-material-select" class="block text-xs font-bold text-slate-700 mb-1"><span data-i18n="colMaterial">建材名</span> <span class="text-rose-500">*</span></label>
           <select id="edit-material-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-lab-500/30 focus:border-lab-600"></select>
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-3">
           <button type="button" id="btn-delete-entry" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition flex items-center gap-1.5 cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            この枠を削除
+            <span data-i18n="deleteSlot">この枠を削除</span>
           </button>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-cancel-edit" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition cursor-pointer">キャンセル</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-lab-600 hover:bg-lab-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">更新保存</button>
+            <button type="button" id="btn-cancel-edit" data-i18n="cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition cursor-pointer">キャンセル</button>
+            <button type="submit" data-i18n="saveUpdate" class="px-5 py-2.5 rounded-xl bg-lab-600 hover:bg-lab-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">更新保存</button>
           </div>
         </div>
       </form>
@@ -776,8 +783,8 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-modal">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
         <div>
-          <h3 class="text-base font-bold text-slate-900">Google Drive連携・Excel出力・データ管理</h3>
-          <p class="text-xs text-slate-500 mt-0.5">クラウド自動保存やExcel(.xlsx)での取り込み・書き出しが可能です</p>
+          <h3 data-i18n="dataModalTitle" class="text-base font-bold text-slate-900">Google Drive連携・Excel出力・データ管理</h3>
+          <p data-i18n="dataModalDesc" class="text-xs text-slate-500 mt-0.5">クラウド自動保存やExcel(.xlsx)での取り込み・書き出しが可能です</p>
         </div>
         <button type="button" id="btn-close-data-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -793,7 +800,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </div>
               <div>
-                <h4 class="text-xs font-bold text-sky-950">Google Drive クラウド自動保存</h4>
+                <h4 data-i18n="gdriveTitle" class="text-xs font-bold text-sky-950">Google Drive クラウド自動保存</h4>
                 <p id="gdrive-sync-status-text" class="text-[11px] text-sky-700">未接続（現在はブラウザ内に自動保存中）</p>
               </div>
             </div>
@@ -806,13 +813,13 @@
               <input type="text" id="gdrive-client-id" placeholder="例: 1234567890-xxxx.apps.googleusercontent.com" class="w-full px-3 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-mono text-slate-800 focus:outline-none focus:border-sky-500" />
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-gdrive-connect" class="flex-1 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              <button type="button" id="btn-gdrive-connect" data-i18n="gdriveConnect" class="flex-1 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
                 Googleアカウントで接続・同期
               </button>
-              <button type="button" id="btn-gdrive-sync-now" class="hidden py-2 px-3 rounded-lg bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-bold transition cursor-pointer">
+              <button type="button" id="btn-gdrive-sync-now" data-i18n="syncNow" class="hidden py-2 px-3 rounded-lg bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-bold transition cursor-pointer">
                 今すぐ手動同期
               </button>
-              <button type="button" id="btn-gdrive-disconnect" class="hidden py-2 px-2.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-semibold transition cursor-pointer">
+              <button type="button" id="btn-gdrive-disconnect" data-i18n="disconnect" class="hidden py-2 px-2.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-semibold transition cursor-pointer">
                 解除
               </button>
             </div>
@@ -824,33 +831,33 @@
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              Excelファイル (.xlsx) 出力・取込
+              <span data-i18n="excelSectionTitle">Excelファイル (.xlsx) 出力・取込</span>
             </h4>
-            <span class="text-[11px] font-semibold text-emerald-700">PLM分析数メモ形式</span>
+            <span class="text-[11px] font-semibold text-emerald-700">PLM Format</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" id="btn-export-xlsx-month" class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button type="button" id="btn-export-xlsx-month" data-i18n="exportMonthExcel" class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
               選択月のExcel出力 (.xlsx)
             </button>
-            <button type="button" id="btn-export-xlsx-all" class="w-full py-2.5 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button type="button" id="btn-export-xlsx-all" data-i18n="exportAllExcel" class="w-full py-2.5 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
               全期間まとめてExcel出力 (.xlsx)
             </button>
           </div>
           <label class="w-full py-2 px-3 rounded-lg bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-            既存のExcel (.xlsx) からデータを取り込む
+            <span data-i18n="importExcelBtn">既存のExcel (.xlsx) からデータを取り込む</span>
             <input type="file" id="input-import-xlsx" accept=".xlsx,.xls" class="hidden" />
           </label>
         </div>
 
         <!-- JSONバックアップ・復元 -->
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-          <h4 class="text-xs font-bold text-slate-800">JSON バックアップ・復元</h4>
+          <h4 data-i18n="jsonSectionTitle" class="text-xs font-bold text-slate-800">JSON バックアップ・復元</h4>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btn-export-json" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition cursor-pointer">
+            <button type="button" id="btn-export-json" data-i18n="exportJson" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition cursor-pointer">
               バックアップ保存 (.json)
             </button>
             <label class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition flex items-center justify-center cursor-pointer">
-              JSON復元
+              <span data-i18n="importJson">JSON復元</span>
               <input type="file" id="input-import-json" accept=".json" class="hidden" />
             </label>
           </div>
@@ -858,10 +865,10 @@
 
         <!-- デモデータ投入 & 選択日リセット -->
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-          <button type="button" id="btn-seed-demo" class="px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 transition cursor-pointer">
+          <button type="button" id="btn-seed-demo" data-i18n="seedDemo" class="px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 transition cursor-pointer">
             サンプルデータをテスト投入
           </button>
-          <button type="button" id="btn-clear-day" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition cursor-pointer">
+          <button type="button" id="btn-clear-day" data-i18n="clearDay" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition cursor-pointer">
             選択日の記録を全削除
           </button>
         </div>
@@ -877,8 +884,8 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden animate-modal">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <div>
-          <h3 class="text-base font-bold text-slate-900">アカウント（個人別クラウド保存）</h3>
-          <p class="text-xs text-slate-500 mt-0.5">ログインすると自分専用の記録を安全に同期します</p>
+          <h3 data-i18n="authTitle" class="text-base font-bold text-slate-900">アカウント（個人別クラウド保存）</h3>
+          <p data-i18n="authDesc" class="text-xs text-slate-500 mt-0.5">ログインすると自分専用の記録を安全に同期します</p>
         </div>
         <button type="button" id="btn-close-auth-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -888,20 +895,20 @@
       <!-- ログイン前フォーム -->
       <div id="auth-logged-out-view" class="p-5 space-y-4">
         <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-          <button type="button" id="auth-tab-login" class="flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs transition cursor-pointer">ログイン</button>
-          <button type="button" id="auth-tab-signup" class="flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">新規登録</button>
+          <button type="button" id="auth-tab-login" data-i18n="login" class="flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs transition cursor-pointer">ログイン</button>
+          <button type="button" id="auth-tab-signup" data-i18n="signup" class="flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">新規登録</button>
         </div>
         <form id="auth-form" class="space-y-3">
           <div>
-            <label for="auth-email-input" class="block text-xs font-bold text-slate-700 mb-1">メールアドレス</label>
+            <label for="auth-email-input" data-i18n="email" class="block text-xs font-bold text-slate-700 mb-1">メールアドレス</label>
             <input type="email" id="auth-email-input" required placeholder="example@mail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
           <div>
-            <label for="auth-password-input" class="block text-xs font-bold text-slate-700 mb-1">パスワード（6文字以上）</label>
+            <label for="auth-password-input" data-i18n="password" class="block text-xs font-bold text-slate-700 mb-1">パスワード（6文字以上）</label>
             <input type="password" id="auth-password-input" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
           <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
-          <button type="submit" id="btn-auth-submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+          <button type="submit" id="btn-auth-submit" data-i18n="loginSubmit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
             ログインする
           </button>
         </form>
@@ -912,16 +919,16 @@
         <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
           <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            クラウド自動同期 ON
+            <span data-i18n="cloudSyncOn">クラウド自動同期 ON</span>
           </div>
           <p id="auth-user-email" class="text-sm font-bold text-slate-900 break-all">-</p>
           <p id="auth-last-sync" class="text-[11px] text-emerald-700">自分専用データとして安全に保護されています</p>
         </div>
         <div class="flex flex-col gap-2">
-          <button type="button" id="btn-supabase-sync-now" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
+          <button type="button" id="btn-supabase-sync-now" data-i18n="syncCloudNow" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
             今すぐクラウドと同期
           </button>
-          <button type="button" id="btn-auth-logout" class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer">
+          <button type="button" id="btn-auth-logout" data-i18n="logout" class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer">
             ログアウト
           </button>
         </div>
@@ -931,6 +938,414 @@
 
   <!-- アプリケーションロジック -->
   <script>
+    // =========================================================================
+    // 0. 多言語辞書（日本語 / English / Myanmar）
+    // =========================================================================
+    const LANG_STORAGE_KEY = 'plm_app_lang_v1';
+    const I18N = {
+      ja: {
+        appTitle: 'PLM分析数メモ',
+        appSubtitle: '自動打刻時刻枠・検体集計システム',
+        today: '今日',
+        login: 'ログイン',
+        signup: '新規登録',
+        logout: 'ログアウト',
+        dashboard: 'ダッシュボード',
+        backToRecord: '記録画面へ戻る',
+        driveNotConnected: 'Drive未連携',
+        driveConnected: 'Drive同期済',
+        driveSyncing: 'Drive同期中...',
+        excelImport: 'Excel取込',
+        excelExport: 'Excel出力',
+        dataManage: '出力・データ管理',
+        todayTotalShort: '本日計',
+        monthTotalShort: '月計',
+        amShort: '前',
+        pmShort: '後',
+        otShort: '外',
+        am: '前半',
+        pm: '後半',
+        ot: '時間外',
+        unitSample: '検体',
+        avgTime: '平均時間 (240分÷数)',
+        overtimeSlot: '残業枠カウント',
+        dayTotal: '本日の分析合計',
+        regularTotal: '定時内合計',
+        allWorkDays: '全稼働日',
+        dashTitle: '分析ダッシュボード（年間・月間・週間・日間集計）',
+        dashDesc: '一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します',
+        filterAll: 'すべて',
+        typePrimary: '一次分析',
+        typeDC: 'DC分析',
+        typePrimaryNum: '1. 一次分析',
+        typeDCNum: '2. DC分析',
+        deleteMonth: 'この月を削除',
+        periodDayCard: '日間（選択日）',
+        periodWeekCard: '週間（月〜日）',
+        periodMonthCard: '月間（選択月）',
+        periodAllCard: '全期間（年別比較）',
+        donutTitle: '建材別・構成比率（上位シェア）',
+        includeUnspecified: '未指定も含む',
+        total: '合計',
+        avgPerDay: '1稼働日あたり平均',
+        top1Material: '最多分析建材（Top1）',
+        limsListTitle: 'LIMS番号一覧（対象期間）',
+        colDateTime: '日付 / 時刻',
+        colType: '区分',
+        colLims: 'LIMS番号',
+        colMaterial: '建材名',
+        colAction: '操作',
+        colStampTime: '自動打刻時刻・区分',
+        navInput: '記録入力',
+        navList: '打刻リスト',
+        navDashboard: 'ダッシュボード',
+        navData: 'データ・Excel',
+        formTitle: '分析記録の登録',
+        modeSingle: '1検体',
+        modeBatch: '連続一括',
+        limsLabel: 'LIMS番号',
+        incrementLims: '+1 連番セット',
+        batchCountLabel: '連続登録する検体数',
+        batchHint: '末尾番号を自動で+1連番登録',
+        batchSuffix: '検体分を連続打刻',
+        materialLabel: '建材名・略号（31種マスタ）',
+        materialHint: '略号(K1, GSA等)や名称で検索',
+        freqMaterials: 'よく使う建材（ワンタップ選択）',
+        submitPrimary: '一次分析を今の時刻で自動打刻',
+        submitDC: 'DC分析を今の時刻で自動打刻',
+        rankingTitle: '検体種類ランキング（建材別）',
+        pDay: '日間',
+        pWeek: '週間',
+        pMonth: '月間',
+        pYear: '年間',
+        pAll: '全期間',
+        displayFilter: '表示区分:',
+        pageSizeLabel: '表示件数:',
+        sortOld: '古い順',
+        sortNew: '新しい順',
+        primarySlotTitle: '1. 一次分析（自動打刻時刻枠）',
+        dcSlotTitle: '2. DC分析（自動打刻時刻枠）',
+        tapToEdit: 'タップで編集・削除',
+        editTitle: '分析記録の編集',
+        analysisTypeLabel: '分析区分',
+        deleteSlot: 'この枠を削除',
+        cancel: 'キャンセル',
+        saveUpdate: '更新保存',
+        dataModalTitle: 'Google Drive連携・Excel出力・データ管理',
+        dataModalDesc: 'クラウド自動保存やExcel(.xlsx)での取り込み・書き出しが可能です',
+        gdriveTitle: 'Google Drive クラウド自動保存',
+        gdriveConnect: 'Googleアカウントで接続・同期',
+        syncNow: '今すぐ手動同期',
+        disconnect: '解除',
+        excelSectionTitle: 'Excelファイル (.xlsx) 出力・取込',
+        exportMonthExcel: '選択月のExcel出力 (.xlsx)',
+        exportAllExcel: '全期間まとめてExcel出力 (.xlsx)',
+        importExcelBtn: '既存のExcel (.xlsx) からデータを取り込む',
+        jsonSectionTitle: 'JSON バックアップ・復元',
+        exportJson: 'バックアップ保存 (.json)',
+        importJson: 'JSON復元',
+        seedDemo: 'サンプルデータをテスト投入',
+        clearDay: '選択日の記録を全削除',
+        authTitle: 'アカウント（個人別クラウド保存）',
+        authDesc: 'ログインすると自分専用の記録を安全に同期します',
+        email: 'メールアドレス',
+        password: 'パスワード（6文字以上）',
+        loginSubmit: 'ログインする',
+        signupSubmit: '新規アカウント登録',
+        cloudSyncOn: 'クラウド自動同期 ON',
+        syncCloudNow: '今すぐクラウドと同期',
+        emptyPrimary: '一次分析の自動打刻記録はまだありません',
+        emptyDC: 'DC分析の自動打刻記録はまだありません',
+        searchLimsPlaceholder: 'LIMS番号・建材名で検索...',
+        matSearchPlaceholder: '例: K1, GSA, Pタイル, ケイカル...',
+        editBtn: '編集',
+        deleteBtn: '削除',
+        prevBtn: '前へ',
+        nextBtn: '次へ'
+      },
+      en: {
+        appTitle: 'PLM Analysis Memo',
+        appSubtitle: 'Auto-Timestamp & Sample Tracker',
+        today: 'Today',
+        login: 'Login',
+        signup: 'Sign Up',
+        logout: 'Logout',
+        dashboard: 'Dashboard',
+        backToRecord: 'Back to Entry',
+        driveNotConnected: 'Drive Off',
+        driveConnected: 'Drive Synced',
+        driveSyncing: 'Syncing...',
+        excelImport: 'Import Excel',
+        excelExport: 'Export Excel',
+        dataManage: 'Data & Export',
+        todayTotalShort: 'Today',
+        monthTotalShort: 'Month',
+        amShort: 'AM',
+        pmShort: 'PM',
+        otShort: 'OT',
+        am: 'AM',
+        pm: 'PM',
+        ot: 'Overtime',
+        unitSample: 'samples',
+        avgTime: 'Avg time (240m÷cnt)',
+        overtimeSlot: 'Overtime ratio',
+        dayTotal: "Today's Total",
+        regularTotal: 'Regular hours',
+        allWorkDays: 'All workdays',
+        dashTitle: 'Analytics Dashboard (Year / Month / Week / Day)',
+        dashDesc: 'Switch Primary/DC or click period cards to update charts & rankings',
+        filterAll: 'All',
+        typePrimary: 'Primary',
+        typeDC: 'DC',
+        typePrimaryNum: '1. Primary',
+        typeDCNum: '2. DC',
+        deleteMonth: 'Delete Month',
+        periodDayCard: 'Daily (Selected)',
+        periodWeekCard: 'Weekly (Mon-Sun)',
+        periodMonthCard: 'Monthly',
+        periodAllCard: 'All Time',
+        donutTitle: 'Material Share (Top Breakdown)',
+        includeUnspecified: 'Include blank',
+        total: 'Total',
+        avgPerDay: 'Avg per workday',
+        top1Material: 'Top Material (#1)',
+        limsListTitle: 'LIMS List (Selected Period)',
+        colDateTime: 'Date / Time',
+        colType: 'Type',
+        colLims: 'LIMS No.',
+        colMaterial: 'Material',
+        colAction: 'Action',
+        colStampTime: 'Timestamp / Shift',
+        navInput: 'Entry',
+        navList: 'Logs',
+        navDashboard: 'Dashboard',
+        navData: 'Data/Excel',
+        formTitle: 'Register Sample',
+        modeSingle: 'Single',
+        modeBatch: 'Batch',
+        limsLabel: 'LIMS No.',
+        incrementLims: '+1 Next',
+        batchCountLabel: 'Batch count',
+        batchHint: 'Auto-increments trailing digits',
+        batchSuffix: 'samples at once',
+        materialLabel: 'Material / Code (31 master)',
+        materialHint: 'Search by code (K1, GSA...) or name',
+        freqMaterials: 'Frequent Materials (1-tap)',
+        submitPrimary: 'Stamp Primary Now',
+        submitDC: 'Stamp DC Now',
+        rankingTitle: 'Material Ranking',
+        pDay: 'Day',
+        pWeek: 'Week',
+        pMonth: 'Month',
+        pYear: 'Year',
+        pAll: 'All',
+        displayFilter: 'Shift:',
+        pageSizeLabel: 'Per page:',
+        sortOld: 'Oldest',
+        sortNew: 'Newest',
+        primarySlotTitle: '1. Primary Analysis (Auto-Stamped)',
+        dcSlotTitle: '2. DC Analysis (Auto-Stamped)',
+        tapToEdit: 'Tap row to edit/delete',
+        editTitle: 'Edit Record',
+        analysisTypeLabel: 'Analysis Type',
+        deleteSlot: 'Delete Row',
+        cancel: 'Cancel',
+        saveUpdate: 'Save Changes',
+        dataModalTitle: 'Google Drive Sync, Excel & Data',
+        dataModalDesc: 'Cloud backup and Excel (.xlsx) import / export',
+        gdriveTitle: 'Google Drive Auto-Save',
+        gdriveConnect: 'Connect Google Account',
+        syncNow: 'Sync Now',
+        disconnect: 'Disconnect',
+        excelSectionTitle: 'Excel (.xlsx) Export / Import',
+        exportMonthExcel: 'Export Selected Month (.xlsx)',
+        exportAllExcel: 'Export All Periods (.xlsx)',
+        importExcelBtn: 'Import from Excel (.xlsx)',
+        jsonSectionTitle: 'JSON Backup / Restore',
+        exportJson: 'Save Backup (.json)',
+        importJson: 'Restore JSON',
+        seedDemo: 'Add Demo Samples',
+        clearDay: 'Clear Selected Day',
+        authTitle: 'Account (Private Cloud Sync)',
+        authDesc: 'Sign in to securely sync your personal records',
+        email: 'Email address',
+        password: 'Password (min 6 chars)',
+        loginSubmit: 'Sign In',
+        signupSubmit: 'Create Account',
+        cloudSyncOn: 'Cloud Auto-Sync ON',
+        syncCloudNow: 'Sync with Cloud Now',
+        emptyPrimary: 'No Primary analysis records yet',
+        emptyDC: 'No DC analysis records yet',
+        searchLimsPlaceholder: 'Search LIMS No. or material...',
+        matSearchPlaceholder: 'e.g. K1, GSA, PP...',
+        editBtn: 'Edit',
+        deleteBtn: 'Del',
+        prevBtn: 'Prev',
+        nextBtn: 'Next'
+      },
+      my: {
+        appTitle: 'PLM စစ်ဆေးမှုမှတ်တမ်း',
+        appSubtitle: 'အချိန်အလိုအလျောက်မှတ်သားခြင်းနှင့် စာရင်းချုပ်စနစ်',
+        today: 'ယနေ့',
+        login: 'လော့ဂ်အင်',
+        signup: 'အကောင့်ဖွင့်ရန်',
+        logout: 'လော့ဂ်အောက်',
+        dashboard: 'ဒက်ရှ်ဘုတ်',
+        backToRecord: 'မှတ်တမ်းသို့ပြန်ရန်',
+        driveNotConnected: 'Drive မချိတ်',
+        driveConnected: 'Drive ချိတ်ပြီး',
+        driveSyncing: 'Sync လုပ်နေ...',
+        excelImport: 'Excel သွင်း',
+        excelExport: 'Excel ထုတ်',
+        dataManage: 'ဒေတာ/Excel',
+        todayTotalShort: 'ယနေ့စုစုပေါင်း',
+        monthTotalShort: 'လချုပ်',
+        amShort: 'နံနက်',
+        pmShort: 'နေ့လယ်',
+        otShort: 'OT',
+        am: 'ပထမပိုင်း',
+        pm: 'ဒုတိယပိုင်း',
+        ot: 'အချိန်ပို',
+        unitSample: 'ခု',
+        avgTime: 'ပျမ်းမျှအချိန် (၂၄၀မိနစ်÷ခုရေ)',
+        overtimeSlot: 'အချိန်ပို ရာခိုင်နှုန်း',
+        dayTotal: 'ယနေ့စုစုပေါင်း',
+        regularTotal: 'ပုံမှန်ချိန်စုစုပေါင်း',
+        allWorkDays: 'အလုပ်ရက်အားလုံး',
+        dashTitle: 'စာရင်းချုပ် ဒက်ရှ်ဘုတ် (နှစ်/လ/ပတ်/ရက်)',
+        dashDesc: 'Primary / DC ပြောင်း၍ ဂရပ်နှင့် အဆင့်သတ်မှတ်ချက်များကို ကြည့်နိုင်ပါသည်',
+        filterAll: 'အားလုံး',
+        typePrimary: 'ပထမစစ်ဆေး',
+        typeDC: 'DC စစ်ဆေး',
+        typePrimaryNum: '1. ပထမစစ်ဆေး (Primary)',
+        typeDCNum: '2. DC စစ်ဆေး (DC)',
+        deleteMonth: 'ဒီလကိုဖျက်ရန်',
+        periodDayCard: 'ရက်အလိုက်',
+        periodWeekCard: 'ပတ်အလိုက် (တနင်္လာ-တနင်္ဂနွေ)',
+        periodMonthCard: 'လအလိုက်',
+        periodAllCard: 'အားလုံး',
+        donutTitle: 'ပစ္စည်းအမျိုးအစားအလိုက် ရာခိုင်နှုန်း',
+        includeUnspecified: 'မသတ်မှတ်ထားပါဝင်',
+        total: 'စုစုပေါင်း',
+        avgPerDay: 'တစ်ရက်ပျမ်းမျှ',
+        top1Material: 'အများဆုံးပစ္စည်း (Top1)',
+        limsListTitle: 'LIMS နံပါတ်စာရင်း',
+        colDateTime: 'ရက်စွဲ / အချိန်',
+        colType: 'အမျိုးအစား',
+        colLims: 'LIMS နံပါတ်',
+        colMaterial: 'ပစ္စည်းအမည်',
+        colAction: 'လုပ်ဆောင်ချက်',
+        colStampTime: 'အချိန် / အပိုင်း',
+        navInput: 'မှတ်တမ်းသွင်း',
+        navList: 'စာရင်း',
+        navDashboard: 'ဒက်ရှ်ဘုတ်',
+        navData: 'ဒေတာ/Excel',
+        formTitle: 'စစ်ဆေးမှုမှတ်တမ်းသွင်းရန်',
+        modeSingle: '၁ ခု',
+        modeBatch: 'ဆက်တိုက်',
+        limsLabel: 'LIMS နံပါတ်',
+        incrementLims: '+1 နောက်တစ်ခု',
+        batchCountLabel: 'ဆက်တိုက်သွင်းမည့်အရေအတွက်',
+        batchHint: 'နောက်ဆုံးဂဏန်းကို အလိုအလျောက် +1 တိုးမည်',
+        batchSuffix: 'ခု ဆက်တိုက်မှတ်မည်',
+        materialLabel: 'ပစ္စည်းအမည် / အတိုကောက် (၃၁ မျိုး)',
+        materialHint: 'အတိုကောက် (K1, GSA...) သို့မဟုတ် အမည်ဖြင့်ရှာပါ',
+        freqMaterials: 'အသုံးများသောပစ္စည်းများ',
+        submitPrimary: 'ပထမစစ်ဆေး ယခုအချိန်မှတ်မည်',
+        submitDC: 'DC စစ်ဆေး ယခုအချိန်မှတ်မည်',
+        rankingTitle: 'ပစ္စည်းအမျိုးအစား အဆင့်သတ်မှတ်ချက်',
+        pDay: 'ရက်',
+        pWeek: 'ပတ်',
+        pMonth: 'လ',
+        pYear: 'နှစ်',
+        pAll: 'အားလုံး',
+        displayFilter: 'အပိုင်းရွေး:',
+        pageSizeLabel: 'ပြသမှု:',
+        sortOld: 'အဟောင်းအရင်',
+        sortNew: 'အသစ်အရင်',
+        primarySlotTitle: '1. ပထမစစ်ဆေး (အချိန်အလိုအလျောက်)',
+        dcSlotTitle: '2. DC စစ်ဆေး (အချိန်အလိုအလျောက်)',
+        tapToEdit: 'ပြင်ရန်/ဖျက်ရန် နှိပ်ပါ',
+        editTitle: 'မှတ်တမ်းပြင်ဆင်ရန်',
+        analysisTypeLabel: 'စစ်ဆေးမှုအမျိုးအစား',
+        deleteSlot: 'ဒီမှတ်တမ်းဖျက်ရန်',
+        cancel: 'မလုပ်တော့ပါ',
+        saveUpdate: 'သိမ်းဆည်းမည်',
+        dataModalTitle: 'Google Drive / Excel / ဒေတာစီမံခန့်ခွဲမှု',
+        dataModalDesc: 'Cloud သိမ်းဆည်းခြင်းနှင့် Excel (.xlsx) အသွင်း/အထုတ်',
+        gdriveTitle: 'Google Drive အလိုအလျောက်သိမ်းခြင်း',
+        gdriveConnect: 'Google အကောင့်ဖြင့်ချိတ်ဆက်ရန်',
+        syncNow: 'ယခု Sync လုပ်ရန်',
+        disconnect: 'ချိတ်ဖြုတ်',
+        excelSectionTitle: 'Excel ဖိုင် (.xlsx) အထုတ် / အသွင်း',
+        exportMonthExcel: 'ရွေးထားသောလ Excel ထုတ် (.xlsx)',
+        exportAllExcel: 'ကာလအားလုံး Excel ထုတ် (.xlsx)',
+        importExcelBtn: 'Excel (.xlsx) မှ ဒေတာသွင်းရန်',
+        jsonSectionTitle: 'JSON အရန်သိမ်း / ပြန်ယူ',
+        exportJson: 'အရန်သိမ်း (.json)',
+        importJson: 'JSON ပြန်ယူ',
+        seedDemo: 'နမူနာဒေတာထည့်ရန်',
+        clearDay: 'ရွေးထားသောရက် ဖျက်ရန်',
+        authTitle: 'အကောင့် (ကိုယ်ပိုင် Cloud သိမ်းဆည်းမှု)',
+        authDesc: 'မိမိကိုယ်ပိုင်မှတ်တမ်းကို လုံခြုံစွာသိမ်းဆည်းရန် လော့ဂ်အင်ဝင်ပါ',
+        email: 'အီးမေးလ်လိပ်စာ',
+        password: 'စကားဝှက် (၆ လုံးအထက်)',
+        loginSubmit: 'လော့ဂ်အင်ဝင်မည်',
+        signupSubmit: 'အကောင့်အသစ်ဖွင့်မည်',
+        cloudSyncOn: 'Cloud Sync ဖွင့်ထားသည်',
+        syncCloudNow: 'ယခု Cloud နှင့်ချိတ်မည်',
+        emptyPrimary: 'ပထမစစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
+        emptyDC: 'DC စစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
+        searchLimsPlaceholder: 'LIMS နံပါတ် သို့မဟုတ် ပစ္စည်းရှာရန်...',
+        matSearchPlaceholder: 'ဥပမာ: K1, GSA, PP...',
+        editBtn: 'ပြင်',
+        deleteBtn: 'ဖျက်',
+        prevBtn: 'ရှေ့',
+        nextBtn: 'နောက်'
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'ja';
+
+    function t(key) {
+      const dict = I18N[currentLang] || I18N.ja;
+      return dict[key] || I18N.ja[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = 'ja';
+      currentLang = lang;
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+      document.documentElement.lang = lang === 'my' ? 'my' : lang;
+
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect) langSelect.value = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      const dashLimsSearch = document.getElementById('dash-lims-search');
+      if (dashLimsSearch) dashLimsSearch.placeholder = t('searchLimsPlaceholder');
+      const matSearch = document.getElementById('material-search-input');
+      if (matSearch) matSearch.placeholder = t('matSearchPlaceholder');
+
+      const dashToggleLabel = document.getElementById('dashboard-toggle-label');
+      if (dashToggleLabel) {
+        dashToggleLabel.textContent = appState.dashboardOpen ? t('backToRecord') : t('dashboard');
+      }
+      const btnAuthSubmit = document.getElementById('btn-auth-submit');
+      if (btnAuthSubmit) {
+        btnAuthSubmit.textContent = authModalMode === 'signup' ? t('signupSubmit') : t('loginSubmit');
+      }
+
+      setAnalysisType(appState.analysisType);
+      updateAuthUI();
+      updateCloudStatusUI();
+      renderAll();
+    }
+
     // =========================================================================
     // 1. 建材マスタ（全31種・個別略号コード完全対応）
     // =========================================================================
@@ -1007,7 +1422,6 @@
       return trimmed;
     }
 
-    // LIMS番号のフォーマット: A000000-A1-000（最初の数字は桁数自由・7桁等も対応）
     const LIMS_FORMAT_REGEX = /^[A-Z]\d+-[A-Z]\d-\d{3}$/;
 
     function normalizeAndValidateLims(rawInput) {
@@ -1024,7 +1438,7 @@
         return {
           valid: false,
           value: normalized,
-          error: `形式エラー: 「${normalized}」は無効です。A000000-A1-000 の形式（英字1桁+数字複数桁-英字1桁+数字1桁-数字3桁）で入力してください。`
+          error: `形式エラー: 「${normalized}」は無効です。A000000-A1-000 の形式で入力してください。`
         };
       }
       return { valid: true, value: normalized, error: '' };
@@ -1067,7 +1481,7 @@
       selectedMaterial: '',
       materialSearch: '',
       chipFilterKeyword: '',
-      analysisType: 'primary', // 'primary'（一次分析） | 'dc'（DC分析）
+      analysisType: 'primary',
       entryMode: 'single',
       filterCategory: 'all',
       sortOrder: 'asc',
@@ -1079,7 +1493,7 @@
       dashYear: new Date().getFullYear(),
       dashMonth: new Date().getMonth() + 1,
       dashPeriod: 'year',
-      dashAnalysisType: 'all', // 'all' | 'primary' | 'dc'
+      dashAnalysisType: 'all',
       dashIncludeUnspecified: true,
       dashLimsSearch: '',
       mobileTab: 'input',
@@ -1124,9 +1538,9 @@
     }
 
     function getCategoryBadge(category) {
-      if (category === 'am') return { label: '前半', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
-      if (category === 'pm') return { label: '後半', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-      return { label: '時間外', cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+      if (category === 'am') return { label: t('am'), cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+      if (category === 'pm') return { label: t('pm'), cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      return { label: t('ot'), cls: 'bg-amber-50 text-amber-700 border-amber-200' };
     }
 
     function getCurrentTimestamp() {
@@ -1174,7 +1588,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 1日分のレコードを統一配列に変換（旧形式の時刻キー型も自動マイグレーション）
     function getNormalizedDayEntries(dateISO) {
       const raw = appState.records[dateISO];
       if (!raw) return [];
@@ -1246,7 +1659,7 @@
     }
 
     // =========================================================================
-    // 4-B. Supabase 認証（ログイン・新規登録）＆ 個人別クラウド同期
+    // 4-B. Supabase 認証 ＆ 個人別クラウド同期
     // =========================================================================
     function initSupabase() {
       if (typeof window.supabase === 'undefined') return;
@@ -1279,7 +1692,7 @@
         if (emailEl) emailEl.textContent = currentSupabaseUser.email;
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
-        label.textContent = 'ログイン';
+        label.textContent = t('login');
         if (loggedOutView) loggedOutView.classList.remove('hidden');
         if (loggedInView) loggedInView.classList.add('hidden');
       }
@@ -1321,10 +1734,9 @@
           const lastSyncEl = document.getElementById('auth-last-sync');
           if (lastSyncEl && data.updated_at) {
             const dt = new Date(data.updated_at);
-            lastSyncEl.textContent = `最終同期: ${dt.toLocaleString('ja-JP')}`;
+            lastSyncEl.textContent = `Last Sync: ${dt.toLocaleString()}`;
           }
         } else {
-          // クラウドにまだデータがない初回ログイン時はローカルデータをそのままアップロード
           await pushRecordsToSupabase(true);
         }
       } catch (err) {
@@ -1349,7 +1761,7 @@
 
         const lastSyncEl = document.getElementById('auth-last-sync');
         if (lastSyncEl) {
-          lastSyncEl.textContent = `最終同期: ${new Date(nowIso).toLocaleString('ja-JP')}`;
+          lastSyncEl.textContent = `Last Sync: ${new Date(nowIso).toLocaleString()}`;
         }
         if (!silent) showToast('クラウドにデータを保存しました', 'success');
       } catch (err) {
@@ -1393,25 +1805,25 @@
 
       if (appState.gdrive.syncing) {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
-        label.textContent = 'Drive同期中...';
+        label.textContent = t('driveSyncing');
         badge.textContent = 'SYNCING';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
       } else if (appState.gdrive.connected && appState.gdrive.accessToken) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        label.textContent = 'Drive同期済';
+        label.textContent = t('driveConnected');
         badge.textContent = 'ONLINE';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
         statusText.textContent = appState.gdrive.lastSyncedAt
-          ? `接続済み（最終同期: ${appState.gdrive.lastSyncedAt}）`
-          : 'Google Driveに接続済み（自動保存ON）';
+          ? `Connected (Last: ${appState.gdrive.lastSyncedAt})`
+          : 'Google Drive Connected';
         syncNowBtn.classList.remove('hidden');
         disconnectBtn.classList.remove('hidden');
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
-        label.textContent = 'Drive未連携';
+        label.textContent = t('driveNotConnected');
         badge.textContent = 'OFF';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
-        statusText.textContent = '未接続（現在はブラウザ内に自動保存中）';
+        statusText.textContent = 'Local Auto-Save Active';
         syncNowBtn.classList.add('hidden');
         disconnectBtn.classList.add('hidden');
       }
@@ -1447,9 +1859,9 @@
           }
           appState.gdrive.accessToken = tokenResponse.access_token;
           appState.gdrive.connected = true;
-      document.getElementById('gdrive-client-id').value = appState.gdrive.clientId || '';
-      updateCloudStatusUI();
-          showToast('Google Driveに接続しました。クラウドデータを確認中...', 'success');
+          document.getElementById('gdrive-client-id').value = appState.gdrive.clientId || '';
+          updateCloudStatusUI();
+          showToast('Google Driveに接続しました', 'success');
           await syncWithGoogleDrive();
         }
       });
@@ -1576,7 +1988,7 @@
     }
 
     // =========================================================================
-    // 5. Excel (.xlsx) エクスポート ＆ インポート（備考列=建材名完全対応）
+    // 5. Excel (.xlsx) エクスポート ＆ インポート
     // =========================================================================
     function buildMonthWorksheet(year, month) {
       const daysInMonth = new Date(year, month, 0).getDate();
@@ -1596,7 +2008,6 @@
       aoa.push(row1);
       aoa.push(row2);
 
-      // 各日の記録をExcelの73枠にマッピング（同枠重複時は空き枠へ自動配置）
       const daySlotMaps = {};
       dateStrList.forEach(dateStr => {
         const entries = getNormalizedDayEntries(dateStr);
@@ -1717,7 +2128,6 @@
             const yMatch = sheetName.match(/(20\d{2})/);
             if (yMatch) sheetYear = parseInt(yMatch[1], 10);
 
-            // 日付行（0〜5行目）を検索
             let dateRowIdx = -1;
             let headerRowIdx = -1;
             for (let r = 0; r < Math.min(8, rows.length); r++) {
@@ -1734,7 +2144,6 @@
             const headerRow = rows[headerRowIdx] || [];
             const colDatePairs = [];
 
-            // 各列から日付と「LIMS列 / 備考(建材名)列」のペアを正確に検出
             for (let c = 0; c < dateRow.length; c++) {
               const rawCell = dateRow[c];
               let isoDate = '';
@@ -1753,10 +2162,8 @@
               }
 
               if (isoDate) {
-                // ヘッダー行でLIMS列・備考列の正確な位置を特定
                 let limsCol = c;
                 let matCol = c + 1;
-                const h0 = String(headerRow[c] || '').trim();
                 const h1 = String(headerRow[c + 1] || '').trim();
                 const h2 = String(headerRow[c + 2] || '').trim();
                 if (/備考|建材/.test(h2) && /LIMS/i.test(h1)) {
@@ -1810,7 +2217,6 @@
                 const existingIdx = dayList.findIndex(item => item.lims === limsVal && item.exactTime === exactTime);
 
                 if (existingIdx >= 0) {
-                  // 既存データがあり、建材名が未指定だった場合は備考の建材名で上書き修復
                   if (normalizedMat && dayList[existingIdx].material !== normalizedMat) {
                     dayList[existingIdx].material = normalizedMat;
                     updatedCount++;
@@ -1841,7 +2247,7 @@
           } else if (skippedDupCount > 0) {
             showToast(`新規データなし（すべて登録済みです: ${skippedDupCount}件スキップ）`, 'info');
           } else {
-            showToast('取り込める分析データが見つかりませんでした（日付・時刻列の形式をご確認ください）', 'warning');
+            showToast('取り込める分析データが見つかりませんでした', 'warning');
           }
         } catch (err) {
           console.error('Excel import error:', err);
@@ -1862,19 +2268,19 @@
       const submitText = document.getElementById('submit-btn-text');
 
       if (appState.analysisType === 'primary') {
-        btnPrimary.className = 'py-2 px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
+        btnPrimary.className = 'py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
         btnPrimary.querySelector('span').className = 'w-2 h-2 rounded-full bg-sky-600';
-        btnDc.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
+        btnDc.className = 'py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
         btnDc.querySelector('span').className = 'w-2 h-2 rounded-full bg-slate-300';
-        submitBtn.className = 'w-full py-3 px-4 rounded-xl bg-lab-600 hover:bg-lab-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm shadow-lab-600/20 transition flex items-center justify-center gap-2 cursor-pointer';
-        submitText.textContent = '一次分析を今の時刻で自動打刻';
+        submitBtn.className = 'w-full py-2.5 sm:py-3 px-4 rounded-xl bg-lab-600 hover:bg-lab-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm shadow-lab-600/20 transition flex items-center justify-center gap-2 cursor-pointer';
+        submitText.textContent = t('submitPrimary');
       } else {
-        btnDc.className = 'py-2 px-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
+        btnDc.className = 'py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
         btnDc.querySelector('span').className = 'w-2 h-2 rounded-full bg-purple-600';
-        btnPrimary.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
+        btnPrimary.className = 'py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
         btnPrimary.querySelector('span').className = 'w-2 h-2 rounded-full bg-slate-300';
-        submitBtn.className = 'w-full py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm shadow-purple-600/20 transition flex items-center justify-center gap-2 cursor-pointer';
-        submitText.textContent = 'DC分析を今の時刻で自動打刻';
+        submitBtn.className = 'w-full py-2.5 sm:py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm shadow-purple-600/20 transition flex items-center justify-center gap-2 cursor-pointer';
+        submitText.textContent = t('submitDC');
       }
     }
 
@@ -1882,7 +2288,7 @@
       const badge = document.getElementById('live-clock-badge');
       if (!badge) return;
       const { exactTime, category } = getCurrentTimestamp();
-      const catLabel = category === 'am' ? '前半' : (category === 'pm' ? '後半' : '時間外');
+      const catLabel = category === 'am' ? t('am') : (category === 'pm' ? t('pm') : t('ot'));
       badge.textContent = `${exactTime} (${catLabel})`;
     }
 
@@ -1960,7 +2366,7 @@
       }
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-3 text-center text-xs text-slate-400">一致する建材がありません</div>`;
+        grid.innerHTML = `<div class="col-span-full py-3 text-center text-xs text-slate-400">No match</div>`;
         return;
       }
 
@@ -2019,7 +2425,6 @@
       }
 
       const lower = trimmed.toLowerCase();
-      // 1. 略号（code）または名称の完全一致（大文字・小文字区別なし）を最優先で自動選択
       const exactMatch = MATERIAL_MASTER.find(
         m => m.code.toLowerCase() === lower || m.name.toLowerCase() === lower
       );
@@ -2031,7 +2436,6 @@
         return;
       }
 
-      // 2. 旧略号（p -> PP, g -> GG 等）の互換マッチ
       const aliasName = MATERIAL_CODE_MAP[trimmed.toUpperCase()];
       if (aliasName) {
         appState.selectedMaterial = aliasName;
@@ -2041,7 +2445,6 @@
         return;
       }
 
-      // 3. 部分一致が1件以上ある場合は先頭候補を自動選択
       const filtered = MATERIAL_MASTER.filter(
         m => m.name.toLowerCase().includes(lower) || m.code.toLowerCase().includes(lower)
       );
@@ -2087,8 +2490,7 @@
         ? Math.min(20, Math.max(2, parseInt(document.getElementById('batch-count-input').value || '2', 10)))
         : 1;
 
-      // 一次分析・DC分析を問わず、同じLIMS番号が既に登録されていないか全体重複チェック
-      const typeLabel = appState.analysisType === 'dc' ? 'DC分析' : '一次分析';
+      const typeLabel = appState.analysisType === 'dc' ? t('typeDC') : t('typePrimary');
       let checkLims = check.value;
       for (let i = 0; i < count; i++) {
         let duplicateFound = null;
@@ -2101,14 +2503,13 @@
         });
 
         if (duplicateFound) {
-          const prevType = duplicateFound.item.analysisType === 'dc' ? 'DC分析' : '一次分析';
-          const prevMat = duplicateFound.item.material || '未指定';
-          const prevDate = duplicateFound.dateISO === dateISO ? `本日 ${duplicateFound.item.exactTime}` : duplicateFound.dateISO;
-          errBox.textContent = `重複エラー: 「${checkLims}」は既に${prevType}で登録済みです（${prevDate} / 建材: ${prevMat}）。同じLIMS番号は登録できません。`;
+          const prevType = duplicateFound.item.analysisType === 'dc' ? 'DC' : 'Primary';
+          const prevDate = duplicateFound.dateISO === dateISO ? `${duplicateFound.item.exactTime}` : duplicateFound.dateISO;
+          errBox.textContent = `重複 / Duplicate: 「${checkLims}」 (${prevType} / ${prevDate})`;
           errBox.classList.remove('hidden');
           limsInput.classList.add('border-rose-500', 'bg-rose-50/40');
           limsInput.focus();
-          showToast(`重複エラー: ${checkLims} は既に${prevType}で登録済みです`, 'error');
+          showToast(`Duplicate: ${checkLims}`, 'error');
           return;
         }
         checkLims = incrementLimsString(checkLims);
@@ -2131,7 +2532,6 @@
       setDayEntries(dateISO, dayList);
       saveRecordsToStorage();
 
-      // 登録した枠の最終ページへ自動移動
       const typeFiltered = dayList.filter(item =>
         item.analysisType === appState.analysisType &&
         (appState.filterCategory === 'all' || item.category === appState.filterCategory)
@@ -2145,12 +2545,11 @@
 
       showToast(
         count > 1
-          ? `${typeLabel}を ${count}検体 連続打刻しました (${exactTime})`
-          : `${typeLabel} [${check.value}] を自動打刻しました (${exactTime})`,
+          ? `${typeLabel}: ${count} samples (${exactTime})`
+          : `${typeLabel} [${check.value}] (${exactTime})`,
         'success'
       );
 
-      // 入力後リセット（LIMS番号・建材名・検索欄すべてクリア）
       limsInput.value = '';
       document.getElementById('btn-clear-lims').classList.add('hidden');
       appState.selectedMaterial = '';
@@ -2191,13 +2590,13 @@
       if (!target) return;
 
       document.getElementById('edit-record-id').value = target.id;
-      document.getElementById('edit-modal-subtitle').textContent = `${formatDisplayDate(appState.currentDate)} / 打刻時刻 ${target.exactTime}`;
+      document.getElementById('edit-modal-subtitle').textContent = `${formatDisplayDate(appState.currentDate)} / ${target.exactTime}`;
       document.getElementById('edit-lims-input').value = target.lims;
       document.getElementById('edit-lims-error-msg').classList.add('hidden');
       setEditAnalysisType(target.analysisType);
 
       const select = document.getElementById('edit-material-select');
-      select.innerHTML = `<option value="">-- 未指定（空欄） --</option>` +
+      select.innerHTML = `<option value="">-- 未指定 --</option>` +
         MATERIAL_NAMES.map(name => `<option value="${escapeHtml(name)}" ${name === target.material ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('');
 
       const modal = document.getElementById('edit-modal');
@@ -2226,23 +2625,15 @@
 
       const nextType = document.getElementById('edit-analysis-type-value').value === 'dc' ? 'dc' : 'primary';
 
-      // 自分以外の全レコード（一次分析・DC分析問わず）に同じLIMS番号が存在しないか重複チェック
       let duplicateFound = null;
       Object.entries(appState.records).forEach(([dKey, list]) => {
         if (duplicateFound || !Array.isArray(list)) return;
-        const hit = list.find(item =>
-          item.id !== recordId &&
-          item.lims === check.value
-        );
-        if (hit) {
-          duplicateFound = { dateISO: dKey, item: hit };
-        }
+        const hit = list.find(item => item.id !== recordId && item.lims === check.value);
+        if (hit) duplicateFound = { dateISO: dKey, item: hit };
       });
 
       if (duplicateFound) {
-        const prevType = duplicateFound.item.analysisType === 'dc' ? 'DC分析' : '一次分析';
-        const prevMat = duplicateFound.item.material || '未指定';
-        errBox.textContent = `重複エラー: 「${check.value}」は既に${prevType}で登録済みです（${duplicateFound.dateISO} / 建材: ${prevMat}）。`;
+        errBox.textContent = `重複 / Duplicate: 「${check.value}」 (${duplicateFound.dateISO})`;
         errBox.classList.remove('hidden');
         return;
       }
@@ -2256,7 +2647,7 @@
         setDayEntries(appState.currentDate, entries);
         saveRecordsToStorage();
         renderAll();
-        showToast('分析記録を更新しました', 'success');
+        showToast('Updated', 'success');
       }
       closeEditModal();
     }
@@ -2268,11 +2659,11 @@
       saveRecordsToStorage();
       renderAll();
       closeEditModal();
-      showToast('選択した枠を削除しました', 'info');
+      showToast('Deleted', 'info');
     }
 
     // =========================================================================
-    // 8. 自動打刻時刻枠（1. 一次分析 / 2. DC分析 + ページネーション）描画
+    // 8. 自動打刻時刻枠描画
     // =========================================================================
     function renderPaginatedSlotList({ containerId, paginationId, badgeId, items, currentPage, onPageChange, emptyTitle }) {
       const container = document.getElementById(containerId);
@@ -2280,7 +2671,7 @@
       const badge = document.getElementById(badgeId);
       if (!container || !pagContainer) return;
 
-      badge.textContent = `${items.length}件`;
+      badge.textContent = `${items.length}`;
 
       if (items.length === 0) {
         container.innerHTML = `
@@ -2289,7 +2680,6 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <p class="text-xs font-bold text-slate-600">${escapeHtml(emptyTitle)}</p>
-            <p class="text-[11px] text-slate-400 mt-1">左側のフォームから自動打刻するとここに記録されます</p>
           </div>
         `;
         pagContainer.innerHTML = '';
@@ -2308,7 +2698,7 @@
           ? startIdx + idx + 1
           : items.length - (startIdx + idx);
         const catInfo = getCategoryBadge(item.category);
-        const matLabel = item.material || '（建材未指定）';
+        const matLabel = item.material || '（未指定）';
         const matCls = item.material ? 'text-slate-800 font-semibold' : 'text-slate-400 italic';
 
         return `
@@ -2325,7 +2715,7 @@
               <span class="text-xs sm:text-sm ${matCls} block truncate">${escapeHtml(matLabel)}</span>
             </div>
             <div class="hidden sm:flex sm:col-span-1 justify-end">
-              <span class="px-2 py-1 rounded-lg border border-slate-200 bg-white group-hover:border-lab-400 group-hover:text-lab-700 text-[11px] font-bold text-slate-600 transition">編集</span>
+              <span class="px-2 py-1 rounded-lg border border-slate-200 bg-white group-hover:border-lab-400 group-hover:text-lab-700 text-[11px] font-bold text-slate-600 transition">${escapeHtml(t('editBtn'))}</span>
             </div>
           </div>
         `;
@@ -2335,7 +2725,6 @@
         row.addEventListener('click', () => openEditModal(row.getAttribute('data-id')));
       });
 
-      // ページネーション描画
       pagContainer.classList.remove('hidden');
       const pages = [];
       for (let p = 1; p <= totalPages; p++) {
@@ -2356,12 +2745,12 @@
 
       pagContainer.innerHTML = `
         <span class="text-[11px] font-semibold text-slate-500">
-          全 ${items.length}件中 ${startIdx + 1}〜${Math.min(items.length, startIdx + pageSize)}件目 (Page ${safePage}/${totalPages})
+          ${startIdx + 1}-${Math.min(items.length, startIdx + pageSize)} / ${items.length} (Page ${safePage}/${totalPages})
         </span>
         <div class="flex items-center gap-1">
-          <button type="button" data-page="${safePage - 1}" ${safePage <= 1 ? 'disabled' : ''} class="pag-num-btn px-2.5 h-7 rounded-lg border border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-100 transition cursor-pointer">前へ</button>
+          <button type="button" data-page="${safePage - 1}" ${safePage <= 1 ? 'disabled' : ''} class="pag-num-btn px-2.5 h-7 rounded-lg border border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-100 transition cursor-pointer">${escapeHtml(t('prevBtn'))}</button>
           ${pageButtonsHtml}
-          <button type="button" data-page="${safePage + 1}" ${safePage >= totalPages ? 'disabled' : ''} class="pag-num-btn px-2.5 h-7 rounded-lg border border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-100 transition cursor-pointer">次へ</button>
+          <button type="button" data-page="${safePage + 1}" ${safePage >= totalPages ? 'disabled' : ''} class="pag-num-btn px-2.5 h-7 rounded-lg border border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-100 transition cursor-pointer">${escapeHtml(t('nextBtn'))}</button>
         </div>
       `;
 
@@ -2395,7 +2784,7 @@
         items: primaryItems,
         currentPage: appState.primaryPage,
         onPageChange: (p) => { appState.primaryPage = p; renderTimeline(); },
-        emptyTitle: '一次分析の自動打刻記録はまだありません'
+        emptyTitle: t('emptyPrimary')
       });
 
       renderPaginatedSlotList({
@@ -2405,7 +2794,7 @@
         items: dcItems,
         currentPage: appState.dcPage,
         onPageChange: (p) => { appState.dcPage = p; renderTimeline(); },
-        emptyTitle: 'DC分析の自動打刻記録はまだありません'
+        emptyTitle: t('emptyDC')
       });
     }
 
@@ -2421,15 +2810,14 @@
       const regularTotal = amCount + pmCount;
 
       document.getElementById('stat-am-count').textContent = amCount;
-      document.getElementById('stat-am-avg').textContent = amCount > 0 ? `${(240 / amCount).toFixed(1)} 分/件` : '-';
+      document.getElementById('stat-am-avg').textContent = amCount > 0 ? `${(240 / amCount).toFixed(1)} m` : '-';
       document.getElementById('stat-pm-count').textContent = pmCount;
-      document.getElementById('stat-pm-avg').textContent = pmCount > 0 ? `${(240 / pmCount).toFixed(1)} 分/件` : '-';
+      document.getElementById('stat-pm-avg').textContent = pmCount > 0 ? `${(240 / pmCount).toFixed(1)} m` : '-';
       document.getElementById('stat-ot-count').textContent = otCount;
       document.getElementById('stat-ot-ratio').textContent = dayTotal > 0 ? `${Math.round((otCount / dayTotal) * 100)}%` : '0%';
       document.getElementById('stat-day-total').textContent = dayTotal;
-      document.getElementById('stat-regular-total').textContent = `${regularTotal} 検体`;
+      document.getElementById('stat-regular-total').textContent = `${regularTotal} ${t('unitSample')}`;
 
-      // モバイル用バッジ・バー更新
       const mobileTabCount = document.getElementById('mobile-tab-count');
       if (mobileTabCount) mobileTabCount.textContent = dayTotal;
       const mobileBottomBadge = document.getElementById('mobile-bottom-badge');
@@ -2462,14 +2850,14 @@
         }
       });
 
-      document.getElementById('stat-month-label').textContent = `${Number(mStr)}月累計`;
+      document.getElementById('stat-month-label').textContent = `${Number(mStr)}M`;
       document.getElementById('stat-month-total').textContent = monthTotal;
-      document.getElementById('stat-month-days').textContent = `記録日数: ${activeDays}日`;
+      document.getElementById('stat-month-days').textContent = `Days: ${activeDays}`;
       const mbMonth = document.getElementById('mobile-bar-month-total');
       if (mbMonth) mbMonth.textContent = monthTotal;
 
       const topMatEntry = Object.entries(matCounts).sort((a, b) => b[1] - a[1])[0];
-      document.getElementById('stat-top-material').textContent = topMatEntry ? `最多: ${topMatEntry[0].split('（')[0]}` : '-';
+      document.getElementById('stat-top-material').textContent = topMatEntry ? `Top: ${topMatEntry[0].split('（')[0]}` : '-';
     }
 
     function getEntriesForPeriod(period, refDateISO, yearNum, monthNum, analysisTypeFilter = 'all') {
@@ -2504,26 +2892,26 @@
       const entries = getEntriesForPeriod(period, appState.currentDate, y, m, 'all');
 
       const hintMap = {
-        day: `対象: ${formatDisplayDate(appState.currentDate)} (日間)`,
-        week: `対象: ${weekRange.label} (週間)`,
-        month: `対象: ${y}年${m}月 (月間)`,
-        year: `対象: ${y}年 (年間)`,
-        all: '対象: 全期間累計'
+        day: `${formatDisplayDate(appState.currentDate)}`,
+        week: `${weekRange.label}`,
+        month: `${y}/${m}`,
+        year: `${y}`,
+        all: t('pAll')
       };
       document.getElementById('period-range-hint').textContent = hintMap[period] || '';
 
       const counts = {};
       entries.forEach(item => {
-        const key = item.material || '未指定（建材未入力）';
+        const key = item.material || '（未指定）';
         counts[key] = (counts[key] || 0) + 1;
       });
 
       const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      document.getElementById('analytics-distinct-count').textContent = `全${sorted.length}種 / 合計${entries.length}件`;
+      document.getElementById('analytics-distinct-count').textContent = `${sorted.length} types / ${entries.length}`;
 
       const container = document.getElementById('material-breakdown-list');
       if (sorted.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">この期間の分析記録はまだありません</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No data</p>`;
         return;
       }
 
@@ -2537,7 +2925,7 @@
               <span class="font-bold text-slate-800 truncate pr-2">
                 <span class="text-[11px] font-mono text-slate-400 mr-1">${idx + 1}.</span>${escapeHtml(name)}
               </span>
-              <span class="font-mono font-bold text-emerald-700 shrink-0">${cnt}件 <span class="text-[10px] text-slate-400">(${pct}%)</span></span>
+              <span class="font-mono font-bold text-emerald-700 shrink-0">${cnt} <span class="text-[10px] text-slate-400">(${pct}%)</span></span>
             </div>
             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
               <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
@@ -2552,31 +2940,28 @@
       const monthSelect = document.getElementById('dash-month-select');
       if (!yearSelect || !monthSelect) return;
 
-      // 年選択肢を動的生成
       const yearsSet = new Set([new Date().getFullYear(), appState.dashYear]);
       Object.keys(appState.records).forEach(d => yearsSet.add(parseInt(d.slice(0, 4), 10)));
       const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
-      yearSelect.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${yr === appState.dashYear ? 'selected' : ''}>${yr}年</option>`).join('');
+      yearSelect.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${yr === appState.dashYear ? 'selected' : ''}>${yr}</option>`).join('');
       monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
-        .map(mo => `<option value="${mo}" ${mo === appState.dashMonth ? 'selected' : ''}>${mo}月</option>`).join('');
+        .map(mo => `<option value="${mo}" ${mo === appState.dashMonth ? 'selected' : ''}>${mo}</option>`).join('');
 
       const weekRange = getWeekRangeISO(appState.currentDate);
-      document.getElementById('dash-week-label').textContent = `週(${weekRange.label})`;
+      document.getElementById('dash-week-label').textContent = `(${weekRange.label})`;
 
-      // 一次分析 vs DC分析 内訳計算
       const periodAllTypes = getEntriesForPeriod(appState.dashPeriod, appState.currentDate, appState.dashYear, appState.dashMonth, 'all');
       const primCnt = periodAllTypes.filter(r => r.analysisType !== 'dc').length;
       const dcCnt = periodAllTypes.filter(r => r.analysisType === 'dc').length;
       const bothCnt = periodAllTypes.length;
-      const scopeNames = { day: '選択日 合計', week: '選択週 合計', month: `${appState.dashMonth}月計 合計`, year: `${appState.dashYear}年計 合計`, all: '全期間 合計' };
-      document.getElementById('dash-split-scope-label').textContent = scopeNames[appState.dashPeriod] || '対象期間 合計';
+      const scopeNames = { day: t('periodDayCard'), week: t('periodWeekCard'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
+      document.getElementById('dash-split-scope-label').textContent = scopeNames[appState.dashPeriod] || '';
       document.getElementById('dash-split-total').textContent = bothCnt;
       document.getElementById('dash-split-primary').textContent = primCnt;
       document.getElementById('dash-split-primary-pct').textContent = `(${bothCnt > 0 ? Math.round((primCnt / bothCnt) * 100) : 0}%)`;
       document.getElementById('dash-split-dc').textContent = dcCnt;
       document.getElementById('dash-split-dc-pct').textContent = `(${bothCnt > 0 ? Math.round((dcCnt / bothCnt) * 100) : 0}%)`;
 
-      // 5期間カード更新
       const tFilter = appState.dashAnalysisType;
       const dayEntries = getEntriesForPeriod('day', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
       const weekEntries = getEntriesForPeriod('week', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
@@ -2586,18 +2971,17 @@
 
       const countDays = arr => new Set(arr.map(x => x.dateISO)).size;
       document.getElementById('dash-day-count').textContent = dayEntries.length;
-      document.getElementById('dash-day-sub').textContent = `${Number(appState.currentDate.split('-')[1])}月${Number(appState.currentDate.split('-')[2])}日 実績`;
+      document.getElementById('dash-day-sub').textContent = `${appState.currentDate}`;
       document.getElementById('dash-week-count').textContent = weekEntries.length;
-      document.getElementById('dash-week-sub').textContent = `${weekRange.label} (稼働${countDays(weekEntries)}日)`;
+      document.getElementById('dash-week-sub').textContent = `${weekRange.label} (${countDays(weekEntries)}d)`;
       document.getElementById('dash-month-count').textContent = monthEntries.length;
-      document.getElementById('dash-month-sub').textContent = `${appState.dashMonth}月計 (稼働${countDays(monthEntries)}日)`;
-      document.getElementById('dash-year-card-title').textContent = `年間（${appState.dashYear}年）`;
+      document.getElementById('dash-month-sub').textContent = `${appState.dashMonth}M (${countDays(monthEntries)}d)`;
+      document.getElementById('dash-year-card-title').textContent = `${t('pYear')} (${appState.dashYear})`;
       document.getElementById('dash-year-count').textContent = yearEntries.length;
-      document.getElementById('dash-year-sub').textContent = `${appState.dashYear}年計 (稼働${countDays(yearEntries)}日)`;
+      document.getElementById('dash-year-sub').textContent = `${appState.dashYear} (${countDays(yearEntries)}d)`;
       document.getElementById('dash-all-count').textContent = allEntries.length;
-      document.getElementById('dash-all-sub').textContent = `全期間 (稼働${countDays(allEntries)}日)`;
+      document.getElementById('dash-all-sub').textContent = `${t('pAll')} (${countDays(allEntries)}d)`;
 
-      // 建材別の固定カラーパレット（棒グラフとドーナツグラフで共通利用）
       const palette = ['#0d9488', '#4f46e5', '#0284c7', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b'];
       const activeEntries = getEntriesForPeriod(appState.dashPeriod, appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
       const filteredForDonut = appState.dashIncludeUnspecified
@@ -2606,7 +2990,7 @@
 
       const matCounts = {};
       filteredForDonut.forEach(item => {
-        const key = item.material || '未指定（建材未入力）';
+        const key = item.material || '（未指定）';
         matCounts[key] = (matCounts[key] || 0) + 1;
       });
       const sortedMats = Object.entries(matCounts).sort((a, b) => b[1] - a[1]);
@@ -2617,34 +3001,24 @@
       });
       const getMatColor = (matName) => materialColorMap[matName] || '#64748b';
 
-      // バーチャート描画（選択年の1月〜12月：下の建材名・ドーナツグラフと同じ色の積み上げ棒グラフ）
       const monthlyData = Array.from({ length: 12 }, (_, idx) => {
         const mo = idx + 1;
         const moEntries = getEntriesForPeriod('month', appState.currentDate, appState.dashYear, mo, tFilter);
         const moFiltered = appState.dashIncludeUnspecified ? moEntries : moEntries.filter(r => Boolean(r.material));
         const moMatCounts = {};
         moFiltered.forEach(item => {
-          const k = item.material || '未指定（建材未入力）';
+          const k = item.material || '（未指定）';
           moMatCounts[k] = (moMatCounts[k] || 0) + 1;
         });
         const segments = Object.entries(moMatCounts)
           .sort((a, b) => b[1] - a[1])
-          .map(([name, cnt]) => ({
-            name,
-            cnt,
-            color: getMatColor(name)
-          }));
+          .map(([name, cnt]) => ({ name, cnt, color: getMatColor(name) }));
         const topEntry = segments[0];
-        return {
-          mo,
-          val: moFiltered.length,
-          segments,
-          topMat: topEntry ? topEntry.name : ''
-        };
+        return { mo, val: moFiltered.length, segments, topMat: topEntry ? topEntry.name : '' };
       });
       const maxBar = Math.max(1, ...monthlyData.map(d => d.val));
-      document.getElementById('dash-chart-title').textContent = `${appState.dashYear}年 月別分析推移（1月〜12月・建材色連動）`;
-      document.getElementById('dash-chart-subtitle').textContent = `期間合計: ${yearEntries.length} 検体`;
+      document.getElementById('dash-chart-title').textContent = `${appState.dashYear} (1-12)`;
+      document.getElementById('dash-chart-subtitle').textContent = `${t('total')}: ${yearEntries.length}`;
 
       const barChart = document.getElementById('dash-bar-chart');
       barChart.innerHTML = monthlyData.map(({ mo, val, segments, topMat }) => {
@@ -2655,17 +3029,17 @@
           ? `<div class="w-full h-full bg-slate-200"></div>`
           : segments.map(seg => {
               const segPct = (seg.cnt / val) * 100;
-              return `<div title="${escapeHtml(seg.name)}: ${seg.cnt}件" style="height: ${segPct}%; background-color: ${seg.color};" class="w-full"></div>`;
+              return `<div title="${escapeHtml(seg.name)}: ${seg.cnt}" style="height: ${segPct}%; background-color: ${seg.color};" class="w-full"></div>`;
             }).join('');
         return `
-          <button type="button" data-mo="${mo}" title="${topMat ? `最多: ${escapeHtml(topMat)} (${val}件)` : ''}" class="dash-mo-bar flex-1 min-w-[26px] h-full flex flex-col items-center justify-end gap-1 group cursor-pointer">
+          <button type="button" data-mo="${mo}" title="${topMat ? `Top: ${escapeHtml(topMat)} (${val})` : ''}" class="dash-mo-bar flex-1 min-w-[26px] h-full flex flex-col items-center justify-end gap-1 group cursor-pointer">
             <span class="text-[10px] font-mono font-bold ${val > 0 ? 'text-slate-700' : 'text-slate-400'}">${val}</span>
             <div class="w-full max-w-[36px] bg-slate-200/60 rounded-t-lg h-28 flex items-end overflow-hidden ${ringCls}">
               <div class="w-full rounded-t-lg overflow-hidden flex flex-col-reverse transition-all duration-300" style="height: ${heightPct}%; opacity: ${isCurrentMo ? '1' : '0.8'};">
                 ${stackedInner}
               </div>
             </div>
-            <span class="text-[11px] font-bold ${isCurrentMo ? 'text-slate-900 underline' : 'text-slate-500'}">${mo}月</span>
+            <span class="text-[11px] font-bold ${isCurrentMo ? 'text-slate-900 underline' : 'text-slate-500'}">${mo}</span>
           </button>
         `;
       }).join('');
@@ -2685,24 +3059,23 @@
         });
       });
 
-      // ドーナツグラフ・構成比率描画
       const donutTotal = filteredForDonut.length;
-      const typeLabelMap = { all: 'すべて', primary: '一次分析', dc: 'DC分析' };
-      const periodLabelMap = { day: '選択日', week: '選択週', month: `${appState.dashMonth}月`, year: `${appState.dashYear}年`, all: '全期間' };
+      const typeLabelMap = { all: t('filterAll'), primary: t('typePrimary'), dc: t('typeDC') };
+      const periodLabelMap = { day: t('pDay'), week: t('pWeek'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
 
       document.getElementById('chart-donut-period-badge').textContent = `${periodLabelMap[appState.dashPeriod]}・${typeLabelMap[tFilter]}`;
-      document.getElementById('donut-total-count').textContent = `${donutTotal}件`;
+      document.getElementById('donut-total-count').textContent = `${donutTotal}`;
 
       const donutEl = document.getElementById('chart-material-donut');
       const legendEl = document.getElementById('chart-material-legend');
 
       if (donutTotal === 0 || sortedMats.length === 0) {
         donutEl.style.background = 'conic-gradient(#e2e8f0 0% 100%)';
-        legendEl.innerHTML = `<div class="text-slate-400">該当データがありません</div>`;
+        legendEl.innerHTML = `<div class="text-slate-400">No data</div>`;
       } else {
         const topSlices = sortedMats.slice(0, 7);
         const otherSum = sortedMats.slice(7).reduce((acc, [, c]) => acc + c, 0);
-        if (otherSum > 0) topSlices.push(['その他', otherSum]);
+        if (otherSum > 0) topSlices.push(['Other', otherSum]);
 
         let accPct = 0;
         const stops = topSlices.map(([, cnt], idx) => {
@@ -2721,7 +3094,7 @@
                 <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${palette[idx % palette.length]}"></span>
                 <span class="font-semibold text-slate-700 truncate">${escapeHtml(name)}</span>
               </div>
-              <span class="font-mono font-bold text-slate-900 shrink-0">${cnt}件 <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+              <span class="font-mono font-bold text-slate-900 shrink-0">${cnt} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
             </div>
           `;
         }).join('');
@@ -2729,13 +3102,12 @@
 
       const activeDaysInPeriod = countDays(activeEntries);
       document.getElementById('kpi-avg-per-day').textContent = activeDaysInPeriod > 0
-        ? `${(activeEntries.length / activeDaysInPeriod).toFixed(1)} 検体/日`
-        : '0.0 検体/日';
+        ? `${(activeEntries.length / activeDaysInPeriod).toFixed(1)} / day`
+        : '0.0 / day';
       document.getElementById('kpi-top-material').textContent = sortedMats.length > 0
-        ? `${sortedMats[0][0]} (${sortedMats[0][1]}件)`
+        ? `${sortedMats[0][0]} (${sortedMats[0][1]})`
         : '-';
 
-      // ダッシュボード内 LIMS番号一覧の描画
       const dashLimsTbody = document.getElementById('dash-lims-tbody');
       const dashLimsBadge = document.getElementById('dash-lims-count-badge');
       if (dashLimsTbody && dashLimsBadge) {
@@ -2753,15 +3125,15 @@
             return (b.exactTime || '').localeCompare(a.exactTime || '');
           });
 
-        dashLimsBadge.textContent = `${limsRows.length}件`;
+        dashLimsBadge.textContent = `${limsRows.length}`;
         if (limsRows.length === 0) {
-          dashLimsTbody.innerHTML = `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">該当するLIMS番号がありません</td></tr>`;
+          dashLimsTbody.innerHTML = `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">No data</td></tr>`;
         } else {
           dashLimsTbody.innerHTML = limsRows.map(item => {
             const typeBadge = item.analysisType === 'dc'
               ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">DC</span>'
-              : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">一次</span>';
-            const matText = item.material || '未指定';
+              : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">Primary</span>';
+            const matText = item.material || '（未指定）';
             return `
               <tr class="hover:bg-slate-50 transition">
                 <td class="px-3 py-2 whitespace-nowrap font-mono text-slate-600">${escapeHtml(item.dateISO)} <span class="text-slate-400">${escapeHtml(item.exactTime)}</span></td>
@@ -2769,14 +3141,13 @@
                 <td class="px-3 py-2 whitespace-nowrap font-mono font-bold text-lab-800">${escapeHtml(item.lims)}</td>
                 <td class="px-3 py-2 text-slate-800 font-medium">${escapeHtml(matText)}</td>
                 <td class="px-3 py-2 whitespace-nowrap text-right">
-                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" class="dash-edit-btn px-2 py-1 rounded-lg border border-slate-200 bg-white hover:border-lab-400 hover:text-lab-700 text-[11px] font-bold text-slate-600 transition cursor-pointer">編集</button>
-                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" data-lims="${escapeHtml(item.lims)}" class="dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer">削除</button>
+                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" class="dash-edit-btn px-2 py-1 rounded-lg border border-slate-200 bg-white hover:border-lab-400 hover:text-lab-700 text-[11px] font-bold text-slate-600 transition cursor-pointer">${escapeHtml(t('editBtn'))}</button>
+                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" data-lims="${escapeHtml(item.lims)}" class="dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer">${escapeHtml(t('deleteBtn'))}</button>
                 </td>
               </tr>
             `;
           }).join('');
 
-          // 編集ボタン：その日付にセットして編集モーダルを開く
           dashLimsTbody.querySelectorAll('.dash-edit-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               const targetDate = btn.getAttribute('data-date');
@@ -2788,7 +3159,6 @@
             });
           });
 
-          // 削除ボタン：2段階確認（誤操作防止）でその場で1件削除
           dashLimsTbody.querySelectorAll('.dash-delete-btn').forEach(btn => {
             let confirmTimer = null;
             btn.addEventListener('click', () => {
@@ -2798,11 +3168,11 @@
 
               if (btn.getAttribute('data-confirm') !== 'true') {
                 btn.setAttribute('data-confirm', 'true');
-                btn.textContent = '本当に削除?';
+                btn.textContent = '?';
                 btn.className = 'dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-600 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition cursor-pointer';
                 confirmTimer = setTimeout(() => {
                   btn.setAttribute('data-confirm', 'false');
-                  btn.textContent = '削除';
+                  btn.textContent = t('deleteBtn');
                   btn.className = 'dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer';
                 }, 4000);
                 return;
@@ -2813,7 +3183,7 @@
               setDayEntries(targetDate, list);
               saveRecordsToStorage();
               renderAll();
-              showToast(`${targetDate} の [${targetLims}] を削除しました`, 'info');
+              showToast(`Deleted [${targetLims}]`, 'info');
             });
           });
         }
@@ -2897,7 +3267,11 @@
       loadRecordsFromStorage();
       loadGDriveConfig();
       document.getElementById('gdrive-client-id').value = appState.gdrive.clientId || DEFAULT_GDRIVE_CLIENT_ID;
-      updateCloudStatusUI();
+
+      // 言語切替イベント
+      document.getElementById('lang-select').addEventListener('change', (e) => {
+        applyLanguage(e.target.value);
+      });
 
       // ライブ時計スタート
       updateLiveClock();
@@ -2940,12 +3314,12 @@
       // ダッシュボード開閉（PC）
       document.getElementById('btn-toggle-dashboard').addEventListener('click', () => {
         appState.dashboardOpen = !appState.dashboardOpen;
-        document.getElementById('dashboard-toggle-label').textContent = appState.dashboardOpen ? '記録画面へ' : 'ダッシュボード';
+        document.getElementById('dashboard-toggle-label').textContent = appState.dashboardOpen ? t('backToRecord') : t('dashboard');
         applyResponsiveViewVisibility();
       });
       document.getElementById('btn-close-dashboard').addEventListener('click', () => {
         appState.dashboardOpen = false;
-        document.getElementById('dashboard-toggle-label').textContent = 'ダッシュボード';
+        document.getElementById('dashboard-toggle-label').textContent = t('dashboard');
         applyResponsiveViewVisibility();
       });
 
@@ -2968,7 +3342,6 @@
         renderDashboard();
       });
 
-      // ダッシュボード：選択中の月（例：2024年12月）のデータをまとめて削除（2段階確認）
       let dashDeleteConfirmTimer = null;
       const btnDashDeleteMonth = document.getElementById('btn-dash-delete-month');
       if (btnDashDeleteMonth) {
@@ -2976,18 +3349,18 @@
           const ymPrefix = `${appState.dashYear}-${String(appState.dashMonth).padStart(2, '0')}`;
           const targetKeys = Object.keys(appState.records).filter(k => k.startsWith(ymPrefix));
           if (targetKeys.length === 0) {
-            showToast(`${appState.dashYear}年${appState.dashMonth}月のデータはありません`, 'info');
+            showToast('No data for this month', 'info');
             return;
           }
 
           if (btnDashDeleteMonth.getAttribute('data-confirm') !== 'true') {
             btnDashDeleteMonth.setAttribute('data-confirm', 'true');
-            btnDashDeleteMonth.textContent = `${appState.dashYear}/${appState.dashMonth} を本当に削除?`;
+            btnDashDeleteMonth.textContent = `${appState.dashYear}/${appState.dashMonth} ?`;
             btnDashDeleteMonth.className = 'px-2.5 py-1.5 rounded-xl border border-rose-600 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-sm';
             clearTimeout(dashDeleteConfirmTimer);
             dashDeleteConfirmTimer = setTimeout(() => {
               btnDashDeleteMonth.setAttribute('data-confirm', 'false');
-              btnDashDeleteMonth.textContent = 'この月を削除';
+              btnDashDeleteMonth.textContent = t('deleteMonth');
               btnDashDeleteMonth.className = 'px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer whitespace-nowrap';
             }, 4000);
             return;
@@ -2996,18 +3369,18 @@
           clearTimeout(dashDeleteConfirmTimer);
           let deletedCount = 0;
           targetKeys.forEach(k => {
-            const list = getNormalizedDayEntries(k);
-            deletedCount += list.length;
+            deletedCount += getNormalizedDayEntries(k).length;
             delete appState.records[k];
           });
           btnDashDeleteMonth.setAttribute('data-confirm', 'false');
-          btnDashDeleteMonth.textContent = 'この月を削除';
+          btnDashDeleteMonth.textContent = t('deleteMonth');
           btnDashDeleteMonth.className = 'px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer whitespace-nowrap';
           saveRecordsToStorage();
           renderAll();
-          showToast(`${appState.dashYear}年${appState.dashMonth}月のデータ ${deletedCount}件 を削除しました`, 'success');
+          showToast(`Deleted ${deletedCount} records`, 'success');
         });
       }
+
       document.getElementById('dash-month-select').addEventListener('change', (e) => {
         appState.dashMonth = parseInt(e.target.value, 10);
         appState.dashPeriod = 'month';
@@ -3020,10 +3393,12 @@
         });
         renderDashboard();
       });
+
       document.getElementById('dash-include-unspecified').addEventListener('change', (e) => {
         appState.dashIncludeUnspecified = e.target.checked;
         renderDashboard();
       });
+
       const dashLimsSearchEl = document.getElementById('dash-lims-search');
       if (dashLimsSearchEl) {
         dashLimsSearchEl.addEventListener('input', (e) => {
@@ -3053,14 +3428,14 @@
       // 1検体 / 連続一括 モード切替
       document.getElementById('mode-single-btn').addEventListener('click', () => {
         appState.entryMode = 'single';
-        document.getElementById('mode-single-btn').className = 'px-2.5 py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
-        document.getElementById('mode-batch-btn').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('mode-single-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
+        document.getElementById('mode-batch-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
         document.getElementById('batch-options').classList.add('hidden');
       });
       document.getElementById('mode-batch-btn').addEventListener('click', () => {
         appState.entryMode = 'batch';
-        document.getElementById('mode-batch-btn').className = 'px-2.5 py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
-        document.getElementById('mode-single-btn').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('mode-batch-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
+        document.getElementById('mode-single-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
         document.getElementById('batch-options').classList.remove('hidden');
       });
 
@@ -3102,7 +3477,6 @@
         matSearchInput.focus();
       });
 
-      // フォーム送信
       document.getElementById('entry-form').addEventListener('submit', handleEntrySubmit);
 
       // タイムラインフィルター・並び順・ページサイズ
@@ -3145,7 +3519,6 @@
         renderTimeline();
       });
 
-      // サイドバー期間タブ
       document.querySelectorAll('.period-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.analyticsPeriod = btn.getAttribute('data-period');
@@ -3159,7 +3532,6 @@
         });
       });
 
-      // モバイルタブ切替
       document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.mobileTab = btn.getAttribute('data-mobile-tab');
@@ -3220,7 +3592,7 @@
         a.download = `PLM分析数メモ_backup_${getTodayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('JSONバックアップを保存しました', 'success');
+        showToast('JSON saved', 'success');
       });
       document.getElementById('input-import-json').addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -3237,10 +3609,10 @@
               });
               saveRecordsToStorage();
               renderAll();
-              showToast('JSONバックアップから復元しました', 'success');
+              showToast('Restored from JSON', 'success');
             }
           } catch (err) {
-            showToast('JSONの読み込みに失敗しました', 'error');
+            showToast('JSON load error', 'error');
           }
         };
         reader.readAsText(file);
@@ -3264,7 +3636,7 @@
         saveRecordsToStorage();
         renderAll();
         closeDataModal();
-        showToast('サンプルデータを4件投入しました', 'success');
+        showToast('Added 4 demo samples', 'success');
       });
 
       document.getElementById('btn-clear-day').addEventListener('click', () => {
@@ -3272,7 +3644,7 @@
         saveRecordsToStorage();
         renderAll();
         closeDataModal();
-        showToast(`${formatDisplayDate(appState.currentDate)} の記録を削除しました`, 'info');
+        showToast(`Cleared ${appState.currentDate}`, 'info');
       });
 
       // Supabase ログイン / 新規登録 / ログアウト イベント
@@ -3296,19 +3668,19 @@
         authModalMode = 'login';
         tabLogin.className = 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs transition cursor-pointer';
         tabSignup.className = 'flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        btnAuthSubmit.textContent = 'ログインする';
+        btnAuthSubmit.textContent = t('loginSubmit');
       });
       tabSignup.addEventListener('click', () => {
         authModalMode = 'signup';
         tabSignup.className = 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs transition cursor-pointer';
         tabLogin.className = 'flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        btnAuthSubmit.textContent = '新規アカウント登録';
+        btnAuthSubmit.textContent = t('signupSubmit');
       });
 
       document.getElementById('auth-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!supabaseClient) {
-          showToast('Supabaseの初期化中です', 'warning');
+          showToast('Supabase init...', 'warning');
           return;
         }
         const email = document.getElementById('auth-email-input').value.trim();
@@ -3322,20 +3694,20 @@
             const { data, error } = await supabaseClient.auth.signUp({ email, password });
             if (error) throw error;
             if (data.session) {
-              showToast('アカウント登録とログインが完了しました！', 'success');
+              showToast('Signed up & logged in!', 'success');
               closeAuthModal();
             } else {
-              showToast('確認メールを送信しました。メール内のリンクを開いてください', 'info');
+              showToast('Verification email sent', 'info');
               closeAuthModal();
             }
           } else {
             const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
             if (error) throw error;
-            showToast('ログインしました！クラウドと同期します', 'success');
+            showToast('Logged in!', 'success');
             closeAuthModal();
           }
         } catch (err) {
-          errEl.textContent = err.message || '認証に失敗しました';
+          errEl.textContent = err.message || 'Auth failed';
           errEl.classList.remove('hidden');
         } finally {
           btnAuthSubmit.disabled = false;
@@ -3350,7 +3722,6 @@
       document.getElementById('btn-auth-logout').addEventListener('click', async () => {
         if (!supabaseClient) return;
         await supabaseClient.auth.signOut();
-        // ログアウト時は画面・ブラウザ内のデータをクリア（クラウド上のデータは安全に保持されます）
         appState.records = {};
         try {
           localStorage.removeItem(STORAGE_KEY);
@@ -3358,15 +3729,15 @@
           console.error('Failed to clear localStorage on logout:', e);
         }
         renderAll();
-        showToast('ログアウトしました（この端末の表示データをクリアしました）', 'info');
+        showToast('Logged out (local display cleared)', 'info');
         closeAuthModal();
       });
 
       // Supabase 初期化
       initSupabase();
 
-      // 初期描画
-      renderAll();
+      // 初期言語適用＆描画
+      applyLanguage(currentLang);
     });
   </script>
 </body>
