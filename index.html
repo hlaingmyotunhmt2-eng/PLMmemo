@@ -907,11 +907,43 @@
             <label for="auth-password-input" data-i18n="password" class="block text-xs font-bold text-slate-700 mb-1">パスワード（6文字以上）</label>
             <input type="password" id="auth-password-input" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
+          <div class="text-right">
+            <button type="button" id="btn-forgot-password" data-i18n="forgotPassword" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 hover:underline transition cursor-pointer">
+              パスワードを忘れた方はこちら
+            </button>
+          </div>
           <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
           <button type="submit" id="btn-auth-submit" data-i18n="loginSubmit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
             ログインする
           </button>
         </form>
+
+        <!-- ソーシャルログイン（Google / Microsoft） -->
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span data-i18n="orContinueWith" class="shrink-0 mx-3 text-[11px] font-semibold text-slate-400">または</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+        <div class="space-y-2">
+          <button type="button" id="btn-oauth-google" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span data-i18n="continueWithGoogle">Google (Gmail) で続ける</span>
+          </button>
+          <button type="button" id="btn-oauth-microsoft" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 21 21">
+              <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+              <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+              <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+              <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+            </svg>
+            <span data-i18n="continueWithMicrosoft">Microsoft で続ける</span>
+          </button>
+        </div>
       </div>
 
       <!-- ログイン中ビュー -->
@@ -1052,6 +1084,12 @@
         password: 'パスワード（6文字以上）',
         loginSubmit: 'ログインする',
         signupSubmit: '新規アカウント登録',
+        forgotPassword: 'パスワードを忘れた方はこちら',
+        orContinueWith: 'または',
+        continueWithGoogle: 'Google (Gmail) で続ける',
+        continueWithMicrosoft: 'Microsoft で続ける',
+        resetSentMsg: 'パスワード再設定メールを送信しました。受信トレイを確認してください。',
+        enterEmailFirst: '先にメールアドレスを入力してください。',
         cloudSyncOn: 'クラウド自動同期 ON',
         syncCloudNow: '今すぐクラウドと同期',
         emptyPrimary: '一次分析の自動打刻記録はまだありません',
@@ -1172,6 +1210,12 @@
         password: 'Password (min 6 chars)',
         loginSubmit: 'Sign In',
         signupSubmit: 'Create Account',
+        forgotPassword: 'Forgot password?',
+        orContinueWith: 'OR',
+        continueWithGoogle: 'Continue with Google (Gmail)',
+        continueWithMicrosoft: 'Continue with Microsoft',
+        resetSentMsg: 'Password reset email sent. Please check your inbox.',
+        enterEmailFirst: 'Please enter your email address first.',
         cloudSyncOn: 'Cloud Auto-Sync ON',
         syncCloudNow: 'Sync with Cloud Now',
         emptyPrimary: 'No Primary analysis records yet',
@@ -1292,6 +1336,12 @@
         password: 'စကားဝှက် (၆ လုံးအထက်)',
         loginSubmit: 'လော့ဂ်အင်ဝင်မည်',
         signupSubmit: 'အကောင့်အသစ်ဖွင့်မည်',
+        forgotPassword: 'စကားဝှက်မေ့နေပါသလား?',
+        orContinueWith: 'သို့မဟုတ်',
+        continueWithGoogle: 'Google (Gmail) ဖြင့်ဆက်လုပ်ရန်',
+        continueWithMicrosoft: 'Microsoft ဖြင့်ဆက်လုပ်ရန်',
+        resetSentMsg: 'စကားဝှက်ပြန်လည်သတ်မှတ်ရန် အီးမေးလ်ပို့ပြီးပါပြီ။',
+        enterEmailFirst: 'အီးမေးလ်လိပ်စာကို အရင်ထည့်ပါ။',
         cloudSyncOn: 'Cloud Sync ဖွင့်ထားသည်',
         syncCloudNow: 'ယခု Cloud နှင့်ချိတ်မည်',
         emptyPrimary: 'ပထမစစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
@@ -3711,6 +3761,78 @@
           errEl.classList.remove('hidden');
         } finally {
           btnAuthSubmit.disabled = false;
+        }
+      });
+
+      // パスワード再設定（Forgot password）
+      document.getElementById('btn-forgot-password').addEventListener('click', async () => {
+        if (!supabaseClient) {
+          showToast('Supabase init...', 'warning');
+          return;
+        }
+        const email = document.getElementById('auth-email-input').value.trim();
+        const errEl = document.getElementById('auth-error-msg');
+        if (!email) {
+          errEl.textContent = t('enterEmailFirst');
+          errEl.classList.remove('hidden');
+          document.getElementById('auth-email-input').focus();
+          return;
+        }
+        errEl.classList.add('hidden');
+        try {
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+          });
+          if (error) throw error;
+          showToast(t('resetSentMsg'), 'success');
+        } catch (err) {
+          errEl.textContent = err.message || 'Password reset failed';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      // Google (Gmail) OAuth ログイン
+      document.getElementById('btn-oauth-google').addEventListener('click', async () => {
+        if (!supabaseClient) {
+          showToast('Supabase init...', 'warning');
+          return;
+        }
+        const errEl = document.getElementById('auth-error-msg');
+        errEl.classList.add('hidden');
+        try {
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: window.location.origin + window.location.pathname
+            }
+          });
+          if (error) throw error;
+        } catch (err) {
+          errEl.textContent = err.message || 'Google login failed';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      // Microsoft (Azure) OAuth ログイン
+      document.getElementById('btn-oauth-microsoft').addEventListener('click', async () => {
+        if (!supabaseClient) {
+          showToast('Supabase init...', 'warning');
+          return;
+        }
+        const errEl = document.getElementById('auth-error-msg');
+        errEl.classList.add('hidden');
+        try {
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'azure',
+            options: {
+              scopes: 'email',
+              redirectTo: window.location.origin + window.location.pathname
+            }
+          });
+          if (error) throw error;
+        } catch (err) {
+          errEl.textContent = err.message || 'Microsoft login failed';
+          errEl.classList.remove('hidden');
         }
       });
 
