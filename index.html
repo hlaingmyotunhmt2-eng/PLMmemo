@@ -2962,17 +2962,21 @@
     function renderDashboard() {
       const yearSelect = document.getElementById('dash-year-select');
       const monthSelect = document.getElementById('dash-month-select');
-      if (!yearSelect || !monthSelect) return;
 
-      const yearsSet = new Set([new Date().getFullYear(), appState.dashYear]);
-      Object.keys(appState.records).forEach(d => yearsSet.add(parseInt(d.slice(0, 4), 10)));
-      const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
-      yearSelect.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${yr === appState.dashYear ? 'selected' : ''}>${yr}</option>`).join('');
-      monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
-        .map(mo => `<option value="${mo}" ${mo === appState.dashMonth ? 'selected' : ''}>${mo}</option>`).join('');
+      if (yearSelect && monthSelect) {
+        const yearsSet = new Set([new Date().getFullYear(), appState.dashYear]);
+        Object.keys(appState.records).forEach(d => yearsSet.add(parseInt(d.slice(0, 4), 10)));
+        const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+        yearSelect.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${yr === appState.dashYear ? 'selected' : ''}>${yr}</option>`).join('');
+        monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
+          .map(mo => `<option value="${mo}" ${mo === appState.dashMonth ? 'selected' : ''}>${mo}</option>`).join('');
+      }
 
       const weekRange = getWeekRangeISO(appState.currentDate);
-      document.getElementById('dash-week-label').textContent = `(${weekRange.label})`;
+      const weekLabelEl = document.getElementById('dash-week-label');
+      if (weekLabelEl) {
+        weekLabelEl.textContent = `(${weekRange.label})`;
+      }
 
       const periodAllTypes = getEntriesForPeriod(appState.dashPeriod, appState.currentDate, appState.dashYear, appState.dashMonth, 'all');
       const primCnt = periodAllTypes.filter(r => r.analysisType !== 'dc').length;
