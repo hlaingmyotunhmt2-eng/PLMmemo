@@ -266,23 +266,6 @@
           </h2>
           <p data-i18n="dashDesc" class="text-xs text-slate-500 mt-0.5">一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- 一次分析 / DC分析 フィルター -->
-          <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-            <button type="button" data-dash-type="all" data-i18n="filterAll" class="dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer">すべて</button>
-            <button type="button" data-dash-type="primary" data-i18n="typePrimary" class="dash-type-btn px-2.5 py-1 rounded-lg text-sky-700 hover:bg-white transition cursor-pointer">一次分析</button>
-            <button type="button" data-dash-type="dc" data-i18n="typeDC" class="dash-type-btn px-2.5 py-1 rounded-lg text-purple-700 hover:bg-white transition cursor-pointer">DC分析</button>
-          </div>
-          <select id="dash-year-select" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>
-          <select id="dash-month-select" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"></select>
-          <button type="button" id="btn-dash-delete-month" data-i18n="deleteMonth" class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer whitespace-nowrap">
-            この月を削除
-          </button>
-          <span id="dash-week-label" class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">週間: -</span>
-          <button type="button" id="btn-close-dashboard" data-i18n="backToRecord" class="hidden md:inline-block px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 cursor-pointer">
-            記録画面へ戻る
-          </button>
-        </div>
       </div>
 
       <!-- 一次分析 vs DC分析 内訳バー -->
@@ -918,7 +901,7 @@
           </button>
         </form>
 
-        <!-- ソーシャルログイン（Google / Microsoft） -->
+        <!-- ソーシャルログイン（Google） -->
         <div class="relative flex items-center py-1">
           <div class="flex-grow border-t border-slate-200"></div>
           <span data-i18n="orContinueWith" class="shrink-0 mx-3 text-[11px] font-semibold text-slate-400">または</span>
@@ -933,15 +916,6 @@
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
             <span data-i18n="continueWithGoogle">Google (Gmail) で続ける</span>
-          </button>
-          <button type="button" id="btn-oauth-microsoft" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 21 21">
-              <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
-              <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
-              <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
-              <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
-            </svg>
-            <span data-i18n="continueWithMicrosoft">Microsoft で続ける</span>
           </button>
         </div>
       </div>
@@ -3367,11 +3341,14 @@
         document.getElementById('dashboard-toggle-label').textContent = appState.dashboardOpen ? t('backToRecord') : t('dashboard');
         applyResponsiveViewVisibility();
       });
-      document.getElementById('btn-close-dashboard').addEventListener('click', () => {
-        appState.dashboardOpen = false;
-        document.getElementById('dashboard-toggle-label').textContent = t('dashboard');
-        applyResponsiveViewVisibility();
-      });
+      const btnCloseDashboard = document.getElementById('btn-close-dashboard');
+      if (btnCloseDashboard) {
+        btnCloseDashboard.addEventListener('click', () => {
+          appState.dashboardOpen = false;
+          document.getElementById('dashboard-toggle-label').textContent = t('dashboard');
+          applyResponsiveViewVisibility();
+        });
+      }
 
       // ダッシュボード内フィルター・期間切替
       document.querySelectorAll('.dash-type-btn').forEach(btn => {
@@ -3387,10 +3364,13 @@
         });
       });
 
-      document.getElementById('dash-year-select').addEventListener('change', (e) => {
-        appState.dashYear = parseInt(e.target.value, 10);
-        renderDashboard();
-      });
+      const dashYearSelect = document.getElementById('dash-year-select');
+      if (dashYearSelect) {
+        dashYearSelect.addEventListener('change', (e) => {
+          appState.dashYear = parseInt(e.target.value, 10);
+          renderDashboard();
+        });
+      }
 
       let dashDeleteConfirmTimer = null;
       const btnDashDeleteMonth = document.getElementById('btn-dash-delete-month');
@@ -3431,18 +3411,21 @@
         });
       }
 
-      document.getElementById('dash-month-select').addEventListener('change', (e) => {
-        appState.dashMonth = parseInt(e.target.value, 10);
-        appState.dashPeriod = 'month';
-        document.querySelectorAll('.period-card').forEach(c => {
-          const isAct = c.getAttribute('data-period') === 'month';
-          c.classList.toggle('border-indigo-500', isAct);
-          c.classList.toggle('border-slate-200', !isAct);
-          const dot = c.querySelector('.period-active-dot');
-          if (dot) dot.classList.toggle('hidden', !isAct);
+      const dashMonthSelect = document.getElementById('dash-month-select');
+      if (dashMonthSelect) {
+        dashMonthSelect.addEventListener('change', (e) => {
+          appState.dashMonth = parseInt(e.target.value, 10);
+          appState.dashPeriod = 'month';
+          document.querySelectorAll('.period-card').forEach(c => {
+            const isAct = c.getAttribute('data-period') === 'month';
+            c.classList.toggle('border-indigo-500', isAct);
+            c.classList.toggle('border-slate-200', !isAct);
+            const dot = c.querySelector('.period-active-dot');
+            if (dot) dot.classList.toggle('hidden', !isAct);
+          });
+          renderDashboard();
         });
-        renderDashboard();
-      });
+      }
 
       document.getElementById('dash-include-unspecified').addEventListener('change', (e) => {
         appState.dashIncludeUnspecified = e.target.checked;
@@ -3809,29 +3792,6 @@
           if (error) throw error;
         } catch (err) {
           errEl.textContent = err.message || 'Google login failed';
-          errEl.classList.remove('hidden');
-        }
-      });
-
-      // Microsoft (Azure) OAuth ログイン
-      document.getElementById('btn-oauth-microsoft').addEventListener('click', async () => {
-        if (!supabaseClient) {
-          showToast('Supabase init...', 'warning');
-          return;
-        }
-        const errEl = document.getElementById('auth-error-msg');
-        errEl.classList.add('hidden');
-        try {
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'azure',
-            options: {
-              scopes: 'email',
-              redirectTo: window.location.origin + window.location.pathname
-            }
-          });
-          if (error) throw error;
-        } catch (err) {
-          errEl.textContent = err.message || 'Microsoft login failed';
           errEl.classList.remove('hidden');
         }
       });
