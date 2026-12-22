@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -77,6 +78,144 @@
       transform-origin: bottom center;
       animation: dashBarRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    /* ダークモード（Night Mode）全体テーマ定義 */
+    html.dark body {
+      background-color: #0b1120 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark header,
+    html.dark nav[aria-label="スマホモード切り替えナビ"] {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-white {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/60,
+    html.dark .bg-slate-50\/70 {
+      background-color: #111c31 !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/80 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-200\/80 {
+      background-color: #1e293b !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1e293b !important;
+    }
+    html.dark .text-slate-900 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-400 {
+      color: #64748b !important;
+    }
+    html.dark input:not([type="checkbox"]):not([type="radio"]),
+    html.dark select,
+    html.dark textarea {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.dark input[type="date"] {
+      color-scheme: dark;
+    }
+    html.dark input::placeholder {
+      color: #64748b !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-white:hover {
+      background-color: #1e293b !important;
+    }
+    html.dark .shadow-inner {
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.45) !important;
+    }
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/60,
+    html.dark .bg-sky-50\/70 {
+      background-color: rgba(14, 165, 233, 0.12) !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 {
+      background-color: rgba(16, 185, 129, 0.12) !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.12) !important;
+    }
+    html.dark .bg-purple-50,
+    html.dark .bg-purple-50\/60 {
+      background-color: rgba(168, 85, 247, 0.14) !important;
+    }
+    html.dark .bg-indigo-50 {
+      background-color: rgba(99, 102, 241, 0.14) !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.12) !important;
+    }
+    html.dark .bg-lab-50,
+    html.dark .bg-lab-50\/70 {
+      background-color: rgba(20, 184, 166, 0.12) !important;
+    }
+    html.dark .text-lab-700,
+    html.dark .text-lab-800,
+    html.dark .text-lab-900 {
+      color: #5eead4 !important;
+    }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800 {
+      color: #a5b4fc !important;
+    }
+    html.dark .text-sky-700,
+    html.dark .text-sky-800,
+    html.dark .text-sky-950 {
+      color: #7dd3fc !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-amber-700 {
+      color: #fcd34d !important;
+    }
+    html.dark .text-purple-800 {
+      color: #d8b4fe !important;
+    }
+    html.dark .text-rose-600,
+    html.dark .text-rose-700 {
+      color: #fda4af !important;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
     /* ミニウィンドウ・スマホ幅（767px以下）では「よく使う建材」を非表示、選択リストは文字入力時のみ表示 */
     @media (max-width: 767px) {
       #frequent-materials-wrapper,
@@ -128,6 +267,13 @@
 
       <!-- 言語切替・データ管理・Excel取込/出力ボタン -->
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- テーマ切替（System / Day / Night） -->
+        <select id="theme-select" aria-label="Theme" title="Theme / テーマ" class="px-1.5 py-1.5 sm:px-2 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-lab-500/30 cursor-pointer">
+          <option value="system">💻 System</option>
+          <option value="light">☀️ Day</option>
+          <option value="dark">🌙 Night</option>
+        </select>
+
         <!-- 言語切替（日本語 / English / မြန်မာ） -->
         <select id="lang-select" aria-label="Language" title="Language / 言語 / ဘာသာစကား" class="px-1.5 py-1.5 sm:px-2 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-lab-500/30 cursor-pointer">
           <option value="ja">🇯🇵 日本語</option>
@@ -392,12 +538,12 @@
                 <span class="w-2.5 h-2.5 rounded-xs bg-rose-400"></span>
                 <span data-i18n="ot">時間外</span>
               </div>
-              <div class="flex items-baseline gap-1.5">
-                <span id="dash-leg-ot-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
-                <span id="dash-leg-ot-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
-              </div>
-            </div>
-          </div>
+        <!-- 下部：横長プログレス比率バー（建材別カラー連動） -->
+        <div class="space-y-4 pt-2 border-t border-slate-100">
+          <div id="dash-proportion-bar" class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex gap-0.5 p-0.5"></div>
+
+          <!-- 建材別内訳凡例（動的生成） -->
+          <div id="dash-legend-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
         </div>
       </div>
 
@@ -983,6 +1129,33 @@
     // 0. 多言語辞書（日本語 / English / Myanmar）
     // =========================================================================
     const LANG_STORAGE_KEY = 'plm_app_lang_v1';
+    const THEME_STORAGE_KEY = 'plm_app_theme_v1';
+    const systemDarkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function getSavedTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      return (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+    }
+
+    function applyTheme(mode) {
+      const validMode = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
+      localStorage.setItem(THEME_STORAGE_KEY, validMode);
+      const isDark = validMode === 'dark' || (validMode === 'system' && systemDarkMedia && systemDarkMedia.matches);
+      document.documentElement.classList.toggle('dark', Boolean(isDark));
+      const themeSelect = document.getElementById('theme-select');
+      if (themeSelect && themeSelect.value !== validMode) {
+        themeSelect.value = validMode;
+      }
+    }
+
+    if (systemDarkMedia && typeof systemDarkMedia.addEventListener === 'function') {
+      systemDarkMedia.addEventListener('change', () => {
+        if (getSavedTheme() === 'system') {
+          applyTheme('system');
+        }
+      });
+    }
+
     const I18N = {
       ja: {
         appTitle: 'PLM分析数メモ',
@@ -3050,39 +3223,85 @@
       const daysBadgeEl = document.getElementById('dash-hero-days-badge');
       if (daysBadgeEl) daysBadgeEl.textContent = `${activeDays}d`;
 
-      // 4区分集計（前半 / 後半 / DC分析 / 時間外）
-      const bucketize = (arr) => {
-        let am = 0, pm = 0, dc = 0, ot = 0;
-        arr.forEach(item => {
-          if (item.analysisType === 'dc') dc++;
-          else if (item.category === 'ot') ot++;
-          else if (item.category === 'pm') pm++;
-          else am++;
-        });
-        return { am, pm, dc, ot, total: arr.length };
+      // 建材別集計とカラーマップ（上部バーグラフ・下部ドーナツグラフで共通使用）
+      const palette = ['#334155', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#8b5cf6', '#fb7185', '#94a3b8'];
+      const filteredForMat = appState.dashIncludeUnspecified
+        ? activeEntries
+        : activeEntries.filter(r => Boolean(r.material));
+
+      const matCounts = {};
+      filteredForMat.forEach(item => {
+        const key = item.material || '（未指定）';
+        matCounts[key] = (matCounts[key] || 0) + 1;
+      });
+      const sortedMats = Object.entries(matCounts).sort((a, b) => b[1] - a[1]);
+
+      const topSlices = sortedMats.slice(0, 7);
+      const otherSum = sortedMats.slice(7).reduce((acc, [, c]) => acc + c, 0);
+      if (otherSum > 0) topSlices.push(['Other', otherSum]);
+
+      const matColorMap = {};
+      topSlices.forEach(([name], idx) => {
+        matColorMap[name] = palette[idx % palette.length];
+      });
+      const otherColor = '#94a3b8';
+
+      const getBucketKey = (item) => {
+        if (!item.material && !appState.dashIncludeUnspecified) return null;
+        const name = item.material || '（未指定）';
+        return matColorMap[name] ? name : (otherSum > 0 ? 'Other' : name);
       };
 
-      const totalStats = bucketize(activeEntries);
-      const safePct = (n) => totalStats.total > 0 ? Math.round((n / totalStats.total) * 100) : 0;
+      const bucketizeByMat = (arr) => {
+        const map = {};
+        let total = 0;
+        arr.forEach(item => {
+          const key = getBucketKey(item);
+          if (!key) return;
+          map[key] = (map[key] || 0) + 1;
+          total++;
+        });
+        return { map, total };
+      };
 
-      // 下部プログレスバー＆4カラム凡例更新
-      const pAm = document.getElementById('dash-prop-am');
-      const pPm = document.getElementById('dash-prop-pm');
-      const pDc = document.getElementById('dash-prop-dc');
-      const pOt = document.getElementById('dash-prop-ot');
-      if (pAm) pAm.style.width = `${totalStats.total > 0 ? (totalStats.am / totalStats.total) * 100 : 0}%`;
-      if (pPm) pPm.style.width = `${totalStats.total > 0 ? (totalStats.pm / totalStats.total) * 100 : 0}%`;
-      if (pDc) pDc.style.width = `${totalStats.total > 0 ? (totalStats.dc / totalStats.total) * 100 : 0}%`;
-      if (pOt) pOt.style.width = `${totalStats.total > 0 ? (totalStats.ot / totalStats.total) * 100 : 0}%`;
+      const matTotal = filteredForMat.length;
+      const safePct = (n) => matTotal > 0 ? Math.round((n / matTotal) * 100) : 0;
 
-      document.getElementById('dash-leg-am-cnt').textContent = totalStats.am;
-      document.getElementById('dash-leg-am-pct').textContent = `${safePct(totalStats.am)}%`;
-      document.getElementById('dash-leg-pm-cnt').textContent = totalStats.pm;
-      document.getElementById('dash-leg-pm-pct').textContent = `${safePct(totalStats.pm)}%`;
-      document.getElementById('dash-leg-dc-cnt').textContent = totalStats.dc;
-      document.getElementById('dash-leg-dc-pct').textContent = `${safePct(totalStats.dc)}%`;
-      document.getElementById('dash-leg-ot-cnt').textContent = totalStats.ot;
-      document.getElementById('dash-leg-ot-pct').textContent = `${safePct(totalStats.ot)}%`;
+      // 下部プログレスバー＆凡例（建材別カラーで動的生成）
+      const propBarEl = document.getElementById('dash-proportion-bar');
+      const dashLegendGrid = document.getElementById('dash-legend-grid');
+      if (propBarEl) {
+        if (matTotal === 0 || topSlices.length === 0) {
+          propBarEl.innerHTML = '';
+        } else {
+          propBarEl.innerHTML = topSlices.map(([name, cnt], idx) => {
+            const pct = (cnt / matTotal) * 100;
+            const radius = idx === 0 ? 'rounded-l-full' : (idx === topSlices.length - 1 ? 'rounded-r-full' : '');
+            return `<div class="h-full ${radius} transition-all duration-500" style="width: ${pct}%; background-color: ${palette[idx % palette.length]};" title="${escapeHtml(name)}: ${cnt} (${Math.round(pct)}%)"></div>`;
+          }).join('');
+        }
+      }
+      if (dashLegendGrid) {
+        if (topSlices.length === 0) {
+          dashLegendGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400">No data</div>`;
+        } else {
+          dashLegendGrid.innerHTML = topSlices.map(([name, cnt], idx) => {
+            const shortName = name.length > 14 ? name.slice(0, 14) + '…' : name;
+            return `
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 mb-0.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${palette[idx % palette.length]}"></span>
+                  <span class="truncate" title="${escapeHtml(name)}">${escapeHtml(shortName)}</span>
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-base sm:text-lg font-extrabold text-slate-900 font-mono">${cnt}</span>
+                  <span class="text-[11px] font-semibold text-slate-400 font-mono">${safePct(cnt)}%</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       // 期間に応じたバーデータ構築
       let bars = [];
@@ -3092,7 +3311,7 @@
         for (let h = 9; h <= 20; h++) {
           const hh = String(h).padStart(2, '0');
           const items = activeEntries.filter(item => (item.exactTime || '').startsWith(`${hh}:`));
-          bars.push({ label: `${hh}`, tooltipTitle: `${hh}:00 - ${hh}:59`, stats: bucketize(items), isActive: items.length > 0 });
+          bars.push({ label: `${hh}`, tooltipTitle: `${hh}:00 - ${hh}:59`, stats: bucketizeByMat(items), isActive: items.length > 0 });
         }
       } else if (appState.dashPeriod === 'week') {
         chartTitle = `${weekRange.label}`;
@@ -3103,7 +3322,7 @@
           bars.push({
             label: weekdays[i],
             tooltipTitle: dISO,
-            stats: bucketize(items),
+            stats: bucketizeByMat(items),
             isActive: dISO === appState.currentDate
           });
         }
@@ -3117,7 +3336,7 @@
           bars.push({
             label: (d === 1 || d % 5 === 0 || d === daysInMonth) ? `${d}` : '',
             tooltipTitle: dISO,
-            stats: bucketize(items),
+            stats: bucketizeByMat(items),
             isActive: dISO === appState.currentDate,
             clickDate: dISO
           });
@@ -3130,7 +3349,7 @@
           bars.push({
             label: `${mo}`,
             tooltipTitle: `${appState.dashYear}/${mo}`,
-            stats: bucketize(items),
+            stats: bucketizeByMat(items),
             isActive: mo === appState.dashMonth,
             clickMonth: mo
           });
@@ -3138,7 +3357,7 @@
       }
 
       document.getElementById('dash-chart-title').textContent = chartTitle;
-      document.getElementById('dash-chart-subtitle').textContent = `${t('total')}: ${totalCnt}`;
+      document.getElementById('dash-chart-subtitle').textContent = `${t('total')}: ${matTotal}`;
 
       const maxBar = Math.max(1, ...bars.map(b => b.stats.total));
       const barChart = document.getElementById('dash-bar-chart');
@@ -3146,16 +3365,14 @@
 
       const buildStackHtml = (stats, isMonthView) => {
         if (stats.total === 0) return '';
-        const segs = [
-          { val: stats.am, color: '#334155' },
-          { val: stats.pm, color: '#6366f1' },
-          { val: stats.dc, color: '#7dd3fc' },
-          { val: stats.ot, color: '#fb7185' }
-        ].filter(s => s.val > 0);
+        const orderedNames = topSlices.map(([name]) => name);
+        const segs = orderedNames
+          .map(name => ({ name, val: stats.map[name] || 0, color: matColorMap[name] || otherColor }))
+          .filter(s => s.val > 0);
         const radius = isMonthView ? 'rounded-[3px]' : 'rounded-md';
         return segs.map(s => {
           const pct = (s.val / stats.total) * 100;
-          return `<div style="height: ${pct}%; background-color: ${s.color};" class="w-full ${radius} min-h-[4px]"></div>`;
+          return `<div style="height: ${pct}%; background-color: ${s.color};" class="w-full ${radius} min-h-[3px]"></div>`;
         }).join('');
       };
 
@@ -3177,7 +3394,7 @@
         `;
       }).join('');
 
-      // ツールチップ表示 & クリック連携
+      // ツールチップ表示 & クリック連携（建材名・カラー別）
       barChart.querySelectorAll('.dash-stack-bar').forEach(btn => {
         const idx = parseInt(btn.getAttribute('data-bar-idx'), 10);
         const b = bars[idx];
@@ -3186,22 +3403,27 @@
           if (!tooltipEl || b.stats.total === 0) return;
           document.getElementById('dash-tt-title').textContent = b.tooltipTitle;
           document.getElementById('dash-tt-total').textContent = b.stats.total;
-          document.getElementById('dash-tt-breakdown').innerHTML = [
-            { label: t('am'), val: b.stats.am, color: '#64748b' },
-            { label: t('pm'), val: b.stats.pm, color: '#818cf8' },
-            { label: t('typeDC'), val: b.stats.dc, color: '#7dd3fc' },
-            { label: t('ot'), val: b.stats.ot, color: '#fb7185' }
-          ].filter(x => x.val > 0).map(x => `
+          const orderedItems = topSlices
+            .map(([name]) => ({
+              label: name,
+              val: b.stats.map[name] || 0,
+              color: matColorMap[name] || otherColor
+            }))
+            .filter(x => x.val > 0);
+          document.getElementById('dash-tt-breakdown').innerHTML = orderedItems.map(x => `
             <div class="flex items-center justify-between gap-3">
-              <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2 h-2 rounded-xs" style="background:${x.color}"></span>${escapeHtml(x.label)}</span>
-              <span class="font-bold text-white">${x.val}</span>
+              <span class="flex items-center gap-1.5 text-slate-300 min-w-0">
+                <span class="w-2 h-2 rounded-xs shrink-0" style="background:${x.color}"></span>
+                <span class="truncate max-w-[120px]">${escapeHtml(x.label)}</span>
+              </span>
+              <span class="font-bold text-white shrink-0">${x.val}</span>
             </div>
           `).join('');
 
           const parentRect = barChart.parentElement.parentElement.getBoundingClientRect();
           const btnRect = btn.getBoundingClientRect();
           tooltipEl.classList.remove('hidden');
-          const ttW = tooltipEl.offsetWidth || 170;
+          const ttW = tooltipEl.offsetWidth || 190;
           let leftPos = btnRect.left - parentRect.left + (btnRect.width / 2) - (ttW / 2);
           leftPos = Math.max(8, Math.min(parentRect.width - ttW - 8, leftPos));
           tooltipEl.style.left = `${leftPos}px`;
@@ -3228,20 +3450,8 @@
         });
       });
 
-      // 建材別ドーナツグラフ更新
-      const palette = ['#334155', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#8b5cf6', '#fb7185', '#94a3b8'];
-      const filteredForDonut = appState.dashIncludeUnspecified
-        ? activeEntries
-        : activeEntries.filter(r => Boolean(r.material));
-
-      const matCounts = {};
-      filteredForDonut.forEach(item => {
-        const key = item.material || '（未指定）';
-        matCounts[key] = (matCounts[key] || 0) + 1;
-      });
-      const sortedMats = Object.entries(matCounts).sort((a, b) => b[1] - a[1]);
-
-      const donutTotal = filteredForDonut.length;
+      // 建材別ドーナツグラフ更新（上部と同じカラー・集計を共有）
+      const donutTotal = matTotal;
       const periodLabelMap = { day: t('pDay'), week: t('pWeek'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
       document.getElementById('chart-donut-period-badge').textContent = `${periodLabelMap[appState.dashPeriod] || ''}`;
       document.getElementById('donut-total-count').textContent = `${donutTotal}`;
@@ -3253,10 +3463,6 @@
         donutEl.style.background = 'conic-gradient(#e2e8f0 0% 100%)';
         legendEl.innerHTML = `<div class="text-slate-400">No data</div>`;
       } else {
-        const topSlices = sortedMats.slice(0, 7);
-        const otherSum = sortedMats.slice(7).reduce((acc, [, c]) => acc + c, 0);
-        if (otherSum > 0) topSlices.push(['Other', otherSum]);
-
         let accPct = 0;
         const stops = topSlices.map(([, cnt], idx) => {
           const pct = (cnt / donutTotal) * 100;
@@ -3449,6 +3655,15 @@
       document.getElementById('lang-select').addEventListener('change', (e) => {
         applyLanguage(e.target.value);
       });
+
+      // テーマ切替イベント（System / Day / Night）
+      const themeSelectEl = document.getElementById('theme-select');
+      if (themeSelectEl) {
+        themeSelectEl.addEventListener('change', (e) => {
+          applyTheme(e.target.value);
+        });
+      }
+      applyTheme(getSavedTheme());
 
       // ライブ時計スタート
       updateLiveClock();
