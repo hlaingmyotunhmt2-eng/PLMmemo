@@ -283,13 +283,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
 
   <!-- ヘッダー -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-1.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-1.5 gap-x-1.5 sm:gap-2">
       <!-- ブランドロゴ -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 order-1">
         <div class="apple-app-icon w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-[22px] sm:h-[22px] relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
@@ -302,12 +302,12 @@
       </div>
 
       <!-- 日付ナビゲーション -->
-      <div class="flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 shrink-0">
+      <div class="flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 shrink-0 order-2">
         <button id="btn-prev-day" type="button" title="前日" class="p-1.5 sm:p-2 rounded-lg hover:bg-white hover:shadow-sm text-slate-600 transition active:scale-95">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="relative flex items-center px-0.5 sm:px-2">
-          <input type="date" id="current-date-input" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer w-[108px] sm:w-auto" />
+          <input type="date" id="current-date-input" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer w-[112px] sm:w-auto" />
         </div>
         <button id="btn-next-day" type="button" title="翌日" class="p-1.5 sm:p-2 rounded-lg hover:bg-white hover:shadow-sm text-slate-600 transition active:scale-95">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -317,50 +317,56 @@
         </button>
       </div>
 
-      <!-- 言語切替・データ管理・Excel取込/出力ボタン -->
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <!-- テーマ切替（System / Day / Night） -->
-        <select id="theme-select" title="テーマ切替" aria-label="Theme" class="px-1.5 sm:px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
-          <option value="system">💻 System</option>
-          <option value="light">☀️ Day</option>
-          <option value="dark">🌙 Night</option>
-        </select>
+      <!-- 言語切替・データ管理・Excel取込/出力ボタン（スマホでは2段目に整列） -->
+      <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1 sm:gap-1.5 order-3 border-t border-slate-100 sm:border-t-0 pt-1.5 sm:pt-0">
+        <!-- 左側：テーマ・言語切替 -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <!-- テーマ切替（System / Day / Night） -->
+          <select id="theme-select" title="テーマ切替" aria-label="Theme" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
+            <option value="system">💻 System</option>
+            <option value="light">☀️ Day</option>
+            <option value="dark">🌙 Night</option>
+          </select>
 
-        <!-- 言語切替（日本語 / EN / မြန်မာ） -->
-        <select id="lang-select" title="言語切替" aria-label="Language" class="px-1.5 sm:px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
-          <option value="ja">🇯🇵 日本語</option>
-          <option value="en">🇺🇸 EN</option>
-          <option value="my">🇲🇲 မြန်မာ</option>
-        </select>
+          <!-- 言語切替（日本語 / EN / မြန်မာ） -->
+          <select id="lang-select" title="言語切替" aria-label="Language" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="my">🇲🇲 မြန်မာ</option>
+          </select>
+        </div>
 
-        <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-          <span id="auth-header-avatar" class="hidden w-5 h-5 rounded-full overflow-hidden bg-indigo-600 text-white text-[10px] font-bold items-center justify-center shrink-0"></span>
-          <svg id="auth-header-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="auth-status-label" class="hidden sm:inline max-w-[100px] truncate">ログイン</span>
-        </button>
-        <button id="btn-toggle-dashboard" type="button" title="分析ダッシュボード表示切替" class="hidden md:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span id="dashboard-toggle-label">ダッシュボード</span>
-        </button>
-        <button id="btn-cloud-sync-header" type="button" title="Google Drive クラウド同期設定" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span id="cloud-status-label" class="hidden lg:inline">Drive未連携</span>
-        </button>
-        <label title="既存のExcel(.xlsx)ファイルからデータを取り込み" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span data-i18n="excelImport" class="hidden md:inline">Excel取込</span>
-          <input type="file" id="header-import-xlsx" accept=".xlsx,.xls" class="hidden" />
-        </label>
-        <button id="btn-quick-excel" type="button" title="Excel(.xlsx)ファイルを直接出力" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-          <span data-i18n="excelExport" class="hidden md:inline">Excel出力</span>
-        </button>
-        <button id="btn-open-data-modal" type="button" title="出力・データ管理" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="dataManage" class="hidden lg:inline">出力・データ管理</span>
-        </button>
+        <!-- 右側：アカウント・Drive・Excel操作 -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="p-1.5 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+            <span id="auth-header-avatar" class="hidden w-5 h-5 rounded-full overflow-hidden bg-indigo-600 text-white text-[10px] font-bold items-center justify-center shrink-0"></span>
+            <svg id="auth-header-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="auth-status-label" class="hidden sm:inline max-w-[100px] truncate">ログイン</span>
+          </button>
+          <button id="btn-toggle-dashboard" type="button" title="分析ダッシュボード表示切替" class="hidden md:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span id="dashboard-toggle-label">ダッシュボード</span>
+          </button>
+          <button id="btn-cloud-sync-header" type="button" title="Google Drive クラウド同期設定" class="p-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span id="cloud-status-label" class="hidden lg:inline">Drive未連携</span>
+          </button>
+          <label title="既存のExcel(.xlsx)ファイルからデータを取り込み" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="excelImport" class="hidden md:inline">Excel取込</span>
+            <input type="file" id="header-import-xlsx" accept=".xlsx,.xls" class="hidden" />
+          </label>
+          <button id="btn-quick-excel" type="button" title="Excel(.xlsx)ファイルを直接出力" class="p-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            <span data-i18n="excelExport" class="hidden md:inline">Excel出力</span>
+          </button>
+          <button id="btn-open-data-modal" type="button" title="出力・データ管理" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="dataManage" class="hidden lg:inline">出力・データ管理</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
