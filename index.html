@@ -493,16 +493,16 @@
             <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
             <h2 id="dash-hero-period-title" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">-</h2>
             <!-- ◀ 年 / 月 / 日 ▶ セレクター -->
-            <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <div id="dash-period-nav" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button type="button" id="btn-dash-prev" title="前へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <select id="dash-year-select" aria-label="Year" class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
-              <input type="month" id="dash-month-input" aria-label="Month" class="hidden px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
-              <input type="date" id="dash-day-input" aria-label="Day" class="hidden px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
-              <button type="button" id="btn-dash-next" title="次へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
+            <!-- 期間セグメント切替（日間 / 週間 / 月間 / 年間 / 全期間） -->
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+              <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
+              <button type="button" data-period="week" data-i18n="pWeek" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
+              <button type="button" data-period="month" data-i18n="pMonth" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
+              <button type="button" data-period="year" data-i18n="pYear" class="period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">年間</button>
+              <button type="button" data-period="all" data-i18n="pAll" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
             </div>
           </div>
 
@@ -3215,12 +3215,18 @@
           heroTitleEl.textContent = `${t('pWeek')} ${weekRange.label}`;
         } else if (appState.dashPeriod === 'month') {
           heroTitleEl.textContent = `${appState.dashYear} / ${appState.dashMonth}`;
+        } else if (appState.dashPeriod === 'all') {
+          heroTitleEl.textContent = t('pAll');
         } else {
           heroTitleEl.textContent = `${appState.dashYear} (${t('pYear')})`;
         }
       }
 
-      // 年・月・日セレクターの同期
+      // 年・月・日セレクターの同期（全期間のときは非表示）
+      const periodNavEl = document.getElementById('dash-period-nav');
+      if (periodNavEl) {
+        periodNavEl.classList.toggle('hidden', appState.dashPeriod === 'all');
+      }
       const yearSel = document.getElementById('dash-year-select');
       const monthInp = document.getElementById('dash-month-input');
       const dayInp = document.getElementById('dash-day-input');
@@ -3367,26 +3373,48 @@
           const items = activeEntries.filter(item => item.dateISO === dISO);
           bars.push({
             label: weekdays[i],
-            tooltipTitle: dISO,
-            stats: bucketizeByMat(items),
-            isActive: dISO === appState.currentDate
-          });
-        }
-      } else if (appState.dashPeriod === 'month') {
-        chartTitle = `${appState.dashYear} / ${appState.dashMonth}`;
-        const daysInMonth = new Date(appState.dashYear, appState.dashMonth, 0).getDate();
-        const ymPrefix = `${appState.dashYear}-${String(appState.dashMonth).padStart(2, '0')}`;
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dISO = `${ymPrefix}-${String(d).padStart(2, '0')}`;
-          const items = activeEntries.filter(item => item.dateISO === dISO);
-          bars.push({
-            label: (d === 1 || d % 5 === 0 || d === daysInMonth) ? `${d}` : '',
-            tooltipTitle: dISO,
+            tooltipTitle: `${formatDisplayDate(dISO)} (${weekdays[i]})`,
             stats: bucketizeByMat(items),
             isActive: dISO === appState.currentDate,
             clickDate: dISO
           });
         }
+      } else if (appState.dashPeriod === 'month') {
+        const daysInMonth = new Date(appState.dashYear, appState.dashMonth, 0).getDate();
+        chartTitle = `${appState.dashYear}/${appState.dashMonth} (1-${daysInMonth})`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dISO = `${appState.dashYear}-${String(appState.dashMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const items = activeEntries.filter(item => item.dateISO === dISO);
+          bars.push({
+            label: d === 1 || d % 5 === 0 || d === daysInMonth ? `${d}` : '',
+            tooltipTitle: formatDisplayDate(dISO),
+            stats: bucketizeByMat(items),
+            isActive: dISO === appState.currentDate,
+            clickDate: dISO
+          });
+        }
+      } else if (appState.dashPeriod === 'all') {
+        const yearSet = new Set();
+        Object.keys(appState.records).forEach(k => {
+          const y = parseInt(k.slice(0, 4), 10);
+          if (!isNaN(y)) yearSet.add(y);
+        });
+        if (yearSet.size === 0) yearSet.add(appState.dashYear);
+        const sortedYears = Array.from(yearSet).sort((a, b) => a - b);
+        chartTitle = sortedYears.length > 1
+          ? `${sortedYears[0]}〜${sortedYears[sortedYears.length - 1]} (${t('pAll')})`
+          : `${sortedYears[0]} (${t('pAll')})`;
+        sortedYears.forEach(y => {
+          const yPrefix = `${y}-`;
+          const items = activeEntries.filter(item => (item.dateISO || '').startsWith(yPrefix));
+          bars.push({
+            label: `${y}`,
+            tooltipTitle: `${y}`,
+            stats: bucketizeByMat(items),
+            isActive: y === appState.dashYear,
+            clickYear: y
+          });
+        });
       } else {
         chartTitle = `${appState.dashYear} (1-12)`;
         for (let mo = 1; mo <= 12; mo++) {
@@ -3483,7 +3511,11 @@
         btn.addEventListener('mouseenter', showTip);
         btn.addEventListener('mouseleave', hideTip);
         btn.addEventListener('click', () => {
-          if (b.clickMonth) {
+          if (b.clickYear) {
+            appState.dashYear = b.clickYear;
+            appState.dashPeriod = 'year';
+            renderDashboard();
+          } else if (b.clickMonth) {
             appState.dashMonth = b.clickMonth;
             appState.dashPeriod = 'month';
             renderDashboard();
