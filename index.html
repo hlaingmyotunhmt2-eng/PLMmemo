@@ -45,38 +45,58 @@
     body {
       font-family: 'Inter', 'Noto Sans JP', 'Noto Sans Myanmar', sans-serif;
       background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* Apple System UI 風アプリアイコン（ラボ・分析向けオーシャンブルー〜インディゴグラデーション） */
+    .apple-app-icon {
+      background: linear-gradient(145deg, #38bdf8 0%, #2563eb 52%, #4f46e5 100%);
+      border-radius: 26%;
+      box-shadow:
+        0 4px 12px -2px rgba(37, 99, 235, 0.45),
+        0 1px 3px rgba(0, 0, 0, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
     }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
+    .apple-app-icon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 52%);
+      pointer-events: none;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    /* 下部フローティング・グラスモーフィズムナビバー（スマホ・ミニウィンドウ用） */
+    .mobile-floating-dock {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    html.dark .mobile-floating-dock {
+      background: rgba(15, 23, 42, 0.82) !important;
+      border-color: rgba(51, 65, 85, 0.85) !important;
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55) !important;
     }
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.96) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    /* KPI・ダッシュボード枠のホバーナビゲーション演出 */
+    .kpi-nav-card {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
     }
-    .animate-modal {
-      animation: fadeInScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    .kpi-nav-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
     }
-    @keyframes dashBarRise {
-      from { transform: scaleY(0.12); opacity: 0.25; }
-      to { transform: scaleY(1); opacity: 1; }
+    .kpi-nav-card .kpi-hover-hint {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
     }
-    .dash-bar-anim {
-      transform-origin: bottom center;
-      animation: dashBarRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .kpi-nav-card:hover .kpi-hover-hint {
+      opacity: 1;
+      transform: translateY(0);
     }
     /* ダークモード（Night Mode）全体テーマ定義 */
     html.dark body {
@@ -238,8 +258,8 @@
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- ブランドロゴ -->
       <div class="flex items-center gap-2 shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-lab-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="apple-app-icon w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-[22px] sm:h-[22px] relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
           </svg>
         </div>
@@ -283,8 +303,9 @@
 
         <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="auth-status-label" class="hidden sm:inline">ログイン</span>
+          <span id="auth-header-avatar" class="hidden w-5 h-5 rounded-full overflow-hidden bg-indigo-600 text-white text-[10px] font-bold items-center justify-center shrink-0"></span>
+          <svg id="auth-header-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="auth-status-label" class="hidden sm:inline max-w-[100px] truncate">ログイン</span>
         </button>
         <button id="btn-toggle-dashboard" type="button" title="分析ダッシュボード表示切替" class="hidden md:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -330,10 +351,10 @@
     <!-- リアルタイム集計ダッシュボード（PC・タブレット表示） -->
     <section id="section-top-kpis" aria-label="日別・月別集計サマリー" class="hidden md:grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
       <!-- 前半 (09:00〜13:59) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div id="kpi-card-am" role="button" tabindex="0" data-kpi-nav="am" class="kpi-nav-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-sky-400 shadow-sm flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span data-i18n="am" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">前半</span>
-          <span class="text-[11px] font-mono text-slate-400">~13:59</span>
+          <span class="kpi-hover-hint text-[10px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded-md">絞込 →</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-am-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
@@ -346,10 +367,10 @@
       </div>
 
       <!-- 後半 (14:00〜17:59) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div id="kpi-card-pm" role="button" tabindex="0" data-kpi-nav="pm" class="kpi-nav-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-emerald-400 shadow-sm flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span data-i18n="pm" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">後半</span>
-          <span class="text-[11px] font-mono text-slate-400">14:00~17:59</span>
+          <span class="kpi-hover-hint text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">絞込 →</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-pm-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
@@ -362,10 +383,10 @@
       </div>
 
       <!-- 時間外 (18:00〜) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div id="kpi-card-ot" role="button" tabindex="0" data-kpi-nav="ot" class="kpi-nav-card bg-white rounded-2xl p-4 border border-slate-200 hover:border-amber-400 shadow-sm flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span data-i18n="ot" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">時間外</span>
-          <span class="text-[11px] font-mono text-slate-400">18:00~</span>
+          <span class="kpi-hover-hint text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md">絞込 →</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-ot-count" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
@@ -378,26 +399,26 @@
       </div>
 
       <!-- 本日の分析合計 -->
-      <div class="bg-gradient-to-br from-lab-700 to-lab-800 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+      <div id="kpi-card-day" role="button" tabindex="0" data-kpi-nav="day" class="kpi-nav-card bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-4 shadow-sm hover:shadow-blue-500/25 flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span data-i18n="dayTotal" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white">本日の分析合計</span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="kpi-hover-hint text-[10px] font-bold text-white bg-white/20 px-1.5 py-0.5 rounded-md">詳細 →</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-day-total" class="text-3xl font-extrabold tracking-tight">0</span>
-          <span data-i18n="unitSample" class="text-xs font-medium text-lab-100">検体</span>
+          <span data-i18n="unitSample" class="text-xs font-medium text-blue-100">検体</span>
         </div>
-        <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-xs text-lab-100">
+        <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-xs text-blue-100">
           <span data-i18n="regularTotal">定時内合計</span>
           <span id="stat-regular-total" class="font-bold font-mono text-white">0 検体</span>
         </div>
       </div>
 
       <!-- 月間累計 -->
-      <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div id="kpi-card-month" role="button" tabindex="0" data-kpi-nav="month" class="kpi-nav-card col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-slate-200 hover:border-indigo-400 shadow-sm flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span id="stat-month-label" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">月間累計</span>
-          <span data-i18n="allWorkDays" class="text-[11px] text-slate-400">全稼働日</span>
+          <span class="kpi-hover-hint text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">月間 →</span>
         </div>
         <div class="mt-3 flex items-baseline gap-1.5">
           <span id="stat-month-total" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
@@ -405,29 +426,58 @@
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
           <span class="text-slate-500" id="stat-month-days">記録日数: 0日</span>
-          <span class="text-lab-700 font-semibold" id="stat-top-material">-</span>
+          <span class="text-indigo-600 font-semibold" id="stat-top-material">-</span>
         </div>
       </div>
     </section>
+    <!-- スマホ・ミニウィンドウ用 画面下部フローティング・ドックナビゲーション -->
+    <div class="fixed bottom-3 inset-x-0 z-40 md:hidden px-3 pointer-events-none">
+      <nav aria-label="スマホモード切り替えナビ" class="mobile-floating-dock pointer-events-auto max-w-md mx-auto rounded-2xl p-1.5 grid grid-cols-4 gap-1">
+        <button type="button" data-mobile-tab="input" class="mobile-bottom-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-blue-600 bg-blue-50/90 font-bold text-[10px] transition active:scale-95 cursor-pointer">
+          <div class="relative flex items-center justify-center mb-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span data-i18n="navInput" class="truncate max-w-full">記録入力</span>
+        </button>
+        <button type="button" data-mobile-tab="timeline" class="mobile-bottom-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 hover:bg-slate-100/80 font-bold text-[10px] transition active:scale-95 cursor-pointer">
+          <div class="relative flex items-center justify-center mb-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span id="mobile-bottom-badge" class="absolute -top-1.5 -right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-mono font-bold flex items-center justify-center shadow-xs">0</span>
+          </div>
+          <span data-i18n="navList" class="truncate max-w-full">打刻リスト</span>
+        </button>
+        <button type="button" data-mobile-tab="dashboard" class="mobile-bottom-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 hover:bg-slate-100/80 font-bold text-[10px] transition active:scale-95 cursor-pointer">
+          <div class="relative flex items-center justify-center mb-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <span data-i18n="navDashboard" class="truncate max-w-full">ダッシュボード</span>
+        </button>
+        <button type="button" id="mobile-bottom-data-btn" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 hover:bg-slate-100/80 font-bold text-[10px] transition active:scale-95 cursor-pointer">
+          <div class="relative flex items-center justify-center mb-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <span data-i18n="navData" class="truncate max-w-full">データ・Excel</span>
+        </button>
+      </nav>
+    </div>
 
-    <!-- 分析ダッシュボード（年間・月間・週間・日間・一次/DC別・建材別） -->
-    <section id="section-dashboard" aria-label="年間・月間・週間・日間・建材別ダッシュボード" class="hidden space-y-5">
-      <!-- 動画風ミニマルメインカード -->
-      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-6">
-        <!-- 上部：期間タイトル + 年/月/日セレクター + セグメント切替ピル -->
+    <!-- 分析ダッシュボード（年間・月間・週間・日間集計） -->
+    <section id="section-dashboard" class="hidden space-y-5">
+      <!-- メインの積み上げグラフカード（動画風ミニマルUI） -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-slate-800 shrink-0"></span>
-            <h2 id="dash-hero-period-title" class="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate">2026年</h2>
-            <!-- 期間（年・月・日）ダイレクト選択 -->
-            <div id="dash-date-picker-group" class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 text-xs font-bold">
-              <button type="button" id="btn-dash-prev" title="前へ" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
+          <div class="flex items-center flex-wrap gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+            <h2 id="dash-hero-period-title" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">-</h2>
+            <!-- 対象期間セレクター（◀ 年 / 月 / 日 ▶） -->
+            <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 text-xs font-bold">
+              <button type="button" id="btn-dash-prev" title="前へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
-              <select id="dash-year-select" aria-label="年を選択" class="hidden bg-transparent px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
-              <input type="month" id="dash-month-input" aria-label="月を選択" class="hidden bg-transparent px-1.5 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
-              <input type="date" id="dash-day-input" aria-label="日を選択" class="hidden bg-transparent px-1.5 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
-              <button type="button" id="btn-dash-next" title="次へ" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
+              <select id="dash-year-select" class="bg-transparent px-1.5 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
+              <input type="month" id="dash-month-input" class="hidden bg-transparent px-1 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <input type="date" id="dash-day-input" class="hidden bg-transparent px-1 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <button type="button" id="btn-dash-next" title="次へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
@@ -594,27 +644,6 @@
         集計・グラフ
       </button>
     </div>
-
-    <!-- スマホ・ミニウィンドウ用 画面下部固定ナビゲーションバー -->
-    <nav aria-label="スマホモード切り替えナビ" class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-2 py-1.5 grid grid-cols-4 gap-1">
-      <button type="button" data-mobile-tab="input" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 rounded-xl text-lab-700 bg-lab-50 font-bold text-[10px] transition cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span data-i18n="navInput">記録入力</span>
-      </button>
-      <button type="button" data-mobile-tab="timeline" class="mobile-bottom-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span data-i18n="navList">打刻リスト</span>
-        <span id="mobile-bottom-badge" class="absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-lab-600 text-white text-[9px] font-mono flex items-center justify-center">0</span>
-      </button>
-      <button type="button" data-mobile-tab="dashboard" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span data-i18n="navDashboard">ダッシュボード</span>
-      </button>
-      <button type="button" id="mobile-bottom-data-btn" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-i18n="navData">データ・Excel</span>
-      </button>
-    </nav>
 
     <!-- メインワークスペース：左＝入力パネル＆検体種類分析 / 右＝自動打刻時刻枠 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -1069,14 +1098,40 @@
 
       <!-- ログイン中ビュー -->
       <div id="auth-logged-in-view" class="hidden p-5 space-y-4">
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span data-i18n="cloudSyncOn">クラウド自動同期 ON</span>
+        <!-- ユーザープロフィール概要 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+          <div id="profile-avatar-preview" class="w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-base font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+            U
           </div>
-          <p id="auth-user-email" class="text-sm font-bold text-slate-900 break-all">-</p>
-          <p id="auth-last-sync" class="text-[11px] text-emerald-700">自分専用データとして安全に保護されています</p>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <p id="profile-display-name-preview" class="text-sm font-extrabold text-slate-900 truncate">-</p>
+              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Online"></span>
+            </div>
+            <p id="profile-department-preview" class="text-[11px] font-semibold text-indigo-600 truncate hidden"></p>
+            <p id="auth-user-email" class="text-[11px] text-slate-500 truncate">-</p>
+          </div>
         </div>
+
+        <!-- プロフィール編集フォーム -->
+        <form id="profile-form" class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 data-i18n="profileEditTitle" class="text-xs font-bold text-slate-800">プロフィール設定</h4>
+            <span id="auth-last-sync" class="text-[10px] text-emerald-600 font-semibold truncate max-w-[160px]">クラウド保護中</span>
+          </div>
+          <div>
+            <label for="profile-display-name-input" data-i18n="displayNameLabel" class="block text-[11px] font-bold text-slate-600 mb-1">表示名（ニックネーム）</label>
+            <input type="text" id="profile-display-name-input" maxlength="40" placeholder="例: 山田 太郎" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="profile-department-input" data-i18n="departmentLabel" class="block text-[11px] font-bold text-slate-600 mb-1">所属・チーム（任意）</label>
+            <input type="text" id="profile-department-input" maxlength="40" placeholder="例: PLM分析チーム" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <button type="submit" id="btn-save-profile" data-i18n="saveProfile" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+            プロフィールを保存
+          </button>
+        </form>
+
         <div class="flex flex-col gap-2">
           <button type="button" id="btn-supabase-sync-now" data-i18n="syncCloudNow" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
             今すぐクラウドと同期
@@ -1240,6 +1295,11 @@
         enterEmailFirst: '先にメールアドレスを入力してください。',
         cloudSyncOn: 'クラウド自動同期 ON',
         syncCloudNow: '今すぐクラウドと同期',
+        profileEditTitle: 'プロフィール設定',
+        displayNameLabel: '表示名（ニックネーム）',
+        departmentLabel: '所属・チーム（任意）',
+        saveProfile: 'プロフィールを保存',
+        profileSaved: 'プロフィールを保存しました',
         emptyPrimary: '一次分析の自動打刻記録はまだありません',
         emptyDC: 'DC分析の自動打刻記録はまだありません',
         searchLimsPlaceholder: 'LIMS番号・建材名で検索...',
@@ -1366,6 +1426,11 @@
         enterEmailFirst: 'Please enter your email address first.',
         cloudSyncOn: 'Cloud Auto-Sync ON',
         syncCloudNow: 'Sync with Cloud Now',
+        profileEditTitle: 'Profile Settings',
+        displayNameLabel: 'Display Name',
+        departmentLabel: 'Department / Team (optional)',
+        saveProfile: 'Save Profile',
+        profileSaved: 'Profile saved',
         emptyPrimary: 'No Primary analysis records yet',
         emptyDC: 'No DC analysis records yet',
         searchLimsPlaceholder: 'Search LIMS No. or material...',
@@ -1492,6 +1557,11 @@
         enterEmailFirst: 'အီးမေးလ်လိပ်စာကို အရင်ထည့်ပါ။',
         cloudSyncOn: 'Cloud Sync ဖွင့်ထားသည်',
         syncCloudNow: 'ယခု Cloud နှင့်ချိတ်မည်',
+        profileEditTitle: 'ပရိုဖိုင် ဆက်တင်',
+        displayNameLabel: 'ပြသမည့်အမည်',
+        departmentLabel: 'ဌာန / အဖွဲ့ (မထည့်လည်းရ)',
+        saveProfile: 'ပရိုဖိုင်သိမ်းမည်',
+        profileSaved: 'ပရိုဖိုင်သိမ်းပြီးပါပြီ',
         emptyPrimary: 'ပထမစစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
         emptyDC: 'DC စစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
         searchLimsPlaceholder: 'LIMS နံပါတ် သို့မဟုတ် ပစ္စည်းရှာရန်...',
@@ -1878,19 +1948,66 @@
     function updateAuthUI() {
       const dot = document.getElementById('auth-status-dot');
       const label = document.getElementById('auth-status-label');
+      const headerAvatar = document.getElementById('auth-header-avatar');
+      const headerIcon = document.getElementById('auth-header-icon');
       const loggedOutView = document.getElementById('auth-logged-out-view');
       const loggedInView = document.getElementById('auth-logged-in-view');
       const emailEl = document.getElementById('auth-user-email');
+      const avatarPreview = document.getElementById('profile-avatar-preview');
+      const namePreview = document.getElementById('profile-display-name-preview');
+      const deptPreview = document.getElementById('profile-department-preview');
+      const nameInput = document.getElementById('profile-display-name-input');
+      const deptInput = document.getElementById('profile-department-input');
 
       if (currentSupabaseUser) {
+        const meta = currentSupabaseUser.user_metadata || {};
+        const displayName = (meta.display_name || meta.full_name || meta.name || currentSupabaseUser.email.split('@')[0] || 'User').trim();
+        const department = (meta.department || '').trim();
+        const avatarUrl = meta.avatar_url || meta.picture || '';
+        const initial = displayName.charAt(0).toUpperCase();
+
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        label.textContent = currentSupabaseUser.email.split('@')[0];
+        label.textContent = displayName;
+        if (headerAvatar && headerIcon) {
+          headerIcon.classList.add('hidden');
+          headerAvatar.classList.remove('hidden');
+          headerAvatar.classList.add('flex');
+          if (avatarUrl) {
+            headerAvatar.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="avatar" class="w-full h-full object-cover" />`;
+          } else {
+            headerAvatar.textContent = initial;
+          }
+        }
         if (loggedOutView) loggedOutView.classList.add('hidden');
         if (loggedInView) loggedInView.classList.remove('hidden');
         if (emailEl) emailEl.textContent = currentSupabaseUser.email;
+        if (namePreview) namePreview.textContent = displayName;
+        if (deptPreview) {
+          if (department) {
+            deptPreview.textContent = department;
+            deptPreview.classList.remove('hidden');
+          } else {
+            deptPreview.classList.add('hidden');
+          }
+        }
+        if (avatarPreview) {
+          if (avatarUrl) {
+            avatarPreview.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="avatar" class="w-full h-full object-cover" />`;
+          } else {
+            avatarPreview.textContent = initial;
+          }
+        }
+        if (nameInput) nameInput.value = displayName;
+        if (deptInput) deptInput.value = department;
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
         label.textContent = t('login');
+        if (headerAvatar && headerIcon) {
+          headerIcon.classList.remove('hidden');
+          headerAvatar.classList.add('hidden');
+          headerAvatar.classList.remove('flex');
+          headerAvatar.textContent = '';
+        }
         if (loggedOutView) loggedOutView.classList.remove('hidden');
         if (loggedInView) loggedInView.classList.add('hidden');
       }
@@ -3570,10 +3687,10 @@
       const secDashboard = document.getElementById('section-dashboard');
 
       if (isMobileWidth) {
-        secInput.classList.toggle('hidden', appState.mobileTab !== 'input');
-        secAnalytics.classList.toggle('hidden', appState.mobileTab !== 'dashboard');
-        secTimeline.classList.toggle('hidden', appState.mobileTab !== 'timeline');
-        secDashboard.classList.toggle('hidden', appState.mobileTab !== 'dashboard');
+        if (secInput) secInput.classList.toggle('hidden', appState.mobileTab !== 'input');
+        if (secAnalytics) secAnalytics.classList.toggle('hidden', appState.mobileTab !== 'dashboard');
+        if (secTimeline) secTimeline.classList.toggle('hidden', appState.mobileTab !== 'timeline');
+        if (secDashboard) secDashboard.classList.toggle('hidden', appState.mobileTab !== 'dashboard');
 
         document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
           const active = btn.getAttribute('data-mobile-tab') === appState.mobileTab;
@@ -3584,14 +3701,14 @@
         document.querySelectorAll('.mobile-bottom-btn').forEach(btn => {
           const active = btn.getAttribute('data-mobile-tab') === appState.mobileTab;
           btn.className = active
-            ? 'mobile-bottom-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-lab-700 bg-lab-50 font-bold text-[10px] transition cursor-pointer'
-            : 'mobile-bottom-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-bold text-[10px] transition cursor-pointer';
+            ? 'mobile-bottom-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-blue-600 bg-blue-50/90 font-bold text-[10px] transition active:scale-95 cursor-pointer'
+            : 'mobile-bottom-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 hover:bg-slate-100/80 font-bold text-[10px] transition active:scale-95 cursor-pointer';
         });
       } else {
-        secInput.classList.remove('hidden');
-        secAnalytics.classList.remove('hidden');
-        secTimeline.classList.remove('hidden');
-        secDashboard.classList.toggle('hidden', !appState.dashboardOpen);
+        if (secInput) secInput.classList.remove('hidden');
+        if (secAnalytics) secAnalytics.classList.remove('hidden');
+        if (secTimeline) secTimeline.classList.remove('hidden');
+        if (secDashboard) secDashboard.classList.toggle('hidden', !appState.dashboardOpen);
       }
     }
 
@@ -3918,22 +4035,65 @@
       document.getElementById('entry-form').addEventListener('submit', handleEntrySubmit);
 
       // タイムラインフィルター・並び順・ページサイズ
+      const applyTimelineFilter = (nextFilter) => {
+        appState.filterCategory = nextFilter;
+        appState.primaryPage = 1;
+        appState.dcPage = 1;
+        document.querySelectorAll('.filter-chip-btn').forEach(b => {
+          const active = b.getAttribute('data-filter') === appState.filterCategory;
+          if (active) {
+            b.className = 'filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer';
+          } else {
+            const f = b.getAttribute('data-filter');
+            const base = f === 'am' ? 'bg-sky-50 text-sky-700' : f === 'pm' ? 'bg-emerald-50 text-emerald-700' : f === 'ot' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700';
+            b.className = `filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${base} transition cursor-pointer`;
+          }
+        });
+        renderTimeline();
+      };
+
       document.querySelectorAll('.filter-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          appState.filterCategory = btn.getAttribute('data-filter');
-          appState.primaryPage = 1;
-          appState.dcPage = 1;
-          document.querySelectorAll('.filter-chip-btn').forEach(b => {
-            const active = b.getAttribute('data-filter') === appState.filterCategory;
-            if (active) {
-              b.className = 'filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer';
-            } else {
-              const f = b.getAttribute('data-filter');
-              const base = f === 'am' ? 'bg-sky-50 text-sky-700' : f === 'pm' ? 'bg-emerald-50 text-emerald-700' : f === 'ot' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700';
-              b.className = `filter-chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${base} transition cursor-pointer`;
-            }
-          });
-          renderTimeline();
+          applyTimelineFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // KPIカード（前半 / 後半 / 時間外 / 本日合計 / 月間累計）クリックナビゲーション
+      document.querySelectorAll('[data-kpi-nav]').forEach(card => {
+        const navigate = () => {
+          const nav = card.getAttribute('data-kpi-nav');
+          if (nav === 'am' || nav === 'pm' || nav === 'ot') {
+            applyTimelineFilter(nav);
+            const tl = document.getElementById('section-timeline');
+            if (tl) tl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (nav === 'day') {
+            applyTimelineFilter('all');
+            appState.dashboardOpen = true;
+            appState.dashPeriod = 'day';
+            document.getElementById('dashboard-toggle-label').textContent = t('backToRecord');
+            applyResponsiveViewVisibility();
+            renderDashboard();
+            const dash = document.getElementById('section-dashboard');
+            if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (nav === 'month') {
+            const [y, m] = appState.currentDate.split('-').map(Number);
+            appState.dashboardOpen = true;
+            appState.dashYear = y;
+            appState.dashMonth = m;
+            appState.dashPeriod = 'month';
+            document.getElementById('dashboard-toggle-label').textContent = t('backToRecord');
+            applyResponsiveViewVisibility();
+            renderDashboard();
+            const dash = document.getElementById('section-dashboard');
+            if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        };
+        card.addEventListener('click', navigate);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navigate();
+          }
         });
       });
 
@@ -4205,6 +4365,36 @@
         await pushRecordsToSupabase(false);
         await pullRecordsFromSupabase();
       });
+
+      // ユーザープロフィール保存（Supabase user_metadata 更新）
+      const profileForm = document.getElementById('profile-form');
+      if (profileForm) {
+        profileForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!supabaseClient || !currentSupabaseUser) return;
+          const saveBtn = document.getElementById('btn-save-profile');
+          const nextName = document.getElementById('profile-display-name-input').value.trim();
+          const nextDept = document.getElementById('profile-department-input').value.trim();
+          saveBtn.disabled = true;
+          try {
+            const { data, error } = await supabaseClient.auth.updateUser({
+              data: {
+                display_name: nextName || currentSupabaseUser.email.split('@')[0],
+                department: nextDept
+              }
+            });
+            if (error) throw error;
+            if (data && data.user) currentSupabaseUser = data.user;
+            updateAuthUI();
+            showToast(t('profileSaved'), 'success');
+          } catch (err) {
+            console.error('Profile update error:', err);
+            showToast(err.message || 'Profile save failed', 'error');
+          } finally {
+            saveBtn.disabled = false;
+          }
+        });
+      }
 
       document.getElementById('btn-auth-logout').addEventListener('click', async () => {
         if (!supabaseClient) return;
