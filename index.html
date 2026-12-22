@@ -69,6 +69,14 @@
     .animate-modal {
       animation: fadeInScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    @keyframes dashBarRise {
+      from { transform: scaleY(0.12); opacity: 0.25; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .dash-bar-anim {
+      transform-origin: bottom center;
+      animation: dashBarRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
     /* ミニウィンドウ・スマホ幅（767px以下）では「よく使う建材」を非表示、選択リストは文字入力時のみ表示 */
     @media (max-width: 767px) {
       #frequent-materials-wrapper,
@@ -257,111 +265,144 @@
     </section>
 
     <!-- 分析ダッシュボード（年間・月間・週間・日間・一次/DC別・建材別） -->
-    <section id="section-dashboard" aria-label="年間・月間・週間・日間・建材別ダッシュボード" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
-            <span data-i18n="dashTitle">分析ダッシュボード（年間・月間・週間・日間集計）</span>
-          </h2>
-          <p data-i18n="dashDesc" class="text-xs text-slate-500 mt-0.5">一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します</p>
+    <section id="section-dashboard" aria-label="年間・月間・週間・日間・建材別ダッシュボード" class="hidden space-y-5">
+      <!-- 動画風ミニマルメインカード -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-6">
+        <!-- 上部：期間タイトル + セグメント切替ピル -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-slate-800 shrink-0"></span>
+            <h2 id="dash-hero-period-title" class="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate">2026年</h2>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Day / Week / Month / Year / All セグメントコントロール -->
+            <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-bold">
+              <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
+              <button type="button" data-period="week" data-i18n="pWeek" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
+              <button type="button" data-period="month" data-i18n="pMonth" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
+              <button type="button" data-period="year" data-i18n="pYear" class="period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">年間</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ヒーローKPI行 -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <!-- 左：メインの大きな数字 -->
+          <div>
+            <div id="dash-hero-metric-label" class="text-xs font-semibold text-slate-500 mb-1">対象期間 合計</div>
+            <div class="flex items-baseline gap-2">
+              <span id="dash-split-total" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-none font-mono">0</span>
+              <span data-i18n="unitSample" class="text-base sm:text-lg font-semibold text-slate-400">検体</span>
+            </div>
+          </div>
+
+          <!-- 右：サブKPI 3列 -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-8 lg:gap-10">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="typePrimary">一次分析</div>
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span id="dash-split-primary" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0</span>
+                <span id="dash-split-primary-pct" class="text-[11px] font-bold text-indigo-600 font-mono">0%</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="typeDC">DC分析</div>
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span id="dash-split-dc" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0</span>
+                <span id="dash-split-dc-pct" class="text-[11px] font-bold text-sky-600 font-mono">0%</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="avgPerDay">1稼働日平均</div>
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span id="kpi-avg-per-day" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0.0</span>
+                <span id="dash-hero-days-badge" class="text-[11px] font-bold text-emerald-600 font-mono">0d</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- メインの積み上げピルバーグラフ + ダークツールチップ -->
+        <div class="relative pt-2">
+          <!-- ホバー時ダークツールチップ -->
+          <div id="dash-chart-tooltip" class="hidden absolute z-20 pointer-events-none bg-slate-900 text-white rounded-xl px-3.5 py-2.5 shadow-xl text-xs min-w-[168px] transition-opacity duration-150">
+            <div id="dash-tt-title" class="font-bold text-slate-300 mb-0.5 text-[11px]">-</div>
+            <div class="flex items-baseline gap-1.5 mb-1.5">
+              <span id="dash-tt-total" class="text-base font-extrabold font-mono text-white">0</span>
+              <span data-i18n="unitSample" class="text-[11px] text-slate-400">検体</span>
+            </div>
+            <div id="dash-tt-breakdown" class="space-y-1 text-[11px] font-mono"></div>
+          </div>
+
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="dash-chart-title" class="text-xs font-semibold text-slate-400">月別推移（1月〜12月）</h3>
+            <span id="dash-chart-subtitle" class="text-[11px] text-slate-400 font-mono">-</span>
+          </div>
+
+          <!-- グラフ本体 -->
+          <div class="overflow-x-auto pb-1">
+            <div id="dash-bar-chart" class="h-52 flex items-end gap-1.5 sm:gap-2.5 pt-8 pb-2 px-1 min-w-full"></div>
+          </div>
+        </div>
+
+        <!-- 下部：横長プログレス比率バー -->
+        <div class="space-y-4 pt-2 border-t border-slate-100">
+          <div id="dash-proportion-bar" class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex gap-0.5 p-0.5">
+            <div id="dash-prop-am" class="h-full rounded-l-full bg-slate-700 transition-all duration-500" style="width: 0%"></div>
+            <div id="dash-prop-pm" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+            <div id="dash-prop-dc" class="h-full bg-sky-300 transition-all duration-500" style="width: 0%"></div>
+            <div id="dash-prop-ot" class="h-full rounded-r-full bg-rose-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <!-- 4カラム内訳凡例 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
+                <span class="w-2.5 h-2.5 rounded-xs bg-slate-700"></span>
+                <span data-i18n="am">前半</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="dash-leg-am-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
+                <span id="dash-leg-am-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
+                <span class="w-2.5 h-2.5 rounded-xs bg-indigo-500"></span>
+                <span data-i18n="pm">後半</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="dash-leg-pm-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
+                <span id="dash-leg-pm-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
+                <span class="w-2.5 h-2.5 rounded-xs bg-sky-300"></span>
+                <span data-i18n="typeDC">DC分析</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="dash-leg-dc-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
+                <span id="dash-leg-dc-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
+                <span class="w-2.5 h-2.5 rounded-xs bg-rose-400"></span>
+                <span data-i18n="ot">時間外</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="dash-leg-ot-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
+                <span id="dash-leg-ot-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 一次分析 vs DC分析 内訳バー -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
-        <div class="flex items-center justify-between px-3 py-2 bg-white rounded-lg border border-slate-200">
-          <span class="text-xs font-bold text-slate-600" id="dash-split-scope-label">対象期間 合計</span>
-          <span class="text-sm font-extrabold text-slate-900"><span id="dash-split-total">0</span> <span data-i18n="unitSample">検体</span></span>
-        </div>
-        <div class="flex items-center justify-between px-3 py-2 bg-sky-50/70 rounded-lg border border-sky-200">
-          <span class="text-xs font-bold text-sky-800 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-sky-500"></span><span data-i18n="typePrimaryNum">1. 一次分析</span>
-          </span>
-          <span class="text-sm font-extrabold text-sky-900"><span id="dash-split-primary">0</span> <span data-i18n="unitSample">検体</span> <span id="dash-split-primary-pct" class="text-xs font-mono text-sky-700">(0%)</span></span>
-        </div>
-        <div class="flex items-center justify-between px-3 py-2 bg-purple-50/70 rounded-lg border border-purple-200">
-          <span class="text-xs font-bold text-purple-800 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-purple-500"></span><span data-i18n="typeDCNum">2. DC分析</span>
-          </span>
-          <span class="text-sm font-extrabold text-purple-900"><span id="dash-split-dc">0</span> <span data-i18n="unitSample">検体</span> <span id="dash-split-dc-pct" class="text-xs font-mono text-purple-700">(0%)</span></span>
-        </div>
-      </div>
-
-      <!-- 5期間サマリーカード -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <button type="button" data-period="day" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-indigo-400 transition cursor-pointer">
-          <div class="flex items-center justify-between">
-            <span data-i18n="periodDayCard" class="text-xs font-bold text-slate-600">日間（選択日）</span>
-            <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="dash-day-count" class="text-2xl font-extrabold text-slate-900">0</span>
-            <span data-i18n="unitSample" class="text-xs text-slate-500">検体</span>
-          </div>
-          <div id="dash-day-sub" class="text-[11px] text-slate-400 mt-1">-</div>
-        </button>
-
-        <button type="button" data-period="week" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-sky-50/50 hover:border-indigo-400 transition cursor-pointer">
-          <div class="flex items-center justify-between">
-            <span data-i18n="periodWeekCard" class="text-xs font-bold text-sky-800">週間（月〜日）</span>
-            <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="dash-week-count" class="text-2xl font-extrabold text-sky-950">0</span>
-            <span data-i18n="unitSample" class="text-xs text-sky-700">検体</span>
-          </div>
-          <div id="dash-week-sub" class="text-[11px] text-sky-600 mt-1">稼働 0日</div>
-        </button>
-
-        <button type="button" data-period="month" class="period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-emerald-50/50 hover:border-indigo-400 transition cursor-pointer">
-          <div class="flex items-center justify-between">
-            <span data-i18n="periodMonthCard" class="text-xs font-bold text-emerald-800">月間（選択月）</span>
-            <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="dash-month-count" class="text-2xl font-extrabold text-emerald-950">0</span>
-            <span data-i18n="unitSample" class="text-xs text-emerald-700">検体</span>
-          </div>
-          <div id="dash-month-sub" class="text-[11px] text-emerald-600 mt-1">稼働 0日</div>
-        </button>
-
-        <button type="button" data-period="year" class="period-card text-left p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/60 hover:border-indigo-500 transition cursor-pointer">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-indigo-800" id="dash-year-card-title">年間（2026年）</span>
-            <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600"></span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="dash-year-count" class="text-2xl font-extrabold text-indigo-950">0</span>
-            <span data-i18n="unitSample" class="text-xs text-indigo-700">検体</span>
-          </div>
-          <div id="dash-year-sub" class="text-[11px] text-indigo-600 mt-1">稼働 0日</div>
-        </button>
-
-        <button type="button" data-period="all" class="col-span-2 lg:col-span-1 period-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-amber-50/50 hover:border-indigo-400 transition cursor-pointer">
-          <div class="flex items-center justify-between">
-            <span data-i18n="periodAllCard" class="text-xs font-bold text-amber-800">全期間（年別比較）</span>
-            <span class="period-active-dot w-2 h-2 rounded-full bg-indigo-600 hidden"></span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="dash-all-count" class="text-2xl font-extrabold text-amber-950">0</span>
-            <span data-i18n="unitSample" class="text-xs text-amber-700">検体</span>
-          </div>
-          <div id="dash-all-sub" class="text-[11px] text-amber-600 mt-1">全稼働 0日</div>
-        </button>
-      </div>
-
-      <!-- 期間推移バーチャート -->
-      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-        <div class="flex items-center justify-between mb-3">
-          <h3 id="dash-chart-title" class="text-xs sm:text-sm font-bold text-slate-800">月別分析推移（1月〜12月）</h3>
-          <span id="dash-chart-subtitle" class="text-xs text-slate-500">棒グラフをタップで該当期間へ移動</span>
-        </div>
-        <div id="dash-bar-chart" class="h-44 flex items-end gap-1.5 sm:gap-2 pt-6 pb-1 px-1 overflow-x-auto"></div>
-      </div>
-
-      <!-- 建材別・構成比率ドーナツグラフ -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
+      <!-- 建材別・構成比率ドーナツグラフ（サブカード） -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-indigo-500"></span>
@@ -387,20 +428,14 @@
             <div class="text-slate-400">データがありません</div>
           </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 flex items-center justify-between">
-            <span data-i18n="avgPerDay" class="text-slate-500">1稼働日あたり平均</span>
-            <span id="kpi-avg-per-day" class="text-sm font-extrabold text-slate-800">0.0 検体/日</span>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 flex items-center justify-between gap-2">
-            <span data-i18n="top1Material" class="text-slate-500 shrink-0">最多分析建材（Top1）</span>
-            <span id="kpi-top-material" class="text-sm font-extrabold text-indigo-700 truncate">-</span>
-          </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+          <span data-i18n="top1Material" class="text-slate-500 shrink-0">最多分析建材（Top1）</span>
+          <span id="kpi-top-material" class="text-sm font-extrabold text-indigo-700 truncate">-</span>
         </div>
       </div>
 
       <!-- ダッシュボード内：対象期間のLIMS番号一覧・検索 -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-lab-600"></span>
@@ -412,7 +447,7 @@
             <input type="text" id="dash-lims-search" placeholder="LIMS番号・建材名で検索..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500" />
           </div>
         </div>
-        <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
           <div class="max-h-72 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-slate-100 text-[11px] font-bold text-slate-600 sticky top-0 z-10 border-b border-slate-200">
@@ -2960,58 +2995,241 @@
     }
 
     function renderDashboard() {
-      const yearSelect = document.getElementById('dash-year-select');
-      const monthSelect = document.getElementById('dash-month-select');
-
-      if (yearSelect && monthSelect) {
-        const yearsSet = new Set([new Date().getFullYear(), appState.dashYear]);
-        Object.keys(appState.records).forEach(d => yearsSet.add(parseInt(d.slice(0, 4), 10)));
-        const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
-        yearSelect.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${yr === appState.dashYear ? 'selected' : ''}>${yr}</option>`).join('');
-        monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
-          .map(mo => `<option value="${mo}" ${mo === appState.dashMonth ? 'selected' : ''}>${mo}</option>`).join('');
-      }
-
       const weekRange = getWeekRangeISO(appState.currentDate);
-      const weekLabelEl = document.getElementById('dash-week-label');
-      if (weekLabelEl) {
-        weekLabelEl.textContent = `(${weekRange.label})`;
+      const countDays = arr => new Set(arr.map(x => x.dateISO)).size;
+
+      // 対象期間のレコード取得
+      const activeEntries = getEntriesForPeriod(
+        appState.dashPeriod,
+        appState.currentDate,
+        appState.dashYear,
+        appState.dashMonth,
+        appState.dashAnalysisType
+      );
+
+      // ヘッダータイトル更新（動画風）
+      const heroTitleEl = document.getElementById('dash-hero-period-title');
+      if (heroTitleEl) {
+        if (appState.dashPeriod === 'day') {
+          heroTitleEl.textContent = formatDisplayDate(appState.currentDate);
+        } else if (appState.dashPeriod === 'week') {
+          heroTitleEl.textContent = `${t('pWeek')} ${weekRange.label}`;
+        } else if (appState.dashPeriod === 'month') {
+          heroTitleEl.textContent = `${appState.dashYear} / ${appState.dashMonth}`;
+        } else {
+          heroTitleEl.textContent = `${appState.dashYear} (${t('pYear')})`;
+        }
       }
 
-      const periodAllTypes = getEntriesForPeriod(appState.dashPeriod, appState.currentDate, appState.dashYear, appState.dashMonth, 'all');
-      const primCnt = periodAllTypes.filter(r => r.analysisType !== 'dc').length;
-      const dcCnt = periodAllTypes.filter(r => r.analysisType === 'dc').length;
-      const bothCnt = periodAllTypes.length;
-      const scopeNames = { day: t('periodDayCard'), week: t('periodWeekCard'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
-      document.getElementById('dash-split-scope-label').textContent = scopeNames[appState.dashPeriod] || '';
-      document.getElementById('dash-split-total').textContent = bothCnt;
-      document.getElementById('dash-split-primary').textContent = primCnt;
-      document.getElementById('dash-split-primary-pct').textContent = `(${bothCnt > 0 ? Math.round((primCnt / bothCnt) * 100) : 0}%)`;
-      document.getElementById('dash-split-dc').textContent = dcCnt;
-      document.getElementById('dash-split-dc-pct').textContent = `(${bothCnt > 0 ? Math.round((dcCnt / bothCnt) * 100) : 0}%)`;
+      // セグメントボタンのアクティブ状態更新
+      document.querySelectorAll('.period-card').forEach(btn => {
+        const isAct = btn.getAttribute('data-period') === appState.dashPeriod;
+        btn.className = isAct
+          ? 'period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer'
+          : 'period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      });
 
-      const tFilter = appState.dashAnalysisType;
-      const dayEntries = getEntriesForPeriod('day', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
-      const weekEntries = getEntriesForPeriod('week', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
-      const monthEntries = getEntriesForPeriod('month', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
-      const yearEntries = getEntriesForPeriod('year', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
-      const allEntries = getEntriesForPeriod('all', appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
+      // ヒーローKPI更新
+      const totalCnt = activeEntries.length;
+      const primCnt = activeEntries.filter(r => r.analysisType !== 'dc').length;
+      const dcOnlyCnt = activeEntries.filter(r => r.analysisType === 'dc').length;
+      const activeDays = countDays(activeEntries);
 
-      const countDays = arr => new Set(arr.map(x => x.dateISO)).size;
-      document.getElementById('dash-day-count').textContent = dayEntries.length;
-      document.getElementById('dash-day-sub').textContent = `${appState.currentDate}`;
-      document.getElementById('dash-week-count').textContent = weekEntries.length;
-      document.getElementById('dash-week-sub').textContent = `${weekRange.label} (${countDays(weekEntries)}d)`;
-      document.getElementById('dash-month-count').textContent = monthEntries.length;
-      document.getElementById('dash-month-sub').textContent = `${appState.dashMonth}M (${countDays(monthEntries)}d)`;
-      document.getElementById('dash-year-card-title').textContent = `${t('pYear')} (${appState.dashYear})`;
-      document.getElementById('dash-year-count').textContent = yearEntries.length;
-      document.getElementById('dash-year-sub').textContent = `${appState.dashYear} (${countDays(yearEntries)}d)`;
-      document.getElementById('dash-all-count').textContent = allEntries.length;
-      document.getElementById('dash-all-sub').textContent = `${t('pAll')} (${countDays(allEntries)}d)`;
+      const splitTotalEl = document.getElementById('dash-split-total');
+      if (splitTotalEl) splitTotalEl.textContent = totalCnt;
+      const splitPrimEl = document.getElementById('dash-split-primary');
+      if (splitPrimEl) splitPrimEl.textContent = primCnt;
+      const splitPrimPctEl = document.getElementById('dash-split-primary-pct');
+      if (splitPrimPctEl) splitPrimPctEl.textContent = `${totalCnt > 0 ? Math.round((primCnt / totalCnt) * 100) : 0}%`;
+      const splitDcEl = document.getElementById('dash-split-dc');
+      if (splitDcEl) splitDcEl.textContent = dcOnlyCnt;
+      const splitDcPctEl = document.getElementById('dash-split-dc-pct');
+      if (splitDcPctEl) splitDcPctEl.textContent = `${totalCnt > 0 ? Math.round((dcOnlyCnt / totalCnt) * 100) : 0}%`;
+      const avgPerDayEl = document.getElementById('kpi-avg-per-day');
+      if (avgPerDayEl) avgPerDayEl.textContent = activeDays > 0 ? (totalCnt / activeDays).toFixed(1) : '0.0';
+      const daysBadgeEl = document.getElementById('dash-hero-days-badge');
+      if (daysBadgeEl) daysBadgeEl.textContent = `${activeDays}d`;
 
-      const palette = ['#0d9488', '#4f46e5', '#0284c7', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b'];
-      const activeEntries = getEntriesForPeriod(appState.dashPeriod, appState.currentDate, appState.dashYear, appState.dashMonth, tFilter);
+      // 4区分集計（前半 / 後半 / DC分析 / 時間外）
+      const bucketize = (arr) => {
+        let am = 0, pm = 0, dc = 0, ot = 0;
+        arr.forEach(item => {
+          if (item.analysisType === 'dc') dc++;
+          else if (item.category === 'ot') ot++;
+          else if (item.category === 'pm') pm++;
+          else am++;
+        });
+        return { am, pm, dc, ot, total: arr.length };
+      };
+
+      const totalStats = bucketize(activeEntries);
+      const safePct = (n) => totalStats.total > 0 ? Math.round((n / totalStats.total) * 100) : 0;
+
+      // 下部プログレスバー＆4カラム凡例更新
+      const pAm = document.getElementById('dash-prop-am');
+      const pPm = document.getElementById('dash-prop-pm');
+      const pDc = document.getElementById('dash-prop-dc');
+      const pOt = document.getElementById('dash-prop-ot');
+      if (pAm) pAm.style.width = `${totalStats.total > 0 ? (totalStats.am / totalStats.total) * 100 : 0}%`;
+      if (pPm) pPm.style.width = `${totalStats.total > 0 ? (totalStats.pm / totalStats.total) * 100 : 0}%`;
+      if (pDc) pDc.style.width = `${totalStats.total > 0 ? (totalStats.dc / totalStats.total) * 100 : 0}%`;
+      if (pOt) pOt.style.width = `${totalStats.total > 0 ? (totalStats.ot / totalStats.total) * 100 : 0}%`;
+
+      document.getElementById('dash-leg-am-cnt').textContent = totalStats.am;
+      document.getElementById('dash-leg-am-pct').textContent = `${safePct(totalStats.am)}%`;
+      document.getElementById('dash-leg-pm-cnt').textContent = totalStats.pm;
+      document.getElementById('dash-leg-pm-pct').textContent = `${safePct(totalStats.pm)}%`;
+      document.getElementById('dash-leg-dc-cnt').textContent = totalStats.dc;
+      document.getElementById('dash-leg-dc-pct').textContent = `${safePct(totalStats.dc)}%`;
+      document.getElementById('dash-leg-ot-cnt').textContent = totalStats.ot;
+      document.getElementById('dash-leg-ot-pct').textContent = `${safePct(totalStats.ot)}%`;
+
+      // 期間に応じたバーデータ構築
+      let bars = [];
+      let chartTitle = '';
+      if (appState.dashPeriod === 'day') {
+        chartTitle = `${appState.currentDate} (09:00〜20:00)`;
+        for (let h = 9; h <= 20; h++) {
+          const hh = String(h).padStart(2, '0');
+          const items = activeEntries.filter(item => (item.exactTime || '').startsWith(`${hh}:`));
+          bars.push({ label: `${hh}`, tooltipTitle: `${hh}:00 - ${hh}:59`, stats: bucketize(items), isActive: items.length > 0 });
+        }
+      } else if (appState.dashPeriod === 'week') {
+        chartTitle = `${weekRange.label}`;
+        const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        for (let i = 0; i < 7; i++) {
+          const dISO = shiftDate(weekRange.startISO, i);
+          const items = activeEntries.filter(item => item.dateISO === dISO);
+          bars.push({
+            label: weekdays[i],
+            tooltipTitle: dISO,
+            stats: bucketize(items),
+            isActive: dISO === appState.currentDate
+          });
+        }
+      } else if (appState.dashPeriod === 'month') {
+        chartTitle = `${appState.dashYear} / ${appState.dashMonth}`;
+        const daysInMonth = new Date(appState.dashYear, appState.dashMonth, 0).getDate();
+        const ymPrefix = `${appState.dashYear}-${String(appState.dashMonth).padStart(2, '0')}`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dISO = `${ymPrefix}-${String(d).padStart(2, '0')}`;
+          const items = activeEntries.filter(item => item.dateISO === dISO);
+          bars.push({
+            label: (d === 1 || d % 5 === 0 || d === daysInMonth) ? `${d}` : '',
+            tooltipTitle: dISO,
+            stats: bucketize(items),
+            isActive: dISO === appState.currentDate,
+            clickDate: dISO
+          });
+        }
+      } else {
+        chartTitle = `${appState.dashYear} (1-12)`;
+        for (let mo = 1; mo <= 12; mo++) {
+          const ymPrefix = `${appState.dashYear}-${String(mo).padStart(2, '0')}`;
+          const items = activeEntries.filter(item => (item.dateISO || '').startsWith(ymPrefix));
+          bars.push({
+            label: `${mo}`,
+            tooltipTitle: `${appState.dashYear}/${mo}`,
+            stats: bucketize(items),
+            isActive: mo === appState.dashMonth,
+            clickMonth: mo
+          });
+        }
+      }
+
+      document.getElementById('dash-chart-title').textContent = chartTitle;
+      document.getElementById('dash-chart-subtitle').textContent = `${t('total')}: ${totalCnt}`;
+
+      const maxBar = Math.max(1, ...bars.map(b => b.stats.total));
+      const barChart = document.getElementById('dash-bar-chart');
+      const tooltipEl = document.getElementById('dash-chart-tooltip');
+
+      const buildStackHtml = (stats, isMonthView) => {
+        if (stats.total === 0) return '';
+        const segs = [
+          { val: stats.am, color: '#334155' },
+          { val: stats.pm, color: '#6366f1' },
+          { val: stats.dc, color: '#7dd3fc' },
+          { val: stats.ot, color: '#fb7185' }
+        ].filter(s => s.val > 0);
+        const radius = isMonthView ? 'rounded-[3px]' : 'rounded-md';
+        return segs.map(s => {
+          const pct = (s.val / stats.total) * 100;
+          return `<div style="height: ${pct}%; background-color: ${s.color};" class="w-full ${radius} min-h-[4px]"></div>`;
+        }).join('');
+      };
+
+      const isMonth = appState.dashPeriod === 'month';
+      barChart.innerHTML = bars.map((b, idx) => {
+        const hPct = b.stats.total > 0 ? Math.max(10, Math.round((b.stats.total / maxBar) * 100)) : 4;
+        const barWidthCls = isMonth ? 'max-w-[14px]' : 'max-w-[38px]';
+        const showTopVal = !isMonth && b.stats.total > 0;
+        return `
+          <button type="button" data-bar-idx="${idx}" class="dash-stack-bar flex-1 ${isMonth ? 'min-w-[8px]' : 'min-w-[26px]'} h-full flex flex-col items-center justify-end gap-1.5 group cursor-pointer focus:outline-none">
+            <span class="text-[10px] font-mono font-bold text-slate-400 group-hover:text-slate-800 transition ${showTopVal ? '' : 'opacity-0'}">${b.stats.total}</span>
+            <div class="w-full ${barWidthCls} h-36 flex items-end justify-center">
+              <div class="dash-bar-anim w-full flex flex-col-reverse gap-[2px] ${b.stats.total === 0 ? 'bg-slate-100 rounded-full h-1.5' : 'group-hover:brightness-95 transition'}" style="height: ${b.stats.total === 0 ? '6px' : hPct + '%'}">
+                ${buildStackHtml(b.stats, isMonth)}
+              </div>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold h-4 leading-4 ${b.isActive ? 'text-slate-900 underline decoration-2 underline-offset-4' : 'text-slate-400'}">${b.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // ツールチップ表示 & クリック連携
+      barChart.querySelectorAll('.dash-stack-bar').forEach(btn => {
+        const idx = parseInt(btn.getAttribute('data-bar-idx'), 10);
+        const b = bars[idx];
+
+        const showTip = () => {
+          if (!tooltipEl || b.stats.total === 0) return;
+          document.getElementById('dash-tt-title').textContent = b.tooltipTitle;
+          document.getElementById('dash-tt-total').textContent = b.stats.total;
+          document.getElementById('dash-tt-breakdown').innerHTML = [
+            { label: t('am'), val: b.stats.am, color: '#64748b' },
+            { label: t('pm'), val: b.stats.pm, color: '#818cf8' },
+            { label: t('typeDC'), val: b.stats.dc, color: '#7dd3fc' },
+            { label: t('ot'), val: b.stats.ot, color: '#fb7185' }
+          ].filter(x => x.val > 0).map(x => `
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2 h-2 rounded-xs" style="background:${x.color}"></span>${escapeHtml(x.label)}</span>
+              <span class="font-bold text-white">${x.val}</span>
+            </div>
+          `).join('');
+
+          const parentRect = barChart.parentElement.parentElement.getBoundingClientRect();
+          const btnRect = btn.getBoundingClientRect();
+          tooltipEl.classList.remove('hidden');
+          const ttW = tooltipEl.offsetWidth || 170;
+          let leftPos = btnRect.left - parentRect.left + (btnRect.width / 2) - (ttW / 2);
+          leftPos = Math.max(8, Math.min(parentRect.width - ttW - 8, leftPos));
+          tooltipEl.style.left = `${leftPos}px`;
+          tooltipEl.style.top = `0px`;
+        };
+
+        const hideTip = () => {
+          if (tooltipEl) tooltipEl.classList.add('hidden');
+        };
+
+        btn.addEventListener('mouseenter', showTip);
+        btn.addEventListener('mouseleave', hideTip);
+        btn.addEventListener('click', () => {
+          if (b.clickMonth) {
+            appState.dashMonth = b.clickMonth;
+            appState.dashPeriod = 'month';
+            renderDashboard();
+          } else if (b.clickDate) {
+            appState.currentDate = b.clickDate;
+            renderAll();
+          } else {
+            showTip();
+          }
+        });
+      });
+
+      // 建材別ドーナツグラフ更新
+      const palette = ['#334155', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#8b5cf6', '#fb7185', '#94a3b8'];
       const filteredForDonut = appState.dashIncludeUnspecified
         ? activeEntries
         : activeEntries.filter(r => Boolean(r.material));
@@ -3023,75 +3241,9 @@
       });
       const sortedMats = Object.entries(matCounts).sort((a, b) => b[1] - a[1]);
 
-      const materialColorMap = {};
-      sortedMats.slice(0, 7).forEach(([matName], idx) => {
-        materialColorMap[matName] = palette[idx % palette.length];
-      });
-      const getMatColor = (matName) => materialColorMap[matName] || '#64748b';
-
-      const monthlyData = Array.from({ length: 12 }, (_, idx) => {
-        const mo = idx + 1;
-        const moEntries = getEntriesForPeriod('month', appState.currentDate, appState.dashYear, mo, tFilter);
-        const moFiltered = appState.dashIncludeUnspecified ? moEntries : moEntries.filter(r => Boolean(r.material));
-        const moMatCounts = {};
-        moFiltered.forEach(item => {
-          const k = item.material || '（未指定）';
-          moMatCounts[k] = (moMatCounts[k] || 0) + 1;
-        });
-        const segments = Object.entries(moMatCounts)
-          .sort((a, b) => b[1] - a[1])
-          .map(([name, cnt]) => ({ name, cnt, color: getMatColor(name) }));
-        const topEntry = segments[0];
-        return { mo, val: moFiltered.length, segments, topMat: topEntry ? topEntry.name : '' };
-      });
-      const maxBar = Math.max(1, ...monthlyData.map(d => d.val));
-      document.getElementById('dash-chart-title').textContent = `${appState.dashYear} (1-12)`;
-      document.getElementById('dash-chart-subtitle').textContent = `${t('total')}: ${yearEntries.length}`;
-
-      const barChart = document.getElementById('dash-bar-chart');
-      barChart.innerHTML = monthlyData.map(({ mo, val, segments, topMat }) => {
-        const heightPct = val > 0 ? Math.max(8, Math.round((val / maxBar) * 100)) : 4;
-        const isCurrentMo = mo === appState.dashMonth;
-        const ringCls = isCurrentMo && val > 0 ? 'ring-2 ring-offset-1 ring-slate-700' : '';
-        const stackedInner = val === 0
-          ? `<div class="w-full h-full bg-slate-200"></div>`
-          : segments.map(seg => {
-              const segPct = (seg.cnt / val) * 100;
-              return `<div title="${escapeHtml(seg.name)}: ${seg.cnt}" style="height: ${segPct}%; background-color: ${seg.color};" class="w-full"></div>`;
-            }).join('');
-        return `
-          <button type="button" data-mo="${mo}" title="${topMat ? `Top: ${escapeHtml(topMat)} (${val})` : ''}" class="dash-mo-bar flex-1 min-w-[26px] h-full flex flex-col items-center justify-end gap-1 group cursor-pointer">
-            <span class="text-[10px] font-mono font-bold ${val > 0 ? 'text-slate-700' : 'text-slate-400'}">${val}</span>
-            <div class="w-full max-w-[36px] bg-slate-200/60 rounded-t-lg h-28 flex items-end overflow-hidden ${ringCls}">
-              <div class="w-full rounded-t-lg overflow-hidden flex flex-col-reverse transition-all duration-300" style="height: ${heightPct}%; opacity: ${isCurrentMo ? '1' : '0.8'};">
-                ${stackedInner}
-              </div>
-            </div>
-            <span class="text-[11px] font-bold ${isCurrentMo ? 'text-slate-900 underline' : 'text-slate-500'}">${mo}</span>
-          </button>
-        `;
-      }).join('');
-
-      barChart.querySelectorAll('.dash-mo-bar').forEach(btn => {
-        btn.addEventListener('click', () => {
-          appState.dashMonth = parseInt(btn.getAttribute('data-mo'), 10);
-          appState.dashPeriod = 'month';
-          document.querySelectorAll('.period-card').forEach(c => {
-            const isAct = c.getAttribute('data-period') === 'month';
-            c.classList.toggle('border-indigo-500', isAct);
-            c.classList.toggle('border-slate-200', !isAct);
-            const dot = c.querySelector('.period-active-dot');
-            if (dot) dot.classList.toggle('hidden', !isAct);
-          });
-          renderDashboard();
-        });
-      });
-
       const donutTotal = filteredForDonut.length;
-      const typeLabelMap = { all: t('filterAll'), primary: t('typePrimary'), dc: t('typeDC') };
       const periodLabelMap = { day: t('pDay'), week: t('pWeek'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
-
-      document.getElementById('chart-donut-period-badge').textContent = `${periodLabelMap[appState.dashPeriod]}・${typeLabelMap[tFilter]}`;
+      document.getElementById('chart-donut-period-badge').textContent = `${periodLabelMap[appState.dashPeriod] || ''}`;
       document.getElementById('donut-total-count').textContent = `${donutTotal}`;
 
       const donutEl = document.getElementById('chart-material-donut');
@@ -3128,14 +3280,11 @@
         }).join('');
       }
 
-      const activeDaysInPeriod = countDays(activeEntries);
-      document.getElementById('kpi-avg-per-day').textContent = activeDaysInPeriod > 0
-        ? `${(activeEntries.length / activeDaysInPeriod).toFixed(1)} / day`
-        : '0.0 / day';
       document.getElementById('kpi-top-material').textContent = sortedMats.length > 0
         ? `${sortedMats[0][0]} (${sortedMats[0][1]})`
         : '-';
 
+      // LIMS一覧テーブル更新
       const dashLimsTbody = document.getElementById('dash-lims-tbody');
       const dashLimsBadge = document.getElementById('dash-lims-count-badge');
       if (dashLimsTbody && dashLimsBadge) {
@@ -3159,8 +3308,8 @@
         } else {
           dashLimsTbody.innerHTML = limsRows.map(item => {
             const typeBadge = item.analysisType === 'dc'
-              ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">DC</span>'
-              : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">Primary</span>';
+              ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">DC</span>'
+              : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">Primary</span>';
             const matText = item.material || '（未指定）';
             return `
               <tr class="hover:bg-slate-50 transition">
@@ -3447,13 +3596,6 @@
       document.querySelectorAll('.period-card').forEach(card => {
         card.addEventListener('click', () => {
           appState.dashPeriod = card.getAttribute('data-period');
-          document.querySelectorAll('.period-card').forEach(c => {
-            const isAct = c.getAttribute('data-period') === appState.dashPeriod;
-            c.classList.toggle('border-indigo-500', isAct);
-            c.classList.toggle('border-slate-200', !isAct);
-            const dot = c.querySelector('.period-active-dot');
-            if (dot) dot.classList.toggle('hidden', !isAct);
-          });
           renderDashboard();
         });
       });
