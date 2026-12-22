@@ -287,86 +287,75 @@
 
   <!-- ヘッダー -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-1.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-1.5 gap-x-1.5 sm:gap-2">
-      <!-- ブランドロゴ -->
-      <div class="flex items-center gap-2 shrink-0 order-1">
-        <div class="apple-app-icon w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-[22px] sm:h-[22px] relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
-          </svg>
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- 左グループ：ブランドロゴ ＋ テーマ(アイコン) ＋ 言語(アイコン) ＋ 今日(カレンダー) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
+        <!-- ブランドロゴ -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="apple-app-icon w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-[22px] sm:h-[22px] relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+            </svg>
+          </div>
+          <div class="hidden lg:block whitespace-nowrap">
+            <h1 data-i18n="appTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">PLM分析数メモ</h1>
+            <p data-i18n="appSubtitle" class="text-[11px] text-slate-500 hidden xl:block">自動打刻時刻枠・検体集計システム</p>
+          </div>
         </div>
-        <div class="hidden sm:block whitespace-nowrap">
-          <h1 data-i18n="appTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">PLM分析数メモ</h1>
-          <p data-i18n="appSubtitle" class="text-[11px] text-slate-500 hidden md:block">自動打刻時刻枠・検体集計システム</p>
-        </div>
-      </div>
 
-      <!-- 日付ナビゲーション -->
-      <div class="flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 shrink-0 order-2">
-        <button id="btn-prev-day" type="button" title="前日" class="p-1.5 sm:p-2 rounded-lg hover:bg-white hover:shadow-sm text-slate-600 transition active:scale-95">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="relative flex items-center px-0.5 sm:px-2">
-          <input type="date" id="current-date-input" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer w-[112px] sm:w-auto" />
-        </div>
-        <button id="btn-next-day" type="button" title="翌日" class="p-1.5 sm:p-2 rounded-lg hover:bg-white hover:shadow-sm text-slate-600 transition active:scale-95">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <button id="btn-today" data-i18n="today" type="button" class="ml-0.5 sm:ml-1 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold bg-white text-lab-700 rounded-lg shadow-sm border border-slate-200 hover:bg-lab-50 transition active:scale-95 whitespace-nowrap">
-          今日
-        </button>
-      </div>
-
-      <!-- 言語切替・データ管理・Excel取込/出力ボタン（スマホでは2段目に整列） -->
-      <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1 sm:gap-1.5 order-3 border-t border-slate-100 sm:border-t-0 pt-1.5 sm:pt-0">
-        <!-- 左側：テーマ・言語切替 -->
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <!-- テーマ切替（System / Day / Night） -->
-          <select id="theme-select" title="テーマ切替" aria-label="Theme" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
+        <!-- テーマ切替（アイコンのみ・タップでSystem/Day/Night選択） -->
+        <div class="relative w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center shadow-sm transition shrink-0" title="テーマ切替">
+          <span id="theme-icon-display" class="text-sm leading-none pointer-events-none">💻</span>
+          <select id="theme-select" title="テーマ切替" aria-label="Theme" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
             <option value="system">💻 System</option>
             <option value="light">☀️ Day</option>
             <option value="dark">🌙 Night</option>
           </select>
+        </div>
 
-          <!-- 言語切替（日本語 / EN / မြန်မာ） -->
-          <select id="lang-select" title="言語切替" aria-label="Language" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer shadow-sm">
+        <!-- 言語切替（国旗アイコンのみ・タップで言語選択） -->
+        <div class="relative w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center shadow-sm transition shrink-0" title="言語切替">
+          <span id="lang-icon-display" class="text-sm leading-none pointer-events-none">🇯🇵</span>
+          <select id="lang-select" title="言語切替" aria-label="Language" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
             <option value="ja">🇯🇵 日本語</option>
             <option value="en">🇺🇸 EN</option>
             <option value="my">🇲🇲 မြန်မာ</option>
           </select>
         </div>
 
-        <!-- 右側：アカウント・Drive・Excel操作 -->
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="p-1.5 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-            <span id="auth-header-avatar" class="hidden w-5 h-5 rounded-full overflow-hidden bg-indigo-600 text-white text-[10px] font-bold items-center justify-center shrink-0"></span>
-            <svg id="auth-header-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span id="auth-status-label" class="hidden sm:inline max-w-[100px] truncate">ログイン</span>
+        <!-- 日付ナビ（「今日」のみ表示・タップでカレンダーを開く） -->
+        <div class="flex items-center shrink-0">
+          <button id="btn-prev-day" type="button" title="前日" class="hidden sm:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button id="btn-toggle-dashboard" type="button" title="分析ダッシュボード表示切替" class="hidden md:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <span id="dashboard-toggle-label">ダッシュボード</span>
+          <div class="relative flex items-center justify-center px-2.5 sm:px-3 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-lab-50 text-lab-700 font-bold text-xs shadow-sm transition cursor-pointer shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 mr-1 text-lab-600 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="compact-date-label" class="whitespace-nowrap pointer-events-none">今日</span>
+            <input type="date" id="current-date-input" aria-label="Select Date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          </div>
+          <button id="btn-next-day" type="button" title="翌日" class="hidden sm:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <button id="btn-cloud-sync-header" type="button" title="Google Drive クラウド同期設定" class="p-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            <span id="cloud-status-label" class="hidden lg:inline">Drive未連携</span>
-          </button>
-          <label title="既存のExcel(.xlsx)ファイルからデータを取り込み" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span data-i18n="excelImport" class="hidden md:inline">Excel取込</span>
-            <input type="file" id="header-import-xlsx" accept=".xlsx,.xls" class="hidden" />
-          </label>
-          <button id="btn-quick-excel" type="button" title="Excel(.xlsx)ファイルを直接出力" class="p-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-            <span data-i18n="excelExport" class="hidden md:inline">Excel出力</span>
-          </button>
-          <button id="btn-open-data-modal" type="button" title="出力・データ管理" class="hidden sm:flex p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="dataManage" class="hidden lg:inline">出力・データ管理</span>
-          </button>
+          <button id="btn-today" data-i18n="today" type="button" class="hidden">今日</button>
         </div>
+      </div>
+
+      <!-- 右グループ：アカウント・ダッシュボード・Drive・Excel操作 -->
+      <div class="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0">
+        <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="h-9 px-2 sm:px-3 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+          <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+          <span id="auth-header-avatar" class="hidden w-5 h-5 rounded-full overflow-hidden bg-indigo-600 text-white text-[10px] font-bold items-center justify-center shrink-0"></span>
+          <svg id="auth-header-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="auth-status-label" class="hidden md:inline max-w-[100px] truncate">ログイン</span>
+        </button>
+        <button id="btn-toggle-dashboard" type="button" title="分析ダッシュボード表示切替" class="hidden md:flex h-9 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span id="dashboard-toggle-label">ダッシュボード</span>
+        </button>
+        <button id="btn-open-data-modal" type="button" title="出力・データ管理" class="hidden sm:flex h-9 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-lab-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="dataManage" class="hidden lg:inline">出力・データ管理</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1205,14 +1194,10 @@
       document.documentElement.classList.toggle('dark', Boolean(isDark));
       const themeSel = document.getElementById('theme-select');
       if (themeSel) themeSel.value = validMode;
-    }
-
-    if (systemDarkMedia && typeof systemDarkMedia.addEventListener === 'function') {
-      systemDarkMedia.addEventListener('change', () => {
-        if (getSavedTheme() === 'system') {
-          applyTheme('system');
-        }
-      });
+      const themeIcon = document.getElementById('theme-icon-display');
+      if (themeIcon) {
+        themeIcon.textContent = validMode === 'light' ? '☀️' : (validMode === 'dark' ? '🌙' : '💻');
+      }
     }
 
     const I18N = {
@@ -1220,22 +1205,16 @@
         appTitle: 'PLM分析数メモ',
         appSubtitle: '自動打刻時刻枠・検体集計システム',
         today: '今日',
-        login: 'ログイン',
-        signup: '新規登録',
-        logout: 'ログアウト',
         dashboard: 'ダッシュボード',
         backToRecord: '記録画面へ戻る',
-        driveNotConnected: 'Drive未連携',
-        driveConnected: 'Drive同期済',
-        driveSyncing: 'Drive同期中...',
         excelImport: 'Excel取込',
         excelExport: 'Excel出力',
         dataManage: '出力・データ管理',
         todayTotalShort: '本日計',
-        monthTotalShort: '月計',
         amShort: '前',
         pmShort: '後',
         otShort: '外',
+        monthTotalShort: '月計',
         am: '前半',
         pm: '後半',
         ot: '時間外',
@@ -1244,23 +1223,24 @@
         overtimeSlot: '残業枠カウント',
         dayTotal: '本日の分析合計',
         regularTotal: '定時内合計',
-        allWorkDays: '全稼働日',
-        dashTitle: '分析ダッシュボード（年間・月間・週間・日間集計）',
-        dashDesc: '一次分析 / DC分析の切り替え、および期間カード選択でグラフ・ランキングが連動します',
+        navInput: '記録入力',
+        navList: '打刻リスト',
+        navDashboard: 'ダッシュボード',
+        navData: 'データ・Excel',
+        pDay: '日間',
+        pWeek: '週間',
+        pMonth: '月間',
+        pYear: '年間',
+        pAll: '全期間',
         filterAll: 'すべて',
         typePrimary: '一次分析',
         typeDC: 'DC分析',
         typePrimaryNum: '1. 一次分析',
         typeDCNum: '2. DC分析',
-        deleteMonth: 'この月を削除',
-        periodDayCard: '日間（選択日）',
-        periodWeekCard: '週間（月〜日）',
-        periodMonthCard: '月間（選択月）',
-        periodAllCard: '全期間（年別比較）',
+        avgPerDay: '1稼働日平均',
         donutTitle: '建材別・構成比率（上位シェア）',
         includeUnspecified: '未指定も含む',
         total: '合計',
-        avgPerDay: '1稼働日あたり平均',
         top1Material: '最多分析建材（Top1）',
         limsListTitle: 'LIMS番号一覧（対象期間）',
         colDateTime: '日付 / 時刻',
@@ -1269,10 +1249,6 @@
         colMaterial: '建材名',
         colAction: '操作',
         colStampTime: '自動打刻時刻・区分',
-        navInput: '記録入力',
-        navList: '打刻リスト',
-        navDashboard: 'ダッシュボード',
-        navData: 'データ・Excel',
         formTitle: '分析記録の登録',
         modeSingle: '1検体',
         modeBatch: '連続一括',
@@ -1287,11 +1263,6 @@
         submitPrimary: '一次分析を今の時刻で自動打刻',
         submitDC: 'DC分析を今の時刻で自動打刻',
         rankingTitle: '検体種類ランキング（建材別）',
-        pDay: '日間',
-        pWeek: '週間',
-        pMonth: '月間',
-        pYear: '年間',
-        pAll: '全期間',
         displayFilter: '表示区分:',
         pageSizeLabel: '表示件数:',
         sortOld: '古い順',
@@ -1299,6 +1270,12 @@
         primarySlotTitle: '1. 一次分析（自動打刻時刻枠）',
         dcSlotTitle: '2. DC分析（自動打刻時刻枠）',
         tapToEdit: 'タップで編集・削除',
+        emptyPrimary: '一次分析の自動打刻記録はまだありません',
+        emptyDC: 'DC分析の自動打刻記録はまだありません',
+        editBtn: '編集',
+        deleteBtn: '削除',
+        prevBtn: '前へ',
+        nextBtn: '次へ',
         editTitle: '分析記録の編集',
         analysisTypeLabel: '分析区分',
         deleteSlot: 'この枠を削除',
@@ -1321,213 +1298,190 @@
         clearDay: '選択日の記録を全削除',
         authTitle: 'アカウント（個人別クラウド保存）',
         authDesc: 'ログインすると自分専用の記録を安全に同期します',
+        login: 'ログイン',
+        signup: '新規登録',
         email: 'メールアドレス',
         password: 'パスワード（6文字以上）',
-        loginSubmit: 'ログインする',
-        signupSubmit: '新規アカウント登録',
         forgotPassword: 'パスワードを忘れた方はこちら',
+        loginSubmit: 'ログインする',
+        signupSubmit: 'アカウントを作成',
         orContinueWith: 'または',
         continueWithGoogle: 'Google (Gmail) で続ける',
-        continueWithMicrosoft: 'Microsoft で続ける',
-        resetSentMsg: 'パスワード再設定メールを送信しました。受信トレイを確認してください。',
-        enterEmailFirst: '先にメールアドレスを入力してください。',
-        cloudSyncOn: 'クラウド自動同期 ON',
-        syncCloudNow: '今すぐクラウドと同期',
         profileEditTitle: 'プロフィール設定',
         displayNameLabel: '表示名（ニックネーム）',
         departmentLabel: '所属・チーム（任意）',
         saveProfile: 'プロフィールを保存',
-        profileSaved: 'プロフィールを保存しました',
-        appearanceLabel: '外観モード',
-        languageLabel: '表示言語',
-        emptyPrimary: '一次分析の自動打刻記録はまだありません',
-        emptyDC: 'DC分析の自動打刻記録はまだありません',
-        searchLimsPlaceholder: 'LIMS番号・建材名で検索...',
-        matSearchPlaceholder: '例: K1, GSA, Pタイル, ケイカル...',
-        editBtn: '編集',
-        deleteBtn: '削除',
-        prevBtn: '前へ',
-        nextBtn: '次へ'
+        syncCloudNow: '今すぐクラウドと同期',
+        logout: 'ログアウト',
+        driveSyncing: '同期中...',
+        driveConnected: 'Drive連携中',
+        driveNotConnected: 'Drive未連携',
+        deleteMonth: '選択月を削除',
+        enterEmailFirst: '先にメールアドレスを入力してください',
+        resetSentMsg: 'パスワード再設定メールを送信しました',
+        profileSaved: 'プロフィールを保存しました'
       },
       en: {
-        appTitle: 'PLM Analysis Memo',
+        appTitle: 'PLM Memo',
         appSubtitle: 'Auto-Timestamp & Sample Tracker',
         today: 'Today',
-        login: 'Login',
-        signup: 'Sign Up',
-        logout: 'Logout',
         dashboard: 'Dashboard',
-        backToRecord: 'Back to Entry',
-        driveNotConnected: 'Drive Off',
-        driveConnected: 'Drive Synced',
-        driveSyncing: 'Syncing...',
+        backToRecord: 'Back to Record',
         excelImport: 'Import Excel',
         excelExport: 'Export Excel',
         dataManage: 'Data & Export',
         todayTotalShort: 'Today',
-        monthTotalShort: 'Month',
         amShort: 'AM',
         pmShort: 'PM',
         otShort: 'OT',
+        monthTotalShort: 'Month',
         am: 'AM',
         pm: 'PM',
-        ot: 'Overtime',
+        ot: 'OT',
         unitSample: 'samples',
-        avgTime: 'Avg time (240m÷cnt)',
+        avgTime: 'Avg time (240m/n)',
         overtimeSlot: 'Overtime ratio',
-        dayTotal: "Today's Total",
-        regularTotal: 'Regular hours',
-        allWorkDays: 'All workdays',
-        dashTitle: 'Analytics Dashboard (Year / Month / Week / Day)',
-        dashDesc: 'Switch Primary/DC or click period cards to update charts & rankings',
-        filterAll: 'All',
-        typePrimary: 'Primary',
-        typeDC: 'DC',
-        typePrimaryNum: '1. Primary',
-        typeDCNum: '2. DC',
-        deleteMonth: 'Delete Month',
-        periodDayCard: 'Daily (Selected)',
-        periodWeekCard: 'Weekly (Mon-Sun)',
-        periodMonthCard: 'Monthly',
-        periodAllCard: 'All Time',
-        donutTitle: 'Material Share (Top Breakdown)',
-        includeUnspecified: 'Include blank',
-        total: 'Total',
-        avgPerDay: 'Avg per workday',
-        top1Material: 'Top Material (#1)',
-        limsListTitle: 'LIMS List (Selected Period)',
-        colDateTime: 'Date / Time',
-        colType: 'Type',
-        colLims: 'LIMS No.',
-        colMaterial: 'Material',
-        colAction: 'Action',
-        colStampTime: 'Timestamp / Shift',
-        navInput: 'Entry',
-        navList: 'Logs',
+        dayTotal: 'Today Total',
+        regularTotal: 'Regular total',
+        navInput: 'Input',
+        navList: 'List',
         navDashboard: 'Dashboard',
-        navData: 'Data/Excel',
-        formTitle: 'Register Sample',
-        modeSingle: 'Single',
-        modeBatch: 'Batch',
-        limsLabel: 'LIMS No.',
-        incrementLims: '+1 Next',
-        batchCountLabel: 'Batch count',
-        batchHint: 'Auto-increments trailing digits',
-        batchSuffix: 'samples at once',
-        materialLabel: 'Material / Code (31 master)',
-        materialHint: 'Search by code (K1, GSA...) or name',
-        freqMaterials: 'Frequent Materials (1-tap)',
-        submitPrimary: 'Stamp Primary Now',
-        submitDC: 'Stamp DC Now',
-        rankingTitle: 'Material Ranking',
+        navData: 'Data',
         pDay: 'Day',
         pWeek: 'Week',
         pMonth: 'Month',
         pYear: 'Year',
         pAll: 'All',
-        displayFilter: 'Shift:',
-        pageSizeLabel: 'Per page:',
+        filterAll: 'All',
+        typePrimary: 'Primary',
+        typeDC: 'DC',
+        typePrimaryNum: '1. Primary',
+        typeDCNum: '2. DC',
+        avgPerDay: 'Avg / active day',
+        donutTitle: 'Material Share (Top)',
+        includeUnspecified: 'Include unspecified',
+        total: 'Total',
+        top1Material: 'Top Material',
+        limsListTitle: 'LIMS List (Period)',
+        colDateTime: 'Date / Time',
+        colType: 'Type',
+        colLims: 'LIMS No.',
+        colMaterial: 'Material',
+        colAction: 'Action',
+        colStampTime: 'Timestamp / Slot',
+        formTitle: 'New Entry',
+        modeSingle: 'Single',
+        modeBatch: 'Batch',
+        limsLabel: 'LIMS Number',
+        incrementLims: '+1 Next',
+        batchCountLabel: 'Batch count',
+        batchHint: 'Auto-increment last digits',
+        batchSuffix: 'samples',
+        materialLabel: 'Material / Code (31 types)',
+        materialHint: 'Search by code (K1, GSA...) or name',
+        freqMaterials: 'Frequent Materials',
+        submitPrimary: 'Stamp Primary Now',
+        submitDC: 'Stamp DC Now',
+        rankingTitle: 'Material Ranking',
+        displayFilter: 'Filter:',
+        pageSizeLabel: 'Rows:',
         sortOld: 'Oldest',
         sortNew: 'Newest',
-        primarySlotTitle: '1. Primary Analysis (Auto-Stamped)',
-        dcSlotTitle: '2. DC Analysis (Auto-Stamped)',
+        primarySlotTitle: '1. Primary Analysis',
+        dcSlotTitle: '2. DC Analysis',
         tapToEdit: 'Tap row to edit/delete',
+        emptyPrimary: 'No primary records yet',
+        emptyDC: 'No DC records yet',
+        editBtn: 'Edit',
+        deleteBtn: 'Del',
+        prevBtn: 'Prev',
+        nextBtn: 'Next',
         editTitle: 'Edit Record',
         analysisTypeLabel: 'Analysis Type',
-        deleteSlot: 'Delete Row',
+        deleteSlot: 'Delete entry',
         cancel: 'Cancel',
-        saveUpdate: 'Save Changes',
-        dataModalTitle: 'Google Drive Sync, Excel & Data',
-        dataModalDesc: 'Cloud backup and Excel (.xlsx) import / export',
+        saveUpdate: 'Save',
+        dataModalTitle: 'Google Drive, Excel & Data',
+        dataModalDesc: 'Cloud sync, Excel (.xlsx) import/export, and JSON backup',
         gdriveTitle: 'Google Drive Auto-Save',
-        gdriveConnect: 'Connect Google Account',
+        gdriveConnect: 'Connect & Sync Google Drive',
         syncNow: 'Sync Now',
         disconnect: 'Disconnect',
         excelSectionTitle: 'Excel (.xlsx) Export / Import',
         exportMonthExcel: 'Export Selected Month (.xlsx)',
         exportAllExcel: 'Export All Periods (.xlsx)',
-        importExcelBtn: 'Import from Excel (.xlsx)',
-        jsonSectionTitle: 'JSON Backup / Restore',
-        exportJson: 'Save Backup (.json)',
-        importJson: 'Restore JSON',
+        importExcelBtn: 'Import Existing Excel (.xlsx)',
+        jsonSectionTitle: 'JSON Backup & Restore',
+        exportJson: 'Export Backup (.json)',
+        importJson: 'Import JSON',
         seedDemo: 'Add Demo Samples',
         clearDay: 'Clear Selected Day',
-        authTitle: 'Account (Private Cloud Sync)',
-        authDesc: 'Sign in to securely sync your personal records',
-        email: 'Email address',
-        password: 'Password (min 6 chars)',
+        authTitle: 'Account (Cloud Sync)',
+        authDesc: 'Sign in to sync your personal records safely',
+        login: 'Sign In',
+        signup: 'Sign Up',
+        email: 'Email',
+        password: 'Password (6+ chars)',
+        forgotPassword: 'Forgot password?',
         loginSubmit: 'Sign In',
         signupSubmit: 'Create Account',
-        forgotPassword: 'Forgot password?',
-        orContinueWith: 'OR',
-        continueWithGoogle: 'Continue with Google (Gmail)',
-        continueWithMicrosoft: 'Continue with Microsoft',
-        resetSentMsg: 'Password reset email sent. Please check your inbox.',
-        enterEmailFirst: 'Please enter your email address first.',
-        cloudSyncOn: 'Cloud Auto-Sync ON',
-        syncCloudNow: 'Sync with Cloud Now',
+        orContinueWith: 'or',
+        continueWithGoogle: 'Continue with Google',
         profileEditTitle: 'Profile Settings',
         displayNameLabel: 'Display Name',
-        departmentLabel: 'Department / Team (optional)',
+        departmentLabel: 'Team / Department',
         saveProfile: 'Save Profile',
-        profileSaved: 'Profile saved',
-        appearanceLabel: 'Appearance',
-        languageLabel: 'Language',
-        emptyPrimary: 'No Primary analysis records yet',
-        emptyDC: 'No DC analysis records yet',
-        searchLimsPlaceholder: 'Search LIMS No. or material...',
-        matSearchPlaceholder: 'e.g. K1, GSA, PP...',
-        editBtn: 'Edit',
-        deleteBtn: 'Del',
-        prevBtn: 'Prev',
-        nextBtn: 'Next'
+        syncCloudNow: 'Sync Cloud Now',
+        logout: 'Sign Out',
+        driveSyncing: 'Syncing...',
+        driveConnected: 'Drive Connected',
+        driveNotConnected: 'Drive Off',
+        deleteMonth: 'Delete Month',
+        enterEmailFirst: 'Please enter your email first',
+        resetSentMsg: 'Password reset email sent',
+        profileSaved: 'Profile saved'
       },
       my: {
-        appTitle: 'PLM စစ်ဆေးမှုမှတ်တမ်း',
-        appSubtitle: 'အချိန်အလိုအလျောက်မှတ်သားခြင်းနှင့် စာရင်းချုပ်စနစ်',
+        appTitle: 'PLM ခွဲခြမ်းစိတ်ဖြာမှု မှတ်စု',
+        appSubtitle: 'အလိုအလျောက် အချိန်မှတ်တမ်းစနစ်',
         today: 'ယနေ့',
-        login: 'လော့ဂ်အင်',
-        signup: 'အကောင့်ဖွင့်ရန်',
-        logout: 'လော့ဂ်အောက်',
         dashboard: 'ဒက်ရှ်ဘုတ်',
         backToRecord: 'မှတ်တမ်းသို့ပြန်ရန်',
-        driveNotConnected: 'Drive မချိတ်',
-        driveConnected: 'Drive ချိတ်ပြီး',
-        driveSyncing: 'Sync လုပ်နေ...',
-        excelImport: 'Excel သွင်း',
-        excelExport: 'Excel ထုတ်',
-        dataManage: 'ဒေတာ/Excel',
+        excelImport: 'Excel သွင်းရန်',
+        excelExport: 'Excel ထုတ်ရန်',
+        dataManage: 'ဒေတာစီမံခန့်ခွဲမှု',
         todayTotalShort: 'ယနေ့စုစုပေါင်း',
-        monthTotalShort: 'လချုပ်',
-        amShort: 'နံနက်',
+        amShort: 'မနက်',
         pmShort: 'နေ့လယ်',
         otShort: 'OT',
+        monthTotalShort: 'လစဉ်',
         am: 'ပထမပိုင်း',
         pm: 'ဒုတိယပိုင်း',
         ot: 'အချိန်ပို',
         unitSample: 'ခု',
-        avgTime: 'ပျမ်းမျှအချိန် (၂၄၀မိနစ်÷ခုရေ)',
-        overtimeSlot: 'အချိန်ပို ရာခိုင်နှုန်း',
-        dayTotal: 'ယနေ့စုစုပေါင်း',
-        regularTotal: 'ပုံမှန်ချိန်စုစုပေါင်း',
-        allWorkDays: 'အလုပ်ရက်အားလုံး',
-        dashTitle: 'စာရင်းချုပ် ဒက်ရှ်ဘုတ် (နှစ်/လ/ပတ်/ရက်)',
-        dashDesc: 'Primary / DC ပြောင်း၍ ဂရပ်နှင့် အဆင့်သတ်မှတ်ချက်များကို ကြည့်နိုင်ပါသည်',
+        avgTime: 'ပျမ်းမျှအချိန် (240m/n)',
+        overtimeSlot: 'အချိန်ပိုရာခိုင်နှုန်း',
+        dayTotal: 'ယနေ့ စုစုပေါင်း',
+        regularTotal: 'ပုံမှန်စုစုပေါင်း',
+        navInput: 'ထည့်သွင်းရန်',
+        navList: 'စာရင်း',
+        navDashboard: 'ဒက်ရှ်ဘုတ်',
+        navData: 'ဒေတာ/Excel',
+        pDay: 'နေ့စဉ်',
+        pWeek: 'အပတ်စဉ်',
+        pMonth: 'လစဉ်',
+        pYear: 'နှစ်စဉ်',
+        pAll: 'အားလုံး',
         filterAll: 'အားလုံး',
-        typePrimary: 'ပထမစစ်ဆေး',
-        typeDC: 'DC စစ်ဆေး',
-        typePrimaryNum: '1. ပထမစစ်ဆေး (Primary)',
-        typeDCNum: '2. DC စစ်ဆေး (DC)',
-        deleteMonth: 'ဒီလကိုဖျက်ရန်',
-        periodDayCard: 'ရက်အလိုက်',
-        periodWeekCard: 'ပတ်အလိုက် (တနင်္လာ-တနင်္ဂနွေ)',
-        periodMonthCard: 'လအလိုက်',
-        periodAllCard: 'အားလုံး',
-        donutTitle: 'ပစ္စည်းအမျိုးအစားအလိုက် ရာခိုင်နှုန်း',
-        includeUnspecified: 'မသတ်မှတ်ထားပါဝင်',
-        total: 'စုစုပေါင်း',
+        typePrimary: 'ပထမအဆင့်',
+        typeDC: 'DC',
+        typePrimaryNum: '1. ပထမအဆင့်',
+        typeDCNum: '2. DC',
         avgPerDay: 'တစ်ရက်ပျမ်းမျှ',
-        top1Material: 'အများဆုံးပစ္စည်း (Top1)',
+        donutTitle: 'ပစ္စည်းအမျိုးအစား အချိုး',
+        includeUnspecified: 'မသတ်မှတ်ထားသည်ပါဝင်',
+        total: 'စုစုပေါင်း',
+        top1Material: 'အများဆုံးပစ္စည်း',
         limsListTitle: 'LIMS နံပါတ်စာရင်း',
         colDateTime: 'ရက်စွဲ / အချိန်',
         colType: 'အမျိုးအစား',
@@ -1535,123 +1489,110 @@
         colMaterial: 'ပစ္စည်းအမည်',
         colAction: 'လုပ်ဆောင်ချက်',
         colStampTime: 'အချိန် / အပိုင်း',
-        navInput: 'မှတ်တမ်းသွင်း',
-        navList: 'စာရင်း',
-        navDashboard: 'ဒက်ရှ်ဘုတ်',
-        navData: 'ဒေတာ/Excel',
-        formTitle: 'စစ်ဆေးမှုမှတ်တမ်းသွင်းရန်',
+        formTitle: 'မှတ်တမ်းအသစ်ထည့်ရန်',
         modeSingle: '၁ ခု',
         modeBatch: 'ဆက်တိုက်',
         limsLabel: 'LIMS နံပါတ်',
-        incrementLims: '+1 နောက်တစ်ခု',
-        batchCountLabel: 'ဆက်တိုက်သွင်းမည့်အရေအတွက်',
-        batchHint: 'နောက်ဆုံးဂဏန်းကို အလိုအလျောက် +1 တိုးမည်',
-        batchSuffix: 'ခု ဆက်တိုက်မှတ်မည်',
-        materialLabel: 'ပစ္စည်းအမည် / အတိုကောက် (၃၁ မျိုး)',
-        materialHint: 'အတိုကောက် (K1, GSA...) သို့မဟုတ် အမည်ဖြင့်ရှာပါ',
-        freqMaterials: 'အသုံးများသောပစ္စည်းများ',
-        submitPrimary: 'ပထမစစ်ဆေး ယခုအချိန်မှတ်မည်',
-        submitDC: 'DC စစ်ဆေး ယခုအချိန်မှတ်မည်',
-        rankingTitle: 'ပစ္စည်းအမျိုးအစား အဆင့်သတ်မှတ်ချက်',
-        pDay: 'ရက်',
-        pWeek: 'ပတ်',
-        pMonth: 'လ',
-        pYear: 'နှစ်',
-        pAll: 'အားလုံး',
-        displayFilter: 'အပိုင်းရွေး:',
-        pageSizeLabel: 'ပြသမှု:',
-        sortOld: 'အဟောင်းအရင်',
-        sortNew: 'အသစ်အရင်',
-        primarySlotTitle: '1. ပထမစစ်ဆေး (အချိန်အလိုအလျောက်)',
-        dcSlotTitle: '2. DC စစ်ဆေး (အချိန်အလိုအလျောက်)',
+        incrementLims: '+1 ဆက်တိုက်',
+        batchCountLabel: 'ဆက်တိုက်ထည့်မည့်အရေအတွက်',
+        batchHint: 'နောက်ဆုံးနံပါတ်ကို +1 အလိုအလျောက်တိုးမည်',
+        batchSuffix: 'ခု',
+        materialLabel: 'ပစ္စည်းအမည် (၃၁ မျိုး)',
+        materialHint: 'အတိုကောက် သို့မဟုတ် အမည်ဖြင့်ရှာပါ',
+        freqMaterials: 'အသုံးများသော ပစ္စည်းများ',
+        submitPrimary: 'ပထမအဆင့် အချိန်မှတ်ရန်',
+        submitDC: 'DC အချိန်မှတ်ရန်',
+        rankingTitle: 'ပစ္စည်းအမျိုးအစား အဆင့်',
+        displayFilter: 'စစ်ထုတ်ရန်:',
+        pageSizeLabel: 'ပြသမည့်အရေအတွက်:',
+        sortOld: 'အဟောင်းအစဉ်',
+        sortNew: 'အသစ်အစဉ်',
+        primarySlotTitle: '1. ပထမအဆင့် ခွဲခြမ်းစိတ်ဖြာမှု',
+        dcSlotTitle: '2. DC ခွဲခြမ်းစိတ်ဖြာမှု',
         tapToEdit: 'ပြင်ရန်/ဖျက်ရန် နှိပ်ပါ',
-        editTitle: 'မှတ်တမ်းပြင်ဆင်ရန်',
-        analysisTypeLabel: 'စစ်ဆေးမှုအမျိုးအစား',
-        deleteSlot: 'ဒီမှတ်တမ်းဖျက်ရန်',
-        cancel: 'မလုပ်တော့ပါ',
-        saveUpdate: 'သိမ်းဆည်းမည်',
-        dataModalTitle: 'Google Drive / Excel / ဒေတာစီမံခန့်ခွဲမှု',
-        dataModalDesc: 'Cloud သိမ်းဆည်းခြင်းနှင့် Excel (.xlsx) အသွင်း/အထုတ်',
-        gdriveTitle: 'Google Drive အလိုအလျောက်သိမ်းခြင်း',
-        gdriveConnect: 'Google အကောင့်ဖြင့်ချိတ်ဆက်ရန်',
-        syncNow: 'ယခု Sync လုပ်ရန်',
-        disconnect: 'ချိတ်ဖြုတ်',
-        excelSectionTitle: 'Excel ဖိုင် (.xlsx) အထုတ် / အသွင်း',
-        exportMonthExcel: 'ရွေးထားသောလ Excel ထုတ် (.xlsx)',
-        exportAllExcel: 'ကာလအားလုံး Excel ထုတ် (.xlsx)',
-        importExcelBtn: 'Excel (.xlsx) မှ ဒေတာသွင်းရန်',
-        jsonSectionTitle: 'JSON အရန်သိမ်း / ပြန်ယူ',
-        exportJson: 'အရန်သိမ်း (.json)',
-        importJson: 'JSON ပြန်ယူ',
-        seedDemo: 'နမူနာဒေတာထည့်ရန်',
-        clearDay: 'ရွေးထားသောရက် ဖျက်ရန်',
-        authTitle: 'အကောင့် (ကိုယ်ပိုင် Cloud သိမ်းဆည်းမှု)',
-        authDesc: 'မိမိကိုယ်ပိုင်မှတ်တမ်းကို လုံခြုံစွာသိမ်းဆည်းရန် လော့ဂ်အင်ဝင်ပါ',
-        email: 'အီးမေးလ်လိပ်စာ',
-        password: 'စကားဝှက် (၆ လုံးအထက်)',
-        loginSubmit: 'လော့ဂ်အင်ဝင်မည်',
-        signupSubmit: 'အကောင့်အသစ်ဖွင့်မည်',
-        forgotPassword: 'စကားဝှက်မေ့နေပါသလား?',
-        orContinueWith: 'သို့မဟုတ်',
-        continueWithGoogle: 'Google (Gmail) ဖြင့်ဆက်လုပ်ရန်',
-        continueWithMicrosoft: 'Microsoft ဖြင့်ဆက်လုပ်ရန်',
-        resetSentMsg: 'စကားဝှက်ပြန်လည်သတ်မှတ်ရန် အီးမေးလ်ပို့ပြီးပါပြီ။',
-        enterEmailFirst: 'အီးမေးလ်လိပ်စာကို အရင်ထည့်ပါ။',
-        cloudSyncOn: 'Cloud Sync ဖွင့်ထားသည်',
-        syncCloudNow: 'ယခု Cloud နှင့်ချိတ်မည်',
-        profileEditTitle: 'ပရိုဖိုင် ဆက်တင်',
-        displayNameLabel: 'ပြသမည့်အမည်',
-        departmentLabel: 'ဌာန / အဖွဲ့ (မထည့်လည်းရ)',
-        saveProfile: 'ပရိုဖိုင်သိမ်းမည်',
-        profileSaved: 'ပရိုဖိုင်သိမ်းပြီးပါပြီ',
-        appearanceLabel: 'အသွင်အပြင်',
-        languageLabel: 'ဘာသာစကား',
-        emptyPrimary: 'ပထမစစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
-        emptyDC: 'DC စစ်ဆေး မှတ်တမ်းမရှိသေးပါ',
-        searchLimsPlaceholder: 'LIMS နံပါတ် သို့မဟုတ် ပစ္စည်းရှာရန်...',
-        matSearchPlaceholder: 'ဥပမာ: K1, GSA, PP...',
+        emptyPrimary: 'မှတ်တမ်းမရှိသေးပါ',
+        emptyDC: 'မှတ်တမ်းမရှိသေးပါ',
         editBtn: 'ပြင်',
         deleteBtn: 'ဖျက်',
         prevBtn: 'ရှေ့',
-        nextBtn: 'နောက်'
+        nextBtn: 'နောက်',
+        editTitle: 'မှတ်တမ်းပြင်ဆင်ရန်',
+        analysisTypeLabel: 'ခွဲခြမ်းစိတ်ဖြာမှုအမျိုးအစား',
+        deleteSlot: 'ဖျက်မည်',
+        cancel: 'မလုပ်တော့ပါ',
+        saveUpdate: 'သိမ်းဆည်းမည်',
+        dataModalTitle: 'Google Drive / Excel / ဒေတာစီမံခန့်ခွဲမှု',
+        dataModalDesc: 'Cloud သိမ်းဆည်းခြင်းနှင့် Excel သွင်း/ထုတ်ခြင်း',
+        gdriveTitle: 'Google Drive အလိုအလျောက်သိမ်းဆည်းမှု',
+        gdriveConnect: 'Google Drive ချိတ်ဆက်ရန်',
+        syncNow: 'ယခု Sync လုပ်ရန်',
+        disconnect: 'ဖြုတ်မည်',
+        excelSectionTitle: 'Excel (.xlsx) ထုတ်/သွင်းရန်',
+        exportMonthExcel: 'ရွေးချယ်ထားသောလ Excel ထုတ်ရန်',
+        exportAllExcel: 'အားလုံး Excel ထုတ်ရန်',
+        importExcelBtn: 'Excel (.xlsx) ဖိုင်မှ သွင်းရန်',
+        jsonSectionTitle: 'JSON Backup / Restore',
+        exportJson: 'Backup သိမ်းရန် (.json)',
+        importJson: 'JSON ပြန်သွင်းရန်',
+        seedDemo: 'နမူနာဒေတာ ထည့်ရန်',
+        clearDay: 'ယနေ့မှတ်တမ်းအားလုံးဖျက်ရန်',
+        authTitle: 'အကောင့် (Cloud Sync)',
+        authDesc: 'ကိုယ်ပိုင်မှတ်တမ်းများကို လုံခြုံစွာသိမ်းဆည်းရန် ဝင်ပါ',
+        login: 'ဝင်ရန်',
+        signup: 'အကောင့်ဖွင့်ရန်',
+        email: 'အီးမေးလ်',
+        password: 'စကားဝှက် (၆ လုံးအထက်)',
+        forgotPassword: 'စကားဝှက်မေ့နေပါသလား?',
+        loginSubmit: 'ဝင်မည်',
+        signupSubmit: 'အကောင့်ဖွင့်မည်',
+        orContinueWith: 'သို့မဟုတ်',
+        continueWithGoogle: 'Google ဖြင့် ဆက်သွားရန်',
+        profileEditTitle: 'ပရိုဖိုင် ဆက်တင်',
+        displayNameLabel: 'ပြသမည့်အမည်',
+        departmentLabel: 'အဖွဲ့ / ဌာန',
+        saveProfile: 'ပရိုဖိုင်သိမ်းမည်',
+        syncCloudNow: 'Cloud နှင့် ယခု Sync လုပ်မည်',
+        logout: 'ထွက်မည်',
+        driveSyncing: 'Sync လုပ်နေသည်...',
+        driveConnected: 'Drive ချိတ်ထားသည်',
+        driveNotConnected: 'Drive မချိတ်ထားပါ',
+        deleteMonth: 'ရွေးချယ်ထားသောလဖျက်ရန်',
+        enterEmailFirst: 'အီးမေးလ်အရင်ထည့်ပါ',
+        resetSentMsg: 'စကားဝှက်ပြန်လည်သတ်မှတ်ရန် အီးမေးလ်ပို့ပြီးပါပြီ',
+        profileSaved: 'ပရိုဖိုင်သိမ်းဆည်းပြီးပါပြီ'
       }
     };
 
-    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'ja';
+    let currentLang = (() => {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      return (saved === 'ja' || saved === 'en' || saved === 'my') ? saved : 'ja';
+    })();
 
     function t(key) {
-      const dict = I18N[currentLang] || I18N.ja;
-      return dict[key] || I18N.ja[key] || key;
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key;
     }
 
     function applyLanguage(lang) {
-      if (!I18N[lang]) lang = 'ja';
-      currentLang = lang;
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-      document.documentElement.lang = lang === 'my' ? 'my' : lang;
+      currentLang = (lang === 'ja' || lang === 'en' || lang === 'my') ? lang : 'ja';
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      document.documentElement.lang = currentLang;
 
       const langSel = document.getElementById('lang-select');
-      if (langSel) langSel.value = lang;
+      if (langSel) langSel.value = currentLang;
+      const langIcon = document.getElementById('lang-icon-display');
+      if (langIcon) {
+        langIcon.textContent = currentLang === 'en' ? '🇺🇸' : (currentLang === 'my' ? '🇲🇲' : '🇯🇵');
+      }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
+        if (key) el.textContent = t(key);
       });
 
-      const dashLimsSearch = document.getElementById('dash-lims-search');
-      if (dashLimsSearch) dashLimsSearch.placeholder = t('searchLimsPlaceholder');
-      const matSearch = document.getElementById('material-search-input');
-      if (matSearch) matSearch.placeholder = t('matSearchPlaceholder');
-
-      const dashToggleLabel = document.getElementById('dashboard-toggle-label');
-      if (dashToggleLabel) {
-        dashToggleLabel.textContent = appState.dashboardOpen ? t('backToRecord') : t('dashboard');
+      const dashToggleLbl = document.getElementById('dashboard-toggle-label');
+      if (dashToggleLbl) {
+        dashToggleLbl.textContent = appState.dashboardOpen ? t('backToRecord') : t('dashboard');
       }
-      const btnAuthSubmit = document.getElementById('btn-auth-submit');
-      if (btnAuthSubmit) {
-        btnAuthSubmit.textContent = authModalMode === 'signup' ? t('signupSubmit') : t('loginSubmit');
-      }
-
       setAnalysisType(appState.analysisType);
       updateAuthUI();
       updateCloudStatusUI();
@@ -1659,142 +1600,90 @@
     }
 
     // =========================================================================
-    // 1. 建材マスタ（全31種・個別略号コード完全対応）
+    // 1. 定数・マスタ定義
     // =========================================================================
-    const MATERIAL_MASTER = [
-      { code: 'PP',   name: 'Pタイル（PP）' },
-      { code: 'CF',   name: 'クッションフロアシート（CF）' },
-      { code: 'EBI',  name: '塩化ビニルシート（EBI）' },
-      { code: 'SF',   name: 'ソフト巾木（SF）' },
-      { code: 'ASU',  name: 'アスファルト防水（ASU）' },
-      { code: 'GAS',  name: 'ガスケット・パッキン（GAS）' },
-      { code: 'K1',   name: 'ケイカル第1種（K1）' },
-      { code: 'K2',   name: 'ケイカル第2種（K2）' },
-      { code: 'K',    name: 'ケイカル（K）' },
-      { code: 'CO',   name: 'コンクリート・モルタル（CO）' },
-      { code: 'GSA',  name: '窯業系サイディング（GSA）' },
-      { code: 'PSA',  name: 'パルプセメント板（PSA）' },
-      { code: 'OSA',  name: '押出成形セメント板（OSA）' },
-      { code: 'MK',   name: '木質セメント板（MK）' },
-      { code: 'SA',   name: '窯業系サイディング・パルプセメント板・押出成形セメント板（SA）' },
-      { code: 'SI',   name: 'シーリング・パテ（SI）' },
-      { code: 'JU',   name: 'じゅらく・繊維壁（JU）' },
-      { code: 'SU',   name: 'スレート（SU）' },
-      { code: 'TI',   name: 'タイル・下地（TI）' },
-      { code: 'GG',   name: '外壁・内壁塗材（GG）' },
-      { code: 'GA',   name: '岩綿吸音板（GA）' },
-      { code: 'SK',   name: '石こうボード（SK）' },
-      { code: 'GASK', name: '岩綿吸音板石こうボード（GASK）' },
-      { code: 'ETS',  name: '煙突断熱材（ETS）' },
-      { code: 'HI',   name: '配管エルボ・珪藻土保温材（HI）' },
-      { code: 'HO',   name: '保温材・断熱材（HO）' },
-      { code: 'CS',   name: '壁紙・クロス（CS）' },
-      { code: 'KU',   name: '吸音板（KU）' },
-      { code: 'BK',   name: '吹付けバーミキュライト・パーライト（BK）' },
-      { code: 'FU',   name: '吹付材（FU）' },
-      { code: 'OT',   name: 'その他建材（OT）' }
-    ];
-
-    const MATERIAL_NAMES = MATERIAL_MASTER.map(m => m.name);
-
-    const MATERIAL_CODE_MAP = (() => {
-      const map = {};
-      MATERIAL_MASTER.forEach(item => {
-        map[item.code.toUpperCase()] = item.name;
-        map[item.name] = item.name;
-        const baseName = item.name.replace(/（[^）]+）$/, '').trim();
-        map[baseName] = item.name;
-      });
-      map['Ｋ'] = 'ケイカル（K）';
-      map['Ｇ'] = '外壁・内壁塗材（GG）';
-      map['G'] = '外壁・内壁塗材（GG）';
-      map['ＧＧ'] = '外壁・内壁塗材（GG）';
-      map['外壁・内壁塗材（G）'] = '外壁・内壁塗材（GG）';
-      map['P'] = 'Pタイル（PP）';
-      map['Ｐ'] = 'Pタイル（PP）';
-      map['PP'] = 'Pタイル（PP）';
-      map['ＰＰ'] = 'Pタイル（PP）';
-      map['Pタイル（P）'] = 'Pタイル（PP）';
-      map['Ｋ１'] = 'ケイカル第1種（K1）';
-      map['Ｋ２'] = 'ケイカル第2種（K2）';
-      return map;
-    })();
-
-    function normalizeMaterialName(raw) {
-      if (!raw) return '';
-      const trimmed = String(raw).trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
-      if (!trimmed) return '';
-      const upper = trimmed.toUpperCase();
-      if (MATERIAL_CODE_MAP[upper]) return MATERIAL_CODE_MAP[upper];
-      if (MATERIAL_CODE_MAP[trimmed]) return MATERIAL_CODE_MAP[trimmed];
-      const byCode = MATERIAL_MASTER.find(m => m.code.toUpperCase() === upper);
-      if (byCode) return byCode.name;
-      const byPartial = MATERIAL_MASTER.find(m => m.name.includes(trimmed));
-      if (byPartial) return byPartial.name;
-      return trimmed;
-    }
-
-    const LIMS_FORMAT_REGEX = /^[A-Z]\d+-[A-Z]\d-\d{3}$/;
-
-    function normalizeAndValidateLims(rawInput) {
-      if (!rawInput) {
-        return { valid: false, value: '', error: 'LIMS番号を入力してください（例: A000000-A1-000）。' };
-      }
-      const normalized = String(rawInput)
-        .trim()
-        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
-        .replace(/[ー－—―‐]/g, '-')
-        .toUpperCase();
-
-      if (!LIMS_FORMAT_REGEX.test(normalized)) {
-        return {
-          valid: false,
-          value: normalized,
-          error: `形式エラー: 「${normalized}」は無効です。A000000-A1-000 の形式で入力してください。`
-        };
-      }
-      return { valid: true, value: normalized, error: '' };
-    }
-
-    const STORAGE_KEY = 'plm_analysis_memo_logs_v1';
+    const STORAGE_KEY = 'plm_analysis_records_v2';
     const GDRIVE_CFG_KEY = 'plm_gdrive_config_v1';
-    const GDRIVE_FILE_NAME = 'plm_analysis_memo_cloud.json';
+    const GDRIVE_FILE_NAME = 'plm_analysis_memo_data.json';
     const DEFAULT_GDRIVE_CLIENT_ID = '';
-
-    // Supabase 個人分離型クラウド設定
     const SUPABASE_URL = 'https://vweldtwhdwmpufrbfzqy.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_s38LiqWfREGCS4ZfhRNGnQ_bDm7y0mo';
-    let supabaseClient = null;
-    let currentSupabaseUser = null;
-    let supabaseSyncTimer = null;
-    let authModalMode = 'login';
+    const SUPABASE_KEY = '';
 
-    const TIME_SLOTS = (() => {
-      const slots = [];
-      for (let h = 9; h <= 20; h++) {
-        for (let m = 0; m < 60; m += 10) {
-          if (h === 20 && m > 0) break;
-          const time = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-          let category = 'am';
-          if (h >= 18) category = 'ot';
-          else if (h >= 14) category = 'pm';
-          slots.push({ time, hour: h, minute: m, category });
-        }
+    const MATERIAL_MASTER = [
+      { code: 'SK', name: '石こうボード（SK）' },
+      { code: 'GG', name: '外壁・内壁塗材（GG）' },
+      { code: 'OT', name: 'その他建材（OT）' },
+      { code: 'K', name: 'ケイカル（K）' },
+      { code: 'K1', name: 'ケイカル第1種（K1）' },
+      { code: 'K2', name: 'ケイカル第2種（K2）' },
+      { code: 'K3', name: 'ケイカル第3種（K3）' },
+      { code: 'SU', name: 'スレート（SU）' },
+      { code: 'GSA', name: '窯業系サイディング（GSA）' },
+      { code: 'PP', name: 'Pタイル（PP）' },
+      { code: 'EBI', name: '塩化ビニルシート（EBI）' },
+      { code: 'CF', name: 'クッションフロアシート（CF）' },
+      { code: 'SF', name: 'ソフト巾木（SF）' },
+      { code: 'HO', name: '保温材・断熱材（HO）' },
+      { code: 'CO', name: 'コンクリート・モルタル（CO）' },
+      { code: 'CS', name: '壁紙・クロス（CS）' },
+      { code: 'ASU', name: 'アスファルト防水（ASU）' },
+      { code: 'GAS', name: 'ガスケット・パッキン（GAS）' },
+      { code: 'FK', name: '吹付ロックウール（FK）' },
+      { code: 'FM', name: '吹付石綿（FM）' },
+      { code: 'FV', name: '吹付バーミキュライト（FV）' },
+      { code: 'FP', name: '吹付パーライト（FP）' },
+      { code: 'RW', name: '岩綿吸音板（RW）' },
+      { code: 'GW', name: 'グラスウール（GW）' },
+      { code: 'SE', name: 'セメント板（SE）' },
+      { code: 'PC', name: 'パルプセメント板（PC）' },
+      { code: 'LC', name: 'ALCパネル（LC）' },
+      { code: 'PA', name: 'パテ材（PA）' },
+      { code: 'AD', name: '接着剤（AD）' },
+      { code: 'SR', name: 'シーリング材（SR）' },
+      { code: 'TB', name: 'タイル（TB）' }
+    ];
+    const MATERIAL_NAMES = MATERIAL_MASTER.map(m => m.name);
+    const MATERIAL_CODE_MAP = MATERIAL_MASTER.reduce((acc, m) => {
+      acc[m.code.toUpperCase()] = m.name;
+      return acc;
+    }, {});
+
+    const TIME_SLOTS = [];
+    for (let h = 9; h <= 22; h++) {
+      for (let m = 0; m < 60; m += 10) {
+        const hh = String(h).padStart(2, '0');
+        const mm = String(m).padStart(2, '0');
+        TIME_SLOTS.push({
+          time: `${hh}:${mm}`,
+          hour: h,
+          minute: m,
+          category: h < 14 ? 'am' : (h < 18 ? 'pm' : 'ot')
+        });
       }
-      return slots;
-    })();
+    }
 
     // =========================================================================
-    // 2. 状態管理（State）
+    // 2. アプリ状態（State）
     // =========================================================================
-    let appState = {
-      currentDate: getTodayISO(),
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const _initToday = getTodayISO();
+    const [_initY, _initM] = _initToday.split('-').map(Number);
+
+    const appState = {
+      currentDate: _initToday,
       records: {},
+      analysisType: 'primary',
+      entryMode: 'single',
       selectedMaterial: '',
       materialSearch: '',
       chipFilterKeyword: '',
-      analysisType: 'primary',
-      entryMode: 'single',
       filterCategory: 'all',
       sortOrder: 'asc',
       pageSize: 10,
@@ -1802,9 +1691,9 @@
       dcPage: 1,
       analyticsPeriod: 'year',
       dashboardOpen: false,
-      dashYear: new Date().getFullYear(),
-      dashMonth: new Date().getMonth() + 1,
       dashPeriod: 'year',
+      dashYear: _initY,
+      dashMonth: _initM,
       dashAnalysisType: 'all',
       dashIncludeUnspecified: true,
       dashLimsSearch: '',
@@ -1819,80 +1708,18 @@
       }
     };
 
-    let tokenClient = null;
+    let supabaseClient = null;
+    let currentSupabaseUser = null;
+    let supabaseSyncTimer = null;
     let cloudSyncTimer = null;
+    let tokenClient = null;
+    let authModalMode = 'login';
 
     // =========================================================================
     // 3. ユーティリティ関数
     // =========================================================================
-    function getTodayISO() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
-
-    function formatDisplayDate(isoDate) {
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-      return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekdays[dt.getDay()]})`;
-    }
-
-    function shiftDate(isoDate, deltaDays) {
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + deltaDays);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-    }
-
-    function getCategoryByHour(hour) {
-      if (hour >= 18) return 'ot';
-      if (hour >= 14) return 'pm';
-      return 'am';
-    }
-
-    function getCategoryBadge(category) {
-      if (category === 'am') return { label: t('am'), cls: 'bg-sky-50 text-sky-700 border-sky-200' };
-      if (category === 'pm') return { label: t('pm'), cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-      return { label: t('ot'), cls: 'bg-amber-50 text-amber-700 border-amber-200' };
-    }
-
-    function getCurrentTimestamp() {
-      const now = new Date();
-      const h = now.getHours();
-      const m = now.getMinutes();
-      const s = now.getSeconds();
-      return {
-        exactTime: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`,
-        category: getCategoryByHour(h),
-        timestampMs: now.getTime()
-      };
-    }
-
-    function incrementLimsString(lims) {
-      const match = String(lims || '').trim().match(/^(.*?)(\d+)$/);
-      if (!match) return lims ? `${lims}-1` : 'A000000-A1-001';
-      const prefix = match[1];
-      const numStr = match[2];
-      const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, '0');
-      return `${prefix}${nextNum}`;
-    }
-
-    function getWeekRangeISO(isoDate) {
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const dayOfWeek = dt.getDay();
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(y, m - 1, d + diffToMonday);
-      const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
-      const toISO = dateObj => `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-      return {
-        startISO: toISO(monday),
-        endISO: toISO(sunday),
-        label: `${monday.getMonth() + 1}/${monday.getDate()}〜${sunday.getMonth() + 1}/${sunday.getDate()}`
-      };
-    }
-
     function escapeHtml(str) {
-      return String(str)
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1900,36 +1727,111 @@
         .replace(/'/g, '&#39;');
     }
 
+    function shiftDate(iso, deltaDays) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
+    }
+
+    function getWeekRangeISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayOfWeek = dt.getDay();
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const startISO = shiftDate(iso, diffToMonday);
+      const endISO = shiftDate(startISO, 6);
+      const [, sm, sd] = startISO.split('-').map(Number);
+      const [, em, ed] = endISO.split('-').map(Number);
+      return { startISO, endISO, label: `${sm}/${sd} - ${em}/${ed}` };
+    }
+
+    function getCategoryByHour(hour) {
+      if (hour < 14) return 'am';
+      if (hour < 18) return 'pm';
+      return 'ot';
+    }
+
+    function getCategoryBadge(category) {
+      if (category === 'am') {
+        return { label: t('am'), cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+      }
+      if (category === 'pm') {
+        return { label: t('pm'), cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      }
+      return { label: t('ot'), cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+    }
+
+    function getCurrentTimestamp() {
+      const now = new Date();
+      const h = now.getHours();
+      const hh = String(h).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      return {
+        exactTime: `${hh}:${mm}:${ss}`,
+        category: getCategoryByHour(h)
+      };
+    }
+
+    function normalizeAndValidateLims(raw) {
+      const cleaned = String(raw || '')
+        .trim()
+        .replace(/[Ａ-Ｚａ-ｚ０-９－ー]/g, ch => ch === '－' || ch === 'ー' ? '-' : String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .toUpperCase();
+      if (!cleaned) {
+        return { valid: false, value: '', error: 'LIMS番号を入力してください' };
+      }
+      if (!/^[A-Z0-9]+(-[A-Z0-9]+)*$/.test(cleaned)) {
+        return { valid: false, value: cleaned, error: '英数字とハイフンの形式で入力してください (例: A000000-A1-000)' };
+      }
+      return { valid: true, value: cleaned, error: '' };
+    }
+
+    function incrementLimsString(raw) {
+      const str = String(raw || '').trim().toUpperCase();
+      if (!str) return 'A000000-A1-001';
+      const match = str.match(/^(.*?)(\d+)$/);
+      if (!match) return `${str}-001`;
+      const prefix = match[1];
+      const numStr = match[2];
+      const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, '0');
+      return `${prefix}${nextNum}`;
+    }
+
+    function normalizeMaterialName(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      const exact = MATERIAL_MASTER.find(m => m.name === trimmed || m.code.toUpperCase() === trimmed.toUpperCase());
+      if (exact) return exact.name;
+      return trimmed;
+    }
+
     function getNormalizedDayEntries(dateISO) {
       const raw = appState.records[dateISO];
-      if (!raw) return [];
-      const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([slotTime, item], idx) => ({
-        id: item.id || `${dateISO}_${slotTime}_${idx}`,
-        lims: item.lims || '',
-        material: item.material || '',
-        analysisType: item.analysisType || 'primary',
-        exactTime: item.exactTime || `${slotTime}:00`,
-        category: item.category || getCategoryByHour(parseInt(slotTime.split(':')[0] || '9', 10)),
-        createdAt: item.createdAt || idx
-      }));
-
-      return list.map((item, idx) => {
-        const timeStr = item.exactTime || '09:00:00';
-        const hour = parseInt(timeStr.split(':')[0] || '9', 10);
+      if (!Array.isArray(raw)) return [];
+      return raw.map((item, idx) => {
+        const exactTime = item.exactTime || '09:00:00';
+        const hour = parseInt(exactTime.split(':')[0], 10) || 9;
         return {
-          id: item.id || `${dateISO}_rec_${idx}`,
-          lims: item.lims || '',
-          material: normalizeMaterialName(item.material || ''),
+          id: item.id || `${dateISO}_${idx}_${item.lims || ''}`,
+          lims: String(item.lims || '').trim(),
+          material: String(item.material || '').trim(),
           analysisType: item.analysisType === 'dc' ? 'dc' : 'primary',
-          exactTime: timeStr,
+          exactTime,
           category: item.category || getCategoryByHour(hour),
-          createdAt: item.createdAt ?? idx
+          createdAt: item.createdAt || idx
         };
       });
     }
 
     function setDayEntries(dateISO, entries) {
-      if (!entries || entries.length === 0) {
+      if (!Array.isArray(entries) || entries.length === 0) {
         delete appState.records[dateISO];
       } else {
         appState.records[dateISO] = entries;
@@ -1946,9 +1848,6 @@
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
             appState.records = parsed;
-            Object.keys(appState.records).forEach(dateKey => {
-              appState.records[dateKey] = getNormalizedDayEntries(dateKey);
-            });
           }
         }
       } catch (e) {
@@ -1974,7 +1873,7 @@
     // 4-B. Supabase 認証 ＆ 個人別クラウド同期
     // =========================================================================
     function initSupabase() {
-      if (typeof window.supabase === 'undefined') return;
+      if (typeof window.supabase === 'undefined' || !SUPABASE_URL || !SUPABASE_KEY) return;
       try {
         supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         supabaseClient.auth.onAuthStateChange(async (event, session) => {
@@ -2163,13 +2062,13 @@
       const disconnectBtn = document.getElementById('btn-gdrive-disconnect');
 
       if (appState.gdrive.syncing) {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
-        label.textContent = t('driveSyncing');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
+        if (label) label.textContent = t('driveSyncing');
         badge.textContent = 'SYNCING';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
       } else if (appState.gdrive.connected && appState.gdrive.accessToken) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        label.textContent = t('driveConnected');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        if (label) label.textContent = t('driveConnected');
         badge.textContent = 'ONLINE';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
         statusText.textContent = appState.gdrive.lastSyncedAt
@@ -2178,8 +2077,8 @@
         syncNowBtn.classList.remove('hidden');
         disconnectBtn.classList.remove('hidden');
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
-        label.textContent = t('driveNotConnected');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+        if (label) label.textContent = t('driveNotConnected');
         badge.textContent = 'OFF';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
         statusText.textContent = 'Local Auto-Save Active';
@@ -3756,6 +3655,15 @@
 
     function renderAll() {
       document.getElementById('current-date-input').value = appState.currentDate;
+      const compactDateLabel = document.getElementById('compact-date-label');
+      if (compactDateLabel) {
+        if (appState.currentDate === getTodayISO()) {
+          compactDateLabel.textContent = t('today');
+        } else {
+          const [, m, d] = appState.currentDate.split('-').map(Number);
+          compactDateLabel.textContent = `${m}/${d}`;
+        }
+      }
       renderFrequentMaterials();
       renderMaterialOptions();
       renderTopStats();
@@ -4199,7 +4107,6 @@
         m.classList.remove('flex');
       };
       document.getElementById('btn-open-data-modal').addEventListener('click', openDataModal);
-      document.getElementById('btn-cloud-sync-header').addEventListener('click', openDataModal);
       document.getElementById('mobile-bottom-data-btn').addEventListener('click', openDataModal);
       document.getElementById('btn-close-data-modal').addEventListener('click', closeDataModal);
 
@@ -4209,13 +4116,8 @@
       document.getElementById('btn-gdrive-disconnect').addEventListener('click', disconnectGoogleDrive);
 
       // Excel出力・取込
-      document.getElementById('btn-quick-excel').addEventListener('click', () => exportExcelWorkbook('month'));
       document.getElementById('btn-export-xlsx-month').addEventListener('click', () => exportExcelWorkbook('month'));
       document.getElementById('btn-export-xlsx-all').addEventListener('click', () => exportExcelWorkbook('all'));
-      document.getElementById('header-import-xlsx').addEventListener('change', (e) => {
-        if (e.target.files[0]) importExcelWorkbook(e.target.files[0]);
-        e.target.value = '';
-      });
       document.getElementById('input-import-xlsx').addEventListener('change', (e) => {
         if (e.target.files[0]) importExcelWorkbook(e.target.files[0]);
         e.target.value = '';
