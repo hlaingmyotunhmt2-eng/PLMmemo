@@ -414,15 +414,27 @@
     <section id="section-dashboard" aria-label="年間・月間・週間・日間・建材別ダッシュボード" class="hidden space-y-5">
       <!-- 動画風ミニマルメインカード -->
       <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-6">
-        <!-- 上部：期間タイトル + セグメント切替ピル -->
+        <!-- 上部：期間タイトル + 年/月/日セレクター + セグメント切替ピル -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
             <span class="w-2 h-2 rounded-full bg-slate-800 shrink-0"></span>
             <h2 id="dash-hero-period-title" class="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate">2026年</h2>
+            <!-- 期間（年・月・日）ダイレクト選択 -->
+            <div id="dash-date-picker-group" class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 text-xs font-bold">
+              <button type="button" id="btn-dash-prev" title="前へ" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <select id="dash-year-select" aria-label="年を選択" class="hidden bg-transparent px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
+              <input type="month" id="dash-month-input" aria-label="月を選択" class="hidden bg-transparent px-1.5 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <input type="date" id="dash-day-input" aria-label="日を選択" class="hidden bg-transparent px-1.5 py-1 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <button type="button" id="btn-dash-next" title="次へ" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <!-- Day / Week / Month / Year / All セグメントコントロール -->
+            <!-- Day / Week / Month / Year セグメントコントロール -->
             <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-bold">
               <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
               <button type="button" data-period="week" data-i18n="pWeek" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
@@ -492,54 +504,8 @@
           </div>
         </div>
 
-        <!-- 下部：横長プログレス比率バー -->
-        <div class="space-y-4 pt-2 border-t border-slate-100">
-          <div id="dash-proportion-bar" class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex gap-0.5 p-0.5">
-            <div id="dash-prop-am" class="h-full rounded-l-full bg-slate-700 transition-all duration-500" style="width: 0%"></div>
-            <div id="dash-prop-pm" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
-            <div id="dash-prop-dc" class="h-full bg-sky-300 transition-all duration-500" style="width: 0%"></div>
-            <div id="dash-prop-ot" class="h-full rounded-r-full bg-rose-400 transition-all duration-500" style="width: 0%"></div>
-          </div>
-
-          <!-- 4カラム内訳凡例 -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-            <div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
-                <span class="w-2.5 h-2.5 rounded-xs bg-slate-700"></span>
-                <span data-i18n="am">前半</span>
-              </div>
-              <div class="flex items-baseline gap-1.5">
-                <span id="dash-leg-am-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
-                <span id="dash-leg-am-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
-                <span class="w-2.5 h-2.5 rounded-xs bg-indigo-500"></span>
-                <span data-i18n="pm">後半</span>
-              </div>
-              <div class="flex items-baseline gap-1.5">
-                <span id="dash-leg-pm-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
-                <span id="dash-leg-pm-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
-                <span class="w-2.5 h-2.5 rounded-xs bg-sky-300"></span>
-                <span data-i18n="typeDC">DC分析</span>
-              </div>
-              <div class="flex items-baseline gap-1.5">
-                <span id="dash-leg-dc-cnt" class="text-lg font-extrabold text-slate-900 font-mono">0</span>
-                <span id="dash-leg-dc-pct" class="text-xs font-semibold text-slate-400 font-mono">0%</span>
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-1">
-                <span class="w-2.5 h-2.5 rounded-xs bg-rose-400"></span>
-                <span data-i18n="ot">時間外</span>
-              </div>
         <!-- 下部：横長プログレス比率バー（建材別カラー連動） -->
-        <div class="space-y-4 pt-2 border-t border-slate-100">
+        <div class="space-y-4 pt-3 border-t border-slate-100">
           <div id="dash-proportion-bar" class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex gap-0.5 p-0.5"></div>
 
           <!-- 建材別内訳凡例（動的生成） -->
@@ -3194,6 +3160,26 @@
         }
       }
 
+      // 年・月・日セレクターの同期
+      const yearSel = document.getElementById('dash-year-select');
+      const monthInp = document.getElementById('dash-month-input');
+      const dayInp = document.getElementById('dash-day-input');
+      if (yearSel && monthInp && dayInp) {
+        const yearSet = new Set([new Date().getFullYear(), appState.dashYear]);
+        Object.keys(appState.records).forEach(k => {
+          const y = parseInt(k.slice(0, 4), 10);
+          if (!isNaN(y)) yearSet.add(y);
+        });
+        const sortedYears = Array.from(yearSet).sort((a, b) => b - a);
+        yearSel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === appState.dashYear ? 'selected' : ''}>${y}</option>`).join('');
+        monthInp.value = `${appState.dashYear}-${String(appState.dashMonth).padStart(2, '0')}`;
+        dayInp.value = appState.currentDate;
+
+        yearSel.classList.toggle('hidden', appState.dashPeriod !== 'year');
+        monthInp.classList.toggle('hidden', appState.dashPeriod !== 'month');
+        dayInp.classList.toggle('hidden', appState.dashPeriod !== 'day' && appState.dashPeriod !== 'week');
+      }
+
       // セグメントボタンのアクティブ状態更新
       document.querySelectorAll('.period-card').forEach(btn => {
         const isAct = btn.getAttribute('data-period') === appState.dashPeriod;
@@ -3739,6 +3725,64 @@
           renderDashboard();
         });
       }
+
+      const dashMonthInput = document.getElementById('dash-month-input');
+      if (dashMonthInput) {
+        dashMonthInput.addEventListener('change', (e) => {
+          if (!e.target.value) return;
+          const [y, m] = e.target.value.split('-').map(Number);
+          if (!isNaN(y) && !isNaN(m)) {
+            appState.dashYear = y;
+            appState.dashMonth = m;
+            renderDashboard();
+          }
+        });
+      }
+
+      const dashDayInput = document.getElementById('dash-day-input');
+      if (dashDayInput) {
+        dashDayInput.addEventListener('change', (e) => {
+          if (!e.target.value) return;
+          appState.currentDate = e.target.value;
+          const [y, m] = e.target.value.split('-').map(Number);
+          if (!isNaN(y) && !isNaN(m)) {
+            appState.dashYear = y;
+            appState.dashMonth = m;
+          }
+          appState.primaryPage = 1;
+          appState.dcPage = 1;
+          renderAll();
+        });
+      }
+
+      const shiftDashPeriod = (delta) => {
+        if (appState.dashPeriod === 'year') {
+          appState.dashYear += delta;
+          renderDashboard();
+        } else if (appState.dashPeriod === 'month') {
+          const dt = new Date(appState.dashYear, appState.dashMonth - 1 + delta, 1);
+          appState.dashYear = dt.getFullYear();
+          appState.dashMonth = dt.getMonth() + 1;
+          renderDashboard();
+        } else if (appState.dashPeriod === 'week') {
+          appState.currentDate = shiftDate(appState.currentDate, delta * 7);
+          const [y, m] = appState.currentDate.split('-').map(Number);
+          appState.dashYear = y;
+          appState.dashMonth = m;
+          renderAll();
+        } else {
+          appState.currentDate = shiftDate(appState.currentDate, delta);
+          const [y, m] = appState.currentDate.split('-').map(Number);
+          appState.dashYear = y;
+          appState.dashMonth = m;
+          renderAll();
+        }
+      };
+
+      const btnDashPrev = document.getElementById('btn-dash-prev');
+      const btnDashNext = document.getElementById('btn-dash-next');
+      if (btnDashPrev) btnDashPrev.addEventListener('click', () => shiftDashPeriod(-1));
+      if (btnDashNext) btnDashNext.addEventListener('click', () => shiftDashPeriod(1));
 
       let dashDeleteConfirmTimer = null;
       const btnDashDeleteMonth = document.getElementById('btn-dash-delete-month');
