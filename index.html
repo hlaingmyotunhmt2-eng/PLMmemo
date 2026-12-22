@@ -496,6 +496,17 @@
             <div id="dash-period-nav" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button type="button" id="btn-dash-prev" title="前へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <select id="dash-year-select" aria-label="年選択" class="bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
+              <input type="month" id="dash-month-input" aria-label="月選択" class="hidden bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <input type="date" id="dash-day-input" aria-label="日選択" class="hidden bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+              <button type="button" id="btn-dash-next" title="次へ" class="p-1 rounded-lg hover:bg-white text-slate-600 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center flex-wrap gap-2">
             <!-- 期間セグメント切替（日間 / 週間 / 月間 / 年間 / 全期間） -->
             <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
               <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
@@ -503,16 +514,6 @@
               <button type="button" data-period="month" data-i18n="pMonth" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
               <button type="button" data-period="year" data-i18n="pYear" class="period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">年間</button>
               <button type="button" data-period="all" data-i18n="pAll" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
-            </div>
-          </div>
-
-          <div class="flex items-center flex-wrap gap-2">
-            <!-- 期間セグメント切替（日間 / 週間 / 月間 / 年間） -->
-            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-              <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
-              <button type="button" data-period="week" data-i18n="pWeek" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
-              <button type="button" data-period="month" data-i18n="pMonth" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
-              <button type="button" data-period="year" data-i18n="pYear" class="period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">年間</button>
             </div>
             <!-- 分析区分フィルター -->
             <div class="hidden sm:inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
