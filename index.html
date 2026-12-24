@@ -129,6 +129,40 @@
       opacity: 1;
       transform: translateY(0);
     }
+    /* セグメント切替のスライド追従ナビゲーション */
+    .seg-sliding-group {
+      position: relative;
+    }
+    .seg-slide-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 0.5rem;
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .seg-sliding-group.p-0\.5 .seg-slide-indicator {
+      top: 2px;
+      bottom: 2px;
+      border-radius: 0.375rem;
+    }
+    .seg-slide-indicator--light {
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    html.dark .seg-slide-indicator--light {
+      background-color: #334155 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .seg-slide-indicator--dark {
+      background-color: #0f172a;
+      box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.28);
+    }
+    html.dark .seg-slide-indicator--dark {
+      background-color: #6366f1 !important;
+    }
     /* ダークモード（Night Mode）全体テーマ定義 */
     html.dark body {
       background-color: #0b1120 !important;
@@ -340,7 +374,7 @@
         </div>
       </div>
 
-      <!-- 右グループ：アカウント・ダッシュボード・Drive・Excel操作 -->
+      <!-- 右グループ：アカウント・ダッシュボード・出力/データ管理 -->
       <div class="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0">
         <button id="btn-auth-header" type="button" title="ログイン / アカウント管理" class="h-9 px-2 sm:px-3 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer whitespace-nowrap">
           <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
@@ -508,18 +542,20 @@
 
           <div class="flex items-center flex-wrap gap-2">
             <!-- 期間セグメント切替（日間 / 週間 / 月間 / 年間 / 全期間） -->
-            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-              <button type="button" data-period="day" data-i18n="pDay" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
-              <button type="button" data-period="week" data-i18n="pWeek" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
-              <button type="button" data-period="month" data-i18n="pMonth" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
-              <button type="button" data-period="year" data-i18n="pYear" class="period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">年間</button>
-              <button type="button" data-period="all" data-i18n="pAll" class="period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
+            <div id="dash-period-segment" class="seg-sliding-group inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+              <span id="dash-period-indicator" class="seg-slide-indicator seg-slide-indicator--light" aria-hidden="true"></span>
+              <button type="button" data-period="day" data-i18n="pDay" class="period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
+              <button type="button" data-period="week" data-i18n="pWeek" class="period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
+              <button type="button" data-period="month" data-i18n="pMonth" class="period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
+              <button type="button" data-period="year" data-i18n="pYear" class="period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-900 transition cursor-pointer">年間</button>
+              <button type="button" data-period="all" data-i18n="pAll" class="period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
             </div>
             <!-- 分析区分フィルター -->
-            <div class="hidden sm:inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
-              <button type="button" data-dash-type="all" data-i18n="filterAll" class="dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer">すべて</button>
-              <button type="button" data-dash-type="primary" data-i18n="typePrimary" class="dash-type-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white transition cursor-pointer">一次分析</button>
-              <button type="button" data-dash-type="dc" data-i18n="typeDC" class="dash-type-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white transition cursor-pointer">DC分析</button>
+            <div id="dash-type-segment" class="seg-sliding-group hidden sm:inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+              <span id="dash-type-indicator" class="seg-slide-indicator seg-slide-indicator--dark" aria-hidden="true"></span>
+              <button type="button" data-dash-type="all" data-i18n="filterAll" class="dash-type-btn relative z-10 px-2.5 py-1 rounded-lg text-white transition cursor-pointer">すべて</button>
+              <button type="button" data-dash-type="primary" data-i18n="typePrimary" class="dash-type-btn relative z-10 px-2.5 py-1 rounded-lg text-slate-600 transition cursor-pointer">一次分析</button>
+              <button type="button" data-dash-type="dc" data-i18n="typeDC" class="dash-type-btn relative z-10 px-2.5 py-1 rounded-lg text-slate-600 transition cursor-pointer">DC分析</button>
             </div>
           </div>
         </div>
@@ -700,9 +736,10 @@
               <span class="w-1.5 sm:w-2 h-4 sm:h-5 rounded-full bg-lab-600 inline-block"></span>
               <span data-i18n="formTitle">分析記録の登録</span>
             </h2>
-            <div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] sm:text-xs font-semibold">
-              <button type="button" id="mode-single-btn" data-i18n="modeSingle" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer">1検体</button>
-              <button type="button" id="mode-batch-btn" data-i18n="modeBatch" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">連続一括</button>
+            <div id="entry-mode-segment" class="seg-sliding-group flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] sm:text-xs font-semibold">
+              <span id="entry-mode-indicator" class="seg-slide-indicator seg-slide-indicator--light" aria-hidden="true"></span>
+              <button type="button" id="mode-single-btn" data-i18n="modeSingle" class="relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-lab-700 transition cursor-pointer">1検体</button>
+              <button type="button" id="mode-batch-btn" data-i18n="modeBatch" class="relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">連続一括</button>
             </div>
           </div>
 
@@ -821,12 +858,13 @@
               <span class="w-2 h-5 rounded-full bg-emerald-500 inline-block"></span>
               <span data-i18n="rankingTitle">検体種類ランキング（建材別）</span>
             </h2>
-            <div class="grid grid-cols-5 bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold">
-              <button type="button" data-period="day" data-i18n="pDay" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
-              <button type="button" data-period="week" data-i18n="pWeek" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
-              <button type="button" data-period="month" data-i18n="pMonth" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
-              <button type="button" data-period="year" data-i18n="pYear" class="period-tab-btn px-2 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer">年間</button>
-              <button type="button" data-period="all" data-i18n="pAll" class="period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
+            <div id="analytics-period-segment" class="seg-sliding-group grid grid-cols-5 bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold">
+              <span id="analytics-period-indicator" class="seg-slide-indicator seg-slide-indicator--light" aria-hidden="true"></span>
+              <button type="button" data-period="day" data-i18n="pDay" class="period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">日間</button>
+              <button type="button" data-period="week" data-i18n="pWeek" class="period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">週間</button>
+              <button type="button" data-period="month" data-i18n="pMonth" class="period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">月間</button>
+              <button type="button" data-period="year" data-i18n="pYear" class="period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-900 transition cursor-pointer">年間</button>
+              <button type="button" data-period="all" data-i18n="pAll" class="period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">全期間</button>
             </div>
           </div>
           <div class="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-100 mb-3">
@@ -858,9 +896,10 @@
               <option value="20">20</option>
               <option value="50">50</option>
             </select>
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-semibold">
-              <button type="button" id="sort-asc-btn" data-i18n="sortOld" class="px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-2xs transition cursor-pointer">古い順</button>
-              <button type="button" id="sort-desc-btn" data-i18n="sortNew" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">新しい順</button>
+            <div id="timeline-sort-segment" class="seg-sliding-group flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-semibold">
+              <span id="timeline-sort-indicator" class="seg-slide-indicator seg-slide-indicator--light" aria-hidden="true"></span>
+              <button type="button" id="sort-asc-btn" data-i18n="sortOld" class="relative z-10 px-2.5 py-1 rounded-md text-slate-800 transition cursor-pointer">古い順</button>
+              <button type="button" id="sort-desc-btn" data-i18n="sortNew" class="relative z-10 px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">新しい順</button>
             </div>
           </div>
         </div>
@@ -1727,6 +1766,7 @@
     let cloudSyncTimer = null;
     let tokenClient = null;
     let authModalMode = 'login';
+    let updateDashSegmentIndicators = () => {};
 
     // =========================================================================
     // 3. ユーティリティ関数
@@ -3263,9 +3303,10 @@
       document.querySelectorAll('.period-card').forEach(btn => {
         const isAct = btn.getAttribute('data-period') === appState.dashPeriod;
         btn.className = isAct
-          ? 'period-card px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer'
-          : 'period-card px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          ? 'period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-900 transition cursor-pointer'
+          : 'period-card relative z-10 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
       });
+      requestAnimationFrame(updateDashSegmentIndicators);
 
       // ヒーローKPI更新
       const totalCnt = activeEntries.length;
@@ -3505,7 +3546,18 @@
         });
       });
 
-      // 建材別ドーナツグラフ更新（上部と同じカラー・集計を共有）
+      // 建材クリックで下のLIMS一覧検索へナビゲーション（ドーナツ凡例・比率バー・下部凡例共通）
+      const navigateToMaterialSearch = (matName) => {
+        const searchInput = document.getElementById('dash-lims-search');
+        const nextQuery = matName === 'Other' ? '' : matName;
+        appState.dashLimsSearch = nextQuery;
+        if (searchInput) searchInput.value = nextQuery;
+        renderDashboard();
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      // 建材別ドーナツグラフ更新（上部と同じカラー・集計を共有・凡例クリックで検索ナビ）
       const donutTotal = matTotal;
       const periodLabelMap = { day: t('pDay'), week: t('pWeek'), month: `${appState.dashMonth}M`, year: `${appState.dashYear}`, all: t('pAll') };
       document.getElementById('chart-donut-period-badge').textContent = `${periodLabelMap[appState.dashPeriod] || ''}`;
@@ -3529,16 +3581,32 @@
 
         legendEl.innerHTML = topSlices.map(([name, cnt], idx) => {
           const pct = Math.round((cnt / donutTotal) * 100);
+          const isSelectedMat = appState.dashLimsSearch && appState.dashLimsSearch === name;
+          const activeCls = isSelectedMat ? 'border-indigo-400 bg-indigo-50/50' : 'border-transparent hover:border-slate-200 hover:bg-slate-50';
           return `
-            <div class="flex items-center justify-between gap-2">
+            <div role="button" tabindex="0" data-nav-mat="${escapeHtml(name)}" class="kpi-nav-card donut-mat-nav-trigger flex items-center justify-between gap-2 rounded-xl px-2 py-1.5 -mx-2 border ${activeCls} transition group">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${palette[idx % palette.length]}"></span>
                 <span class="font-semibold text-slate-700 truncate">${escapeHtml(name)}</span>
               </div>
-              <span class="font-mono font-bold text-slate-900 shrink-0">${cnt} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="kpi-hover-hint text-[9px] font-bold text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded">${name === 'Other' ? '全件 →' : '検索 →'}</span>
+                <span class="font-mono font-bold text-slate-900">${cnt} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+              </div>
             </div>
           `;
         }).join('');
+
+        legendEl.querySelectorAll('.donut-mat-nav-trigger').forEach(el => {
+          const go = () => navigateToMaterialSearch(el.getAttribute('data-nav-mat'));
+          el.addEventListener('click', go);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              go();
+            }
+          });
+        });
       }
 
       document.getElementById('kpi-top-material').textContent = sortedMats.length > 0
@@ -3602,15 +3670,6 @@
       // 下部プログレスバー＆凡例（建材別カラーで動的生成・クリックでLIMS一覧検索へナビゲーション）
       const propBarEl = document.getElementById('dash-proportion-bar');
       const dashLegendGrid = document.getElementById('dash-legend-grid');
-      const navigateToMaterialSearch = (matName) => {
-        const searchInput = document.getElementById('dash-lims-search');
-        const nextQuery = matName === 'Other' ? '' : matName;
-        appState.dashLimsSearch = nextQuery;
-        if (searchInput) searchInput.value = nextQuery;
-        renderDashboard();
-        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
-        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
 
       if (propBarEl) {
         if (matTotal === 0 || topSlices.length === 0) {
@@ -3696,6 +3755,7 @@
         if (secTimeline) secTimeline.classList.remove('hidden');
         if (secDashboard) secDashboard.classList.toggle('hidden', !appState.dashboardOpen);
       }
+      requestAnimationFrame(updateDashSegmentIndicators);
     }
 
     function renderAll() {
@@ -3814,14 +3874,111 @@
         });
       }
 
-      // ダッシュボード内フィルター・期間切替
+      // スライド追従ナビゲーションインジケーター（期間・分析区分・ランキング期間・入力モード・並び順）
+      const setupSlidingSegment = (containerId, indicatorId, itemSelector, getIsActive, isDarkModeText = false) => {
+        const container = document.getElementById(containerId);
+        const indicator = document.getElementById(indicatorId);
+        if (!container || !indicator) return () => {};
+
+        let hoveredEl = null;
+
+        const moveIndicatorTo = (targetEl) => {
+          if (!targetEl || !container.offsetParent) {
+            indicator.style.opacity = '0';
+            return;
+          }
+          const left = targetEl.offsetLeft;
+          const width = targetEl.offsetWidth;
+          indicator.style.width = `${width}px`;
+          indicator.style.transform = `translateX(${left}px)`;
+          indicator.style.opacity = '1';
+
+          if (isDarkModeText) {
+            container.querySelectorAll(itemSelector).forEach(el => {
+              const isHighlighted = el === targetEl;
+              el.classList.toggle('text-white', isHighlighted);
+              el.classList.toggle('text-slate-600', !isHighlighted);
+            });
+          }
+        };
+
+        const syncToActive = () => {
+          const items = Array.from(container.querySelectorAll(itemSelector));
+          const activeEl = items.find(getIsActive) || items[0];
+          moveIndicatorTo(hoveredEl || activeEl);
+        };
+
+        container.querySelectorAll(itemSelector).forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            hoveredEl = el;
+            moveIndicatorTo(el);
+          });
+          el.addEventListener('focus', () => {
+            hoveredEl = el;
+            moveIndicatorTo(el);
+          });
+        });
+
+        container.addEventListener('mouseleave', () => {
+          hoveredEl = null;
+          syncToActive();
+        });
+
+        return syncToActive;
+      };
+
+      const syncPeriodIndicator = setupSlidingSegment(
+        'dash-period-segment',
+        'dash-period-indicator',
+        '.period-card',
+        (btn) => btn.getAttribute('data-period') === appState.dashPeriod,
+        false
+      );
+      const syncTypeIndicator = setupSlidingSegment(
+        'dash-type-segment',
+        'dash-type-indicator',
+        '.dash-type-btn',
+        (btn) => btn.getAttribute('data-dash-type') === appState.dashAnalysisType,
+        true
+      );
+      const syncAnalyticsPeriodIndicator = setupSlidingSegment(
+        'analytics-period-segment',
+        'analytics-period-indicator',
+        '.period-tab-btn',
+        (btn) => btn.getAttribute('data-period') === appState.analyticsPeriod,
+        false
+      );
+      const syncEntryModeIndicator = setupSlidingSegment(
+        'entry-mode-segment',
+        'entry-mode-indicator',
+        'button',
+        (btn) => (btn.id === 'mode-single-btn' && appState.entryMode === 'single') || (btn.id === 'mode-batch-btn' && appState.entryMode === 'batch'),
+        false
+      );
+      const syncSortIndicator = setupSlidingSegment(
+        'timeline-sort-segment',
+        'timeline-sort-indicator',
+        'button',
+        (btn) => (btn.id === 'sort-asc-btn' && appState.sortOrder === 'asc') || (btn.id === 'sort-desc-btn' && appState.sortOrder === 'desc'),
+        false
+      );
+
+      updateDashSegmentIndicators = () => {
+        syncPeriodIndicator();
+        syncTypeIndicator();
+        syncAnalyticsPeriodIndicator();
+        syncEntryModeIndicator();
+        syncSortIndicator();
+      };
+      window.addEventListener('resize', updateDashSegmentIndicators);
+
       const applyDashAnalysisFilter = (nextType) => {
         appState.dashAnalysisType = nextType;
         document.querySelectorAll('.dash-type-btn').forEach(b => {
           const active = b.getAttribute('data-dash-type') === appState.dashAnalysisType;
           b.className = active
-            ? 'dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer'
-            : 'dash-type-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white transition cursor-pointer';
+            ? 'dash-type-btn relative z-10 px-2.5 py-1 rounded-lg text-white transition cursor-pointer'
+            : 'dash-type-btn relative z-10 px-2.5 py-1 rounded-lg text-slate-600 transition cursor-pointer';
         });
         renderDashboard();
       };
@@ -4012,18 +4169,20 @@
       document.getElementById('btn-type-primary').addEventListener('click', () => setAnalysisType('primary'));
       document.getElementById('btn-type-dc').addEventListener('click', () => setAnalysisType('dc'));
 
-      // 1検体 / 連続一括 モード切替
+      // 1検体 / 連続一括 モード切替（スライド追従ピル）
       document.getElementById('mode-single-btn').addEventListener('click', () => {
         appState.entryMode = 'single';
-        document.getElementById('mode-single-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
-        document.getElementById('mode-batch-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('mode-single-btn').className = 'relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-lab-700 transition cursor-pointer';
+        document.getElementById('mode-batch-btn').className = 'relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
         document.getElementById('batch-options').classList.add('hidden');
+        syncEntryModeIndicator();
       });
       document.getElementById('mode-batch-btn').addEventListener('click', () => {
         appState.entryMode = 'batch';
-        document.getElementById('mode-batch-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white text-lab-700 shadow-xs transition cursor-pointer';
-        document.getElementById('mode-single-btn').className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('mode-batch-btn').className = 'relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-lab-700 transition cursor-pointer';
+        document.getElementById('mode-single-btn').className = 'relative z-10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
         document.getElementById('batch-options').classList.remove('hidden');
+        syncEntryModeIndicator();
       });
 
       // LIMS入力・連番・クリア
@@ -4136,28 +4295,33 @@
         renderTimeline();
       });
 
+      // 古い順 / 新しい順 切替（スライド追従ピル）
       document.getElementById('sort-asc-btn').addEventListener('click', () => {
         appState.sortOrder = 'asc';
-        document.getElementById('sort-asc-btn').className = 'px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-2xs transition cursor-pointer';
-        document.getElementById('sort-desc-btn').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('sort-asc-btn').className = 'relative z-10 px-2.5 py-1 rounded-md text-slate-800 transition cursor-pointer';
+        document.getElementById('sort-desc-btn').className = 'relative z-10 px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        syncSortIndicator();
         renderTimeline();
       });
       document.getElementById('sort-desc-btn').addEventListener('click', () => {
         appState.sortOrder = 'desc';
-        document.getElementById('sort-desc-btn').className = 'px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-2xs transition cursor-pointer';
-        document.getElementById('sort-asc-btn').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('sort-desc-btn').className = 'relative z-10 px-2.5 py-1 rounded-md text-slate-800 transition cursor-pointer';
+        document.getElementById('sort-asc-btn').className = 'relative z-10 px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        syncSortIndicator();
         renderTimeline();
       });
 
+      // 左サイドバー「検体種類ランキング」期間タブ切替（スライド追従ピル）
       document.querySelectorAll('.period-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.analyticsPeriod = btn.getAttribute('data-period');
           document.querySelectorAll('.period-tab-btn').forEach(b => {
             const active = b.getAttribute('data-period') === appState.analyticsPeriod;
             b.className = active
-              ? 'period-tab-btn px-2 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
-              : 'period-tab-btn px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+              ? 'period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-900 transition cursor-pointer'
+              : 'period-tab-btn relative z-10 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
           });
+          syncAnalyticsPeriodIndicator();
           renderSidebarMaterialRanking();
         });
       });
