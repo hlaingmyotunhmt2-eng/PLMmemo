@@ -525,10 +525,13 @@
         </div>
 
         <!-- ヒーローKPI行 -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
           <!-- 左：メインの大きな数字 -->
-          <div>
-            <div id="dash-hero-metric-label" class="text-xs font-semibold text-slate-500 mb-1">対象期間 合計</div>
+          <div id="dash-hero-nav-total" role="button" tabindex="0" class="kpi-nav-card rounded-2xl p-3 -m-2 sm:p-3.5 sm:-m-2.5 border border-transparent hover:border-indigo-200 hover:bg-indigo-50/40 transition group">
+            <div class="flex items-center justify-between gap-3 mb-1">
+              <div id="dash-hero-metric-label" class="text-xs font-semibold text-slate-500">対象期間 合計</div>
+              <span class="kpi-hover-hint text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">すべて →</span>
+            </div>
             <div class="flex items-baseline gap-2">
               <span id="dash-split-total" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-none font-mono">0</span>
               <span data-i18n="unitSample" class="text-base sm:text-lg font-semibold text-slate-400">検体</span>
@@ -536,23 +539,32 @@
           </div>
 
           <!-- 右：サブKPI 3列 -->
-          <div class="grid grid-cols-3 gap-4 sm:gap-8 lg:gap-10">
-            <div>
-              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="typePrimary">一次分析</div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
+            <div id="dash-hero-nav-primary" role="button" tabindex="0" class="kpi-nav-card rounded-2xl p-2.5 sm:p-3 border border-transparent hover:border-indigo-300 hover:bg-indigo-50/40 transition group">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="text-xs font-semibold text-slate-500 truncate" data-i18n="typePrimary">一次分析</div>
+                <span class="kpi-hover-hint hidden sm:inline text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md shrink-0">絞込 →</span>
+              </div>
               <div class="flex items-baseline gap-1.5 flex-wrap">
                 <span id="dash-split-primary" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0</span>
                 <span id="dash-split-primary-pct" class="text-[11px] font-bold text-indigo-600 font-mono">0%</span>
               </div>
             </div>
-            <div>
-              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="typeDC">DC分析</div>
+            <div id="dash-hero-nav-dc" role="button" tabindex="0" class="kpi-nav-card rounded-2xl p-2.5 sm:p-3 border border-transparent hover:border-sky-300 hover:bg-sky-50/40 transition group">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="text-xs font-semibold text-slate-500 truncate" data-i18n="typeDC">DC分析</div>
+                <span class="kpi-hover-hint hidden sm:inline text-[10px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded-md shrink-0">絞込 →</span>
+              </div>
               <div class="flex items-baseline gap-1.5 flex-wrap">
                 <span id="dash-split-dc" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0</span>
                 <span id="dash-split-dc-pct" class="text-[11px] font-bold text-sky-600 font-mono">0%</span>
               </div>
             </div>
-            <div>
-              <div class="text-xs font-semibold text-slate-500 mb-1" data-i18n="avgPerDay">1稼働日平均</div>
+            <div id="dash-hero-nav-avg" role="button" tabindex="0" class="kpi-nav-card rounded-2xl p-2.5 sm:p-3 border border-transparent hover:border-emerald-300 hover:bg-emerald-50/40 transition group">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="text-xs font-semibold text-slate-500 truncate" data-i18n="avgPerDay">1稼働日平均</div>
+                <span class="kpi-hover-hint hidden sm:inline text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md shrink-0">一覧 →</span>
+              </div>
               <div class="flex items-baseline gap-1.5 flex-wrap">
                 <span id="kpi-avg-per-day" class="text-lg sm:text-2xl font-extrabold text-slate-900 font-mono leading-none">0.0</span>
                 <span id="dash-hero-days-badge" class="text-[11px] font-bold text-emerald-600 font-mono">0d</span>
@@ -3320,42 +3332,6 @@
       const matTotal = filteredForMat.length;
       const safePct = (n) => matTotal > 0 ? Math.round((n / matTotal) * 100) : 0;
 
-      // 下部プログレスバー＆凡例（建材別カラーで動的生成）
-      const propBarEl = document.getElementById('dash-proportion-bar');
-      const dashLegendGrid = document.getElementById('dash-legend-grid');
-      if (propBarEl) {
-        if (matTotal === 0 || topSlices.length === 0) {
-          propBarEl.innerHTML = '';
-        } else {
-          propBarEl.innerHTML = topSlices.map(([name, cnt], idx) => {
-            const pct = (cnt / matTotal) * 100;
-            const radius = idx === 0 ? 'rounded-l-full' : (idx === topSlices.length - 1 ? 'rounded-r-full' : '');
-            return `<div class="h-full ${radius} transition-all duration-500" style="width: ${pct}%; background-color: ${palette[idx % palette.length]};" title="${escapeHtml(name)}: ${cnt} (${Math.round(pct)}%)"></div>`;
-          }).join('');
-        }
-      }
-      if (dashLegendGrid) {
-        if (topSlices.length === 0) {
-          dashLegendGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400">No data</div>`;
-        } else {
-          dashLegendGrid.innerHTML = topSlices.map(([name, cnt], idx) => {
-            const shortName = name.length > 14 ? name.slice(0, 14) + '…' : name;
-            return `
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 mb-0.5 min-w-0">
-                  <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${palette[idx % palette.length]}"></span>
-                  <span class="truncate" title="${escapeHtml(name)}">${escapeHtml(shortName)}</span>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                  <span class="text-base sm:text-lg font-extrabold text-slate-900 font-mono">${cnt}</span>
-                  <span class="text-[11px] font-semibold text-slate-400 font-mono">${safePct(cnt)}%</span>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
       // 期間に応じたバーデータ構築
       let bars = [];
       let chartTitle = '';
@@ -3587,24 +3563,23 @@
             return (b.exactTime || '').localeCompare(a.exactTime || '');
           });
 
-        dashLimsBadge.textContent = `${limsRows.length}`;
+        dashLimsBadge.textContent = `${limsRows.length}件`;
         if (limsRows.length === 0) {
-          dashLimsTbody.innerHTML = `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">No data</td></tr>`;
+          dashLimsTbody.innerHTML = `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">該当データがありません</td></tr>`;
         } else {
-          dashLimsTbody.innerHTML = limsRows.map(item => {
-            const typeBadge = item.analysisType === 'dc'
-              ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">DC</span>'
-              : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">Primary</span>';
-            const matText = item.material || '（未指定）';
+          dashLimsTbody.innerHTML = limsRows.slice(0, 200).map(item => {
+            const isDC = item.analysisType === 'dc';
+            const typeBadge = isDC
+              ? `<span class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-bold text-[10px]">DC</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-bold text-[10px]">一次</span>`;
             return `
               <tr class="hover:bg-slate-50 transition">
-                <td class="px-3 py-2 whitespace-nowrap font-mono text-slate-600">${escapeHtml(item.dateISO)} <span class="text-slate-400">${escapeHtml(item.exactTime)}</span></td>
+                <td class="px-3 py-2 font-mono whitespace-nowrap text-slate-600">${escapeHtml(item.dateISO)} <span class="text-slate-400">${escapeHtml(item.exactTime || '')}</span></td>
                 <td class="px-3 py-2 whitespace-nowrap">${typeBadge}</td>
-                <td class="px-3 py-2 whitespace-nowrap font-mono font-bold text-lab-800">${escapeHtml(item.lims)}</td>
-                <td class="px-3 py-2 text-slate-800 font-medium">${escapeHtml(matText)}</td>
-                <td class="px-3 py-2 whitespace-nowrap text-right">
-                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" class="dash-edit-btn px-2 py-1 rounded-lg border border-slate-200 bg-white hover:border-lab-400 hover:text-lab-700 text-[11px] font-bold text-slate-600 transition cursor-pointer">${escapeHtml(t('editBtn'))}</button>
-                  <button type="button" data-date="${escapeHtml(item.dateISO)}" data-id="${escapeHtml(item.id)}" data-lims="${escapeHtml(item.lims)}" class="dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer">${escapeHtml(t('deleteBtn'))}</button>
+                <td class="px-3 py-2 font-mono font-bold text-lab-800 whitespace-nowrap">${escapeHtml(item.lims)}</td>
+                <td class="px-3 py-2 text-slate-700 truncate max-w-[180px]">${escapeHtml(item.material || '（未指定）')}</td>
+                <td class="px-3 py-2 text-right whitespace-nowrap">
+                  <button type="button" data-dash-edit-date="${escapeHtml(item.dateISO)}" data-dash-edit-id="${escapeHtml(item.id)}" class="dash-edit-btn px-2 py-1 rounded-lg border border-slate-200 bg-white hover:border-lab-400 hover:text-lab-700 text-[11px] font-bold text-slate-600 transition cursor-pointer">${escapeHtml(t('editBtn'))}</button>
                 </td>
               </tr>
             `;
@@ -3612,40 +3587,77 @@
 
           dashLimsTbody.querySelectorAll('.dash-edit-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-              const targetDate = btn.getAttribute('data-date');
-              const targetId = btn.getAttribute('data-id');
-              if (targetDate) {
+              const targetDate = btn.getAttribute('data-dash-edit-date');
+              const targetId = btn.getAttribute('data-dash-edit-id');
+              if (targetDate && targetDate !== appState.currentDate) {
                 appState.currentDate = targetDate;
-                openEditModal(targetId);
+                renderAll();
               }
+              openEditModal(targetId);
             });
           });
+        }
+      }
 
-          dashLimsTbody.querySelectorAll('.dash-delete-btn').forEach(btn => {
-            let confirmTimer = null;
-            btn.addEventListener('click', () => {
-              const targetDate = btn.getAttribute('data-date');
-              const targetId = btn.getAttribute('data-id');
-              const targetLims = btn.getAttribute('data-lims');
+      // 下部プログレスバー＆凡例（建材別カラーで動的生成・クリックでLIMS一覧検索へナビゲーション）
+      const propBarEl = document.getElementById('dash-proportion-bar');
+      const dashLegendGrid = document.getElementById('dash-legend-grid');
+      const navigateToMaterialSearch = (matName) => {
+        const searchInput = document.getElementById('dash-lims-search');
+        const nextQuery = matName === 'Other' ? '' : matName;
+        appState.dashLimsSearch = nextQuery;
+        if (searchInput) searchInput.value = nextQuery;
+        renderDashboard();
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
 
-              if (btn.getAttribute('data-confirm') !== 'true') {
-                btn.setAttribute('data-confirm', 'true');
-                btn.textContent = '?';
-                btn.className = 'dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-600 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition cursor-pointer';
-                confirmTimer = setTimeout(() => {
-                  btn.setAttribute('data-confirm', 'false');
-                  btn.textContent = t('deleteBtn');
-                  btn.className = 'dash-delete-btn ml-1 px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer';
-                }, 4000);
-                return;
+      if (propBarEl) {
+        if (matTotal === 0 || topSlices.length === 0) {
+          propBarEl.innerHTML = '';
+        } else {
+          propBarEl.innerHTML = topSlices.map(([name, cnt], idx) => {
+            const pct = (cnt / matTotal) * 100;
+            const radius = idx === 0 ? 'rounded-l-full' : (idx === topSlices.length - 1 ? 'rounded-r-full' : '');
+            return `<div data-nav-mat="${escapeHtml(name)}" class="dash-mat-nav-trigger h-full ${radius} transition-all duration-300 cursor-pointer hover:brightness-90" style="width: ${pct}%; background-color: ${palette[idx % palette.length]};" title="${escapeHtml(name)}: ${cnt} (${Math.round(pct)}%) — クリックで一覧検索"></div>`;
+          }).join('');
+          propBarEl.querySelectorAll('.dash-mat-nav-trigger').forEach(el => {
+            el.addEventListener('click', () => navigateToMaterialSearch(el.getAttribute('data-nav-mat')));
+          });
+        }
+      }
+      if (dashLegendGrid) {
+        if (topSlices.length === 0) {
+          dashLegendGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400">No data</div>`;
+        } else {
+          dashLegendGrid.innerHTML = topSlices.map(([name, cnt], idx) => {
+            const shortName = name.length > 14 ? name.slice(0, 14) + '…' : name;
+            const isSelectedMat = appState.dashLimsSearch && appState.dashLimsSearch === name;
+            const activeCls = isSelectedMat ? 'border-indigo-400 bg-indigo-50/50' : 'border-transparent hover:border-slate-200 hover:bg-slate-50';
+            return `
+              <div role="button" tabindex="0" data-nav-mat="${escapeHtml(name)}" class="kpi-nav-card dash-mat-nav-trigger min-w-0 rounded-xl p-2 -m-1 border ${activeCls} transition group">
+                <div class="flex items-center justify-between gap-1 text-[11px] font-semibold text-slate-500 mb-0.5 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${palette[idx % palette.length]}"></span>
+                    <span class="truncate" title="${escapeHtml(name)}">${escapeHtml(shortName)}</span>
+                  </div>
+                  <span class="kpi-hover-hint text-[9px] font-bold text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded shrink-0">${name === 'Other' ? '全件 →' : '検索 →'}</span>
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-base sm:text-lg font-extrabold text-slate-900 font-mono">${cnt}</span>
+                  <span class="text-[11px] font-semibold text-slate-400 font-mono">${safePct(cnt)}%</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+          dashLegendGrid.querySelectorAll('.dash-mat-nav-trigger').forEach(el => {
+            const go = () => navigateToMaterialSearch(el.getAttribute('data-nav-mat'));
+            el.addEventListener('click', go);
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                go();
               }
-
-              clearTimeout(confirmTimer);
-              const list = getNormalizedDayEntries(targetDate).filter(r => r.id !== targetId);
-              setDayEntries(targetDate, list);
-              saveRecordsToStorage();
-              renderAll();
-              showToast(`Deleted [${targetLims}]`, 'info');
             });
           });
         }
@@ -3803,17 +3815,56 @@
       }
 
       // ダッシュボード内フィルター・期間切替
+      const applyDashAnalysisFilter = (nextType) => {
+        appState.dashAnalysisType = nextType;
+        document.querySelectorAll('.dash-type-btn').forEach(b => {
+          const active = b.getAttribute('data-dash-type') === appState.dashAnalysisType;
+          b.className = active
+            ? 'dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer'
+            : 'dash-type-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white transition cursor-pointer';
+        });
+        renderDashboard();
+      };
+
       document.querySelectorAll('.dash-type-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          appState.dashAnalysisType = btn.getAttribute('data-dash-type');
-          document.querySelectorAll('.dash-type-btn').forEach(b => {
-            const active = b.getAttribute('data-dash-type') === appState.dashAnalysisType;
-            b.className = active
-              ? 'dash-type-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer'
-              : 'dash-type-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white transition cursor-pointer';
-          });
-          renderDashboard();
+          applyDashAnalysisFilter(btn.getAttribute('data-dash-type'));
         });
+      });
+
+      // ダッシュボード内ヒーローKPIカードのクリックナビゲーション
+      const bindDashHeroNav = (id, handler) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handler();
+          }
+        });
+      };
+      bindDashHeroNav('dash-hero-nav-total', () => {
+        appState.dashLimsSearch = '';
+        const searchInput = document.getElementById('dash-lims-search');
+        if (searchInput) searchInput.value = '';
+        applyDashAnalysisFilter('all');
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      bindDashHeroNav('dash-hero-nav-primary', () => {
+        applyDashAnalysisFilter('primary');
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      bindDashHeroNav('dash-hero-nav-dc', () => {
+        applyDashAnalysisFilter('dc');
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      bindDashHeroNav('dash-hero-nav-avg', () => {
+        const limsSection = document.getElementById('dash-lims-tbody')?.closest('.bg-white');
+        if (limsSection) limsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       const dashYearSelect = document.getElementById('dash-year-select');
