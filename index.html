@@ -362,10 +362,32 @@
           <button id="btn-prev-day" type="button" title="前日" class="hidden sm:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <div class="relative flex items-center justify-center px-2.5 sm:px-3 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-lab-50 text-lab-700 font-bold text-xs shadow-sm transition cursor-pointer shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 mr-1 text-lab-600 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span id="compact-date-label" class="whitespace-nowrap pointer-events-none">今日</span>
-            <input type="date" id="current-date-input" aria-label="Select Date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          <div class="relative shrink-0">
+            <button id="compact-date-trigger" type="button" class="flex items-center justify-center px-2.5 sm:px-3 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-lab-50 text-lab-700 font-bold text-xs shadow-sm transition cursor-pointer shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 mr-1 text-lab-600 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="compact-date-label" class="whitespace-nowrap pointer-events-none">今日</span>
+            </button>
+            <input type="date" id="current-date-input" aria-label="Select Date" class="hidden" />
+            <!-- カスタムカレンダーポップオーバー（Edge / iframe / スマホ全対応） -->
+            <div id="custom-date-popover" class="hidden fixed sm:absolute left-1/2 sm:left-0 -translate-x-1/2 sm:translate-x-0 top-16 sm:top-11 z-50 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 select-none">
+              <div class="flex items-center justify-between mb-2.5">
+                <button type="button" id="cal-prev-month" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition cursor-pointer" aria-label="Previous month">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span id="cal-month-label" class="text-sm font-extrabold text-slate-900"></span>
+                <button type="button" id="cal-next-month" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition cursor-pointer" aria-label="Next month">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1">
+                <span class="text-rose-400">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="text-sky-400">土</span>
+              </div>
+              <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button type="button" id="cal-today-btn" class="flex-1 py-1.5 rounded-lg bg-lab-50 hover:bg-lab-100 text-lab-700 text-xs font-bold transition cursor-pointer">今日に戻る</button>
+                <button type="button" id="cal-close-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer">閉じる</button>
+              </div>
+            </div>
           </div>
           <button id="btn-next-day" type="button" title="翌日" class="hidden sm:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -801,9 +823,9 @@
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="material-search-input" class="block text-xs font-bold text-slate-700">
-                  <span data-i18n="materialLabel">建材名・略号（31種マスタ）</span> <span class="text-rose-500">*</span>
+                  <span data-i18n="materialLabel">建材名・略号（29種マスタ）</span> <span class="text-rose-500">*</span>
                 </label>
-                <span data-i18n="materialHint" class="hidden sm:inline text-[11px] text-slate-400">略号(K1, GSA等)や名称で検索</span>
+                <span data-i18n="materialHint" class="hidden sm:inline text-[11px] text-slate-400">略号(K, GSA等)や名称で検索</span>
               </div>
 
               <!-- 検索入力 -->
@@ -812,7 +834,7 @@
                 <input
                   type="text"
                   id="material-search-input"
-                  placeholder="例: K1, GSA, Pタイル, ケイカル..."
+                  placeholder="例: K, GSA, Pタイル, ケイカル..."
                   autocomplete="off"
                   class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-lab-500/30 focus:border-lab-600 transition"
                 />
@@ -1309,8 +1331,8 @@
         batchCountLabel: '連続登録する検体数',
         batchHint: '末尾番号を自動で+1連番登録',
         batchSuffix: '検体分を連続打刻',
-        materialLabel: '建材名・略号（31種マスタ）',
-        materialHint: '略号(K1, GSA等)や名称で検索',
+        materialLabel: '建材名・略号（29種マスタ）',
+        materialHint: '略号(K, GSA等)や名称で検索',
         freqMaterials: 'よく使う建材（ワンタップ選択）',
         submitPrimary: '一次分析を今の時刻で自動打刻',
         submitDC: 'DC分析を今の時刻で自動打刻',
@@ -1429,8 +1451,8 @@
         batchCountLabel: 'Batch count',
         batchHint: 'Auto-increment last digits',
         batchSuffix: 'samples',
-        materialLabel: 'Material / Code (31 types)',
-        materialHint: 'Search by code (K1, GSA...) or name',
+        materialLabel: 'Material / Code (29 types)',
+        materialHint: 'Search by code (K, GSA...) or name',
         freqMaterials: 'Frequent Materials',
         submitPrimary: 'Stamp Primary Now',
         submitDC: 'Stamp DC Now',
@@ -1549,7 +1571,7 @@
         batchCountLabel: 'ဆက်တိုက်ထည့်မည့်အရေအတွက်',
         batchHint: 'နောက်ဆုံးနံပါတ်ကို +1 အလိုအလျောက်တိုးမည်',
         batchSuffix: 'ခု',
-        materialLabel: 'ပစ္စည်းအမည် (၃၁ မျိုး)',
+        materialLabel: 'ပစ္စည်းအမည် (၂၉ မျိုး)',
         materialHint: 'အတိုကောက် သို့မဟုတ် အမည်ဖြင့်ရှာပါ',
         freqMaterials: 'အသုံးများသော ပစ္စည်းများ',
         submitPrimary: 'ပထမအဆင့် အချိန်မှတ်ရန်',
@@ -1666,9 +1688,6 @@
       { code: 'GG', name: '外壁・内壁塗材（GG）' },
       { code: 'OT', name: 'その他建材（OT）' },
       { code: 'K', name: 'ケイカル（K）' },
-      { code: 'K1', name: 'ケイカル第1種（K1）' },
-      { code: 'K2', name: 'ケイカル第2種（K2）' },
-      { code: 'K3', name: 'ケイカル第3種（K3）' },
       { code: 'SU', name: 'スレート（SU）' },
       { code: 'GSA', name: '窯業系サイディング（GSA）' },
       { code: 'PP', name: 'Pタイル（PP）' },
@@ -1676,19 +1695,20 @@
       { code: 'CF', name: 'クッションフロアシート（CF）' },
       { code: 'SF', name: 'ソフト巾木（SF）' },
       { code: 'HO', name: '保温材・断熱材（HO）' },
+      { code: 'HI', name: '配管エルボ・珪藻土保温材（HI）' },
       { code: 'CO', name: 'コンクリート・モルタル（CO）' },
       { code: 'CS', name: '壁紙・クロス（CS）' },
       { code: 'ASU', name: 'アスファルト防水（ASU）' },
       { code: 'GAS', name: 'ガスケット・パッキン（GAS）' },
-      { code: 'FK', name: '吹付ロックウール（FK）' },
-      { code: 'FM', name: '吹付石綿（FM）' },
+      { code: 'FK', name: '吹付材（FK）' },
       { code: 'FV', name: '吹付バーミキュライト（FV）' },
       { code: 'FP', name: '吹付パーライト（FP）' },
-      { code: 'RW', name: '岩綿吸音板（RW）' },
+      { code: 'GA', name: '岩綿吸音板（GA）' },
       { code: 'GW', name: 'グラスウール（GW）' },
       { code: 'SE', name: 'セメント板（SE）' },
       { code: 'PC', name: 'パルプセメント板（PC）' },
       { code: 'LC', name: 'ALCパネル（LC）' },
+      { code: 'MK', name: '木毛板（MK）' },
       { code: 'PA', name: 'パテ材（PA）' },
       { code: 'AD', name: '接着剤（AD）' },
       { code: 'SR', name: 'シーリング材（SR）' },
@@ -1700,36 +1720,42 @@
       return acc;
     }, {});
 
+    // 旧名称・略号の自動変換エイリアス
+    const MATERIAL_ALIASES = {
+      'K1': 'ケイカル（K）',
+      'K2': 'ケイカル（K）',
+      'K3': 'ケイカル（K）',
+      'ケイカル第1種（K1）': 'ケイカル（K）',
+      'ケイカル第2種（K2）': 'ケイカル（K）',
+      'ケイカル第3種（K3）': 'ケイカル（K）',
+      'FM': '吹付材（FK）',
+      '吹付ロックウール（FK）': '吹付材（FK）',
+      '吹付石綿（FM）': '吹付材（FK）',
+      'RW': '岩綿吸音板（GA）',
+      '岩綿吸音板（RW）': '岩綿吸音板（GA）',
+      'SI': 'シーリング材（SR）',
+      'SLI': 'シーリング材（SR）',
+      'SILIN': 'シーリング材（SR）',
+      'SILI': 'シーリング材（SR）'
+    };
+
     const TIME_SLOTS = [];
-    for (let h = 9; h <= 22; h++) {
+    for (let h = 9; h <= 21; h++) {
       for (let m = 0; m < 60; m += 10) {
         const hh = String(h).padStart(2, '0');
         const mm = String(m).padStart(2, '0');
-        TIME_SLOTS.push({
-          time: `${hh}:${mm}`,
-          hour: h,
-          minute: m,
-          category: h < 14 ? 'am' : (h < 18 ? 'pm' : 'ot')
-        });
+        const category = h < 14 ? 'am' : (h < 18 ? 'pm' : 'ot');
+        TIME_SLOTS.push({ time: `${hh}:${mm}`, hour: h, minute: m, category });
       }
     }
 
-    // =========================================================================
-    // 2. アプリ状態（State）
-    // =========================================================================
     function getTodayISO() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    const _initToday = getTodayISO();
-    const [_initY, _initM] = _initToday.split('-').map(Number);
-
     const appState = {
-      currentDate: _initToday,
+      currentDate: getTodayISO(),
       records: {},
       analysisType: 'primary',
       entryMode: 'single',
@@ -1742,13 +1768,13 @@
       primaryPage: 1,
       dcPage: 1,
       analyticsPeriod: 'year',
-      dashboardOpen: false,
       dashPeriod: 'year',
-      dashYear: _initY,
-      dashMonth: _initM,
+      dashYear: new Date().getFullYear(),
+      dashMonth: new Date().getMonth() + 1,
       dashAnalysisType: 'all',
       dashIncludeUnspecified: true,
       dashLimsSearch: '',
+      dashboardOpen: false,
       mobileTab: 'input',
       gdrive: {
         clientId: '',
@@ -1860,8 +1886,15 @@
     function normalizeMaterialName(raw) {
       const trimmed = String(raw || '').trim();
       if (!trimmed) return '';
-      const exact = MATERIAL_MASTER.find(m => m.name === trimmed || m.code.toUpperCase() === trimmed.toUpperCase());
+      const upper = trimmed.toUpperCase();
+      if (MATERIAL_ALIASES[trimmed]) return MATERIAL_ALIASES[trimmed];
+      if (MATERIAL_ALIASES[upper]) return MATERIAL_ALIASES[upper];
+      const exact = MATERIAL_MASTER.find(m => m.name === trimmed || m.code.toUpperCase() === upper);
       if (exact) return exact.name;
+      // 英語（ASCII文字）のみのデータでマスタ・別名にないものは「その他建材（OT）」へ変換
+      if (/^[A-Za-z0-9\s\-_\/\.]+$/.test(trimmed)) {
+        return 'その他建材（OT）';
+      }
       return trimmed;
     }
 
@@ -1874,7 +1907,7 @@
         return {
           id: item.id || `${dateISO}_${idx}_${item.lims || ''}`,
           lims: String(item.lims || '').trim(),
-          material: String(item.material || '').trim(),
+          material: normalizeMaterialName(item.material),
           analysisType: item.analysisType === 'dc' ? 'dc' : 'primary',
           exactTime,
           category: item.category || getCategoryByHour(hour),
@@ -2615,7 +2648,7 @@
       });
 
       const defaults = [
-        'ケイカル第1種（K1）',
+        'ケイカル（K）',
         'スレート（SU）',
         'Pタイル（PP）',
         '外壁・内壁塗材（GG）',
@@ -2747,7 +2780,7 @@
         return;
       }
 
-      const aliasName = MATERIAL_CODE_MAP[trimmed.toUpperCase()];
+      const aliasName = MATERIAL_ALIASES[trimmed.toUpperCase()] || MATERIAL_CODE_MAP[trimmed.toUpperCase()];
       if (aliasName) {
         appState.selectedMaterial = aliasName;
         document.getElementById('selected-material-value').value = aliasName;
@@ -3826,7 +3859,121 @@
       setInterval(updateLiveClock, 1000);
 
       // 日付ナビゲーション
-      document.getElementById('current-date-input').addEventListener('change', (e) => {
+      const currentDateInputEl = document.getElementById('current-date-input');
+      const compactDateTriggerEl = document.getElementById('compact-date-trigger');
+      const customDatePopoverEl = document.getElementById('custom-date-popover');
+      const calMonthLabelEl = document.getElementById('cal-month-label');
+      const calDaysGridEl = document.getElementById('cal-days-grid');
+      let calViewYear = parseInt(appState.currentDate.split('-')[0], 10);
+      let calViewMonth = parseInt(appState.currentDate.split('-')[1], 10);
+
+      const renderCustomCalendar = () => {
+        if (!calMonthLabelEl || !calDaysGridEl) return;
+        calMonthLabelEl.textContent = `${calViewYear} / ${String(calViewMonth).padStart(2, '0')}`;
+        const firstDay = new Date(calViewYear, calViewMonth - 1, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth, 0).getDate();
+        const todayISO = getTodayISO();
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<div></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${calViewYear}-${String(calViewMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const isSelected = iso === appState.currentDate;
+          const isToday = iso === todayISO;
+          const hasData = Array.isArray(appState.records[iso]) && appState.records[iso].length > 0;
+          const btnCls = isSelected
+            ? 'bg-lab-600 text-white font-extrabold shadow-sm'
+            : isToday
+              ? 'bg-lab-50 text-lab-700 font-bold ring-1 ring-lab-300 hover:bg-lab-100'
+              : 'text-slate-700 font-semibold hover:bg-slate-100';
+          html += `
+            <button type="button" data-cal-date="${iso}" class="relative h-8 w-full rounded-lg text-xs transition cursor-pointer flex flex-col items-center justify-center ${btnCls}">
+              <span>${d}</span>
+              ${hasData ? `<span class="w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-lab-500'} -mt-0.5"></span>` : ''}
+            </button>
+          `;
+        }
+        calDaysGridEl.innerHTML = html;
+
+        calDaysGridEl.querySelectorAll('[data-cal-date]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const picked = btn.getAttribute('data-cal-date');
+            if (!picked) return;
+            appState.currentDate = picked;
+            const [y, m] = picked.split('-').map(Number);
+            appState.dashYear = y;
+            appState.dashMonth = m;
+            appState.primaryPage = 1;
+            appState.dcPage = 1;
+            if (customDatePopoverEl) customDatePopoverEl.classList.add('hidden');
+            renderAll();
+          });
+        });
+      };
+
+      const toggleCustomCalendar = (forceOpen) => {
+        if (!customDatePopoverEl) return;
+        const isHidden = customDatePopoverEl.classList.contains('hidden');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+        if (shouldOpen) {
+          const [y, m] = appState.currentDate.split('-').map(Number);
+          calViewYear = y;
+          calViewMonth = m;
+          renderCustomCalendar();
+          customDatePopoverEl.classList.remove('hidden');
+        } else {
+          customDatePopoverEl.classList.add('hidden');
+        }
+      };
+
+      if (compactDateTriggerEl) {
+        compactDateTriggerEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCustomCalendar();
+        });
+      }
+      if (customDatePopoverEl) {
+        customDatePopoverEl.addEventListener('click', (e) => e.stopPropagation());
+      }
+      const calPrevBtn = document.getElementById('cal-prev-month');
+      const calNextBtn = document.getElementById('cal-next-month');
+      const calTodayBtn = document.getElementById('cal-today-btn');
+      const calCloseBtn = document.getElementById('cal-close-btn');
+      if (calPrevBtn) {
+        calPrevBtn.addEventListener('click', () => {
+          calViewMonth -= 1;
+          if (calViewMonth < 1) { calViewMonth = 12; calViewYear -= 1; }
+          renderCustomCalendar();
+        });
+      }
+      if (calNextBtn) {
+        calNextBtn.addEventListener('click', () => {
+          calViewMonth += 1;
+          if (calViewMonth > 12) { calViewMonth = 1; calViewYear += 1; }
+          renderCustomCalendar();
+        });
+      }
+      if (calTodayBtn) {
+        calTodayBtn.addEventListener('click', () => {
+          appState.currentDate = getTodayISO();
+          const [y, m] = appState.currentDate.split('-').map(Number);
+          appState.dashYear = y;
+          appState.dashMonth = m;
+          appState.primaryPage = 1;
+          appState.dcPage = 1;
+          toggleCustomCalendar(false);
+          renderAll();
+        });
+      }
+      if (calCloseBtn) {
+        calCloseBtn.addEventListener('click', () => toggleCustomCalendar(false));
+      }
+      document.addEventListener('click', () => toggleCustomCalendar(false));
+
+      currentDateInputEl.addEventListener('change', (e) => {
         if (e.target.value) {
           appState.currentDate = e.target.value;
           const [y, m] = appState.currentDate.split('-').map(Number);
@@ -4413,7 +4560,7 @@
         const list = getNormalizedDayEntries(dateISO);
         const samples = [
           { lims: 'A126024-A1-001', material: '石こうボード（SK）', analysisType: 'primary', exactTime: '09:30:12', category: 'am' },
-          { lims: 'A126024-A1-002', material: 'ケイカル第1種（K1）', analysisType: 'primary', exactTime: '10:45:05', category: 'am' },
+          { lims: 'A126024-A1-002', material: 'ケイカル（K）', analysisType: 'primary', exactTime: '10:45:05', category: 'am' },
           { lims: 'A126024-A1-003', material: '窯業系サイディング（GSA）', analysisType: 'dc', exactTime: '14:20:33', category: 'pm' },
           { lims: 'A126024-A1-004', material: 'Pタイル（PP）', analysisType: 'primary', exactTime: '18:15:40', category: 'ot' }
         ];
